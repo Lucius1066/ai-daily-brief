@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:16:12.987369+00:00",
+  "generated_at": "2026-12-24T21:20:01.926587+00:00",
   "items": [
     {
       "id": "arxiv:2612.32044",
@@ -20,10 +20,10 @@
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
-          "rank": 3,
+          "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "58 赞",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "60 赞",
           "published_at": "2026-12-19T00:00:00.000Z",
           "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning"
         }
@@ -59,9 +59,9 @@
       "id": "arxiv:2612.33904",
       "title": "The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian",
       "url": "https://arxiv.org/abs/2612.33904",
-      "summary": "3D Gaussian Splatting delivers real-time, high-fidelity view synthesis but lacks explicit object-level decomposition, limiting its use in interactive applications requiring object manipulation. Existing methods address this by attaching learnable identity features to Gaussians and optimizing them through rendered 2D masks. However, this rendering-based formulation ties object identity to image-space supervision rathe",
+      "domain": "arxiv.org",
       "published_at": "2026-12-21T00:00:00.000Z",
-      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "summary": "3D Gaussian Splatting delivers real-time, high-fidelity view synthesis but lacks explicit object-level decomposition, limiting its use in interactive applications requiring object manipulation. Existing methods address this by attaching learnable identity features to Gaussians and optimizing them through rendered 2D masks. However, this rendering-based formulation ties object identity to image-space supervision rathe",
       "sources": [
         {
           "id": "huggingface",
@@ -70,34 +70,36 @@
           "color": "#d6a10a"
         }
       ],
-      "links": [
-        {
-          "url": "https://arxiv.org/abs/2612.33904",
-          "label": "原文",
-          "kind": "primary",
-          "domain": "arxiv.org"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.33904",
-          "label": "来源讨论",
-          "kind": "other",
-          "domain": "huggingface.co"
-        },
-        {
-          "url": "https://github.com/SaintExup3ry/GAIN-GS",
-          "label": "GitHub 仓库",
-          "kind": "other",
-          "domain": "github.com"
-        }
-      ],
       "placements": [
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
           "rank": 3,
-          "state": "history",
+          "state": "fresh",
           "observed_at": "2026-12-24T11:14:03.304641+00:00",
-          "signal": "1 赞"
+          "signal": "1 赞",
+          "published_at": "2026-12-21T00:00:00.000Z",
+          "title": "The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.33904",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.33904",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/SaintExup3ry/GAIN-GS",
+          "domain": "github.com"
         }
       ],
       "zh_summary": {
@@ -386,10 +388,10 @@
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
-          "rank": 2,
+          "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "77 赞",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "92 赞",
           "published_at": "2026-12-22T00:00:00.000Z",
           "title": "Parallelizing Flows for One-Pass Action Generation"
         }
@@ -513,10 +515,10 @@
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
-          "rank": 1,
+          "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "122 赞",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "155 赞",
           "published_at": "2026-12-22T00:00:00.000Z",
           "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents"
         }
@@ -594,9 +596,9 @@
       "id": "arxiv:2612.37769",
       "title": "Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer",
       "url": "https://arxiv.org/abs/2612.37769",
-      "summary": "Most models that forecast what a soccer player will do with the ball treat the players as interchangeable: two players in the same spot get the same forecast, whoever they are. Most of the few that take identity into account do it through a player ID. An ID adds one dimension per player, so it needs a lot of data for every one of them and overfits when a season or two is all there is; it also says nothing about a pla",
+      "domain": "arxiv.org",
       "published_at": "2026-12-22T00:00:00.000Z",
-      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "summary": "Most models that forecast what a soccer player will do with the ball treat the players as interchangeable: two players in the same spot get the same forecast, whoever they are. Most of the few that take identity into account do it through a player ID. An ID adds one dimension per player, so it needs a lot of data for every one of them and overfits when a season or two is all there is; it also says nothing about a pla",
       "sources": [
         {
           "id": "huggingface",
@@ -605,34 +607,36 @@
           "color": "#d6a10a"
         }
       ],
-      "links": [
-        {
-          "url": "https://arxiv.org/abs/2612.37769",
-          "label": "原文",
-          "kind": "primary",
-          "domain": "arxiv.org"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.37769",
-          "label": "来源讨论",
-          "kind": "other",
-          "domain": "huggingface.co"
-        },
-        {
-          "url": "https://github.com/andreyshelopugin/WhoIsOnThePitch",
-          "label": "GitHub 仓库",
-          "kind": "other",
-          "domain": "github.com"
-        }
-      ],
       "placements": [
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
           "rank": 1,
-          "state": "history",
+          "state": "fresh",
           "observed_at": "2026-12-24T11:14:03.304641+00:00",
-          "signal": "0 赞"
+          "signal": "0 赞",
+          "published_at": "2026-12-22T00:00:00.000Z",
+          "title": "Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.37769",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.37769",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/andreyshelopugin/WhoIsOnThePitch",
+          "domain": "github.com"
         }
       ],
       "zh_summary": {
@@ -661,10 +665,10 @@
         {
           "source_id": "alphaxiv",
           "label": "alphaXiv",
-          "rank": 5,
+          "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "4 票",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "15 票",
           "published_at": "2026-12-23T05:03:04.000Z",
           "title": "KDA: Kernel Design Agents"
         }
@@ -981,9 +985,9 @@
       "id": "arxiv:2612.39004",
       "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
       "url": "https://arxiv.org/abs/2612.39004",
-      "summary": "Studies in economics and finance can use the same term for different quantities or agree on an estimate while sharing the assumption that governs its interpretation. The Economic and Financial Foundational Ontology (EFFO) connects economic propositions to their models, measurements and evidential warrants. It spans four foundations, eight core modules and 39 subject areas (1,905 classes, 493 object properties). An ex",
+      "domain": "arxiv.org",
       "published_at": "2026-12-23T00:00:00.000Z",
-      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "summary": "Studies in economics and finance can use the same term for different quantities or agree on an estimate while sharing the assumption that governs its interpretation. The Economic and Financial Foundational Ontology (EFFO) connects economic propositions to their models, measurements and evidential warrants. It spans four foundations, eight core modules and 39 subject areas (1,905 classes, 493 object properties). An ex",
       "sources": [
         {
           "id": "huggingface",
@@ -992,34 +996,36 @@
           "color": "#d6a10a"
         }
       ],
-      "links": [
-        {
-          "url": "https://arxiv.org/abs/2612.39004",
-          "label": "原文",
-          "kind": "primary",
-          "domain": "arxiv.org"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.39004",
-          "label": "来源讨论",
-          "kind": "other",
-          "domain": "huggingface.co"
-        },
-        {
-          "url": "https://github.com/hichamelkaissi/effo",
-          "label": "GitHub 仓库",
-          "kind": "other",
-          "domain": "github.com"
-        }
-      ],
       "placements": [
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
           "rank": 2,
-          "state": "history",
+          "state": "fresh",
           "observed_at": "2026-12-24T11:14:03.304641+00:00",
-          "signal": "0 赞"
+          "signal": "0 赞",
+          "published_at": "2026-12-23T00:00:00.000Z",
+          "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.39004",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.39004",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/hichamelkaissi/effo",
+          "domain": "github.com"
         }
       ],
       "zh_summary": {
@@ -1192,10 +1198,10 @@
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
-          "rank": 4,
+          "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "51 赞",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "52 赞",
           "published_at": "2026-12-23T00:00:00.000Z",
           "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence"
         }
@@ -1231,9 +1237,9 @@
       "id": "arxiv:2612.39690",
       "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
       "url": "https://arxiv.org/abs/2612.39690",
-      "summary": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from ",
+      "domain": "arxiv.org",
       "published_at": "2026-12-23T00:00:00.000Z",
-      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "summary": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from ",
       "sources": [
         {
           "id": "huggingface",
@@ -1242,34 +1248,36 @@
           "color": "#d6a10a"
         }
       ],
-      "links": [
-        {
-          "url": "https://arxiv.org/abs/2612.39690",
-          "label": "原文",
-          "kind": "primary",
-          "domain": "arxiv.org"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.39690",
-          "label": "来源讨论",
-          "kind": "other",
-          "domain": "huggingface.co"
-        },
-        {
-          "url": "https://github.com/lsliwko/session-master-kit",
-          "label": "GitHub 仓库",
-          "kind": "other",
-          "domain": "github.com"
-        }
-      ],
       "placements": [
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
           "rank": 4,
-          "state": "history",
+          "state": "fresh",
           "observed_at": "2026-12-24T11:14:03.304641+00:00",
-          "signal": "1 赞"
+          "signal": "1 赞",
+          "published_at": "2026-12-23T00:00:00.000Z",
+          "title": "Session Master Kit: Running a Long-Lived Autonomous Loop"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.39690",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.39690",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/lsliwko/session-master-kit",
+          "domain": "github.com"
         }
       ],
       "zh_summary": {
@@ -1341,9 +1349,9 @@
       "id": "arxiv:2612.39766",
       "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
       "url": "https://arxiv.org/abs/2612.39766",
-      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. ",
+      "domain": "arxiv.org",
       "published_at": "2026-12-23T00:00:00.000Z",
-      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. ",
       "sources": [
         {
           "id": "huggingface",
@@ -1352,34 +1360,36 @@
           "color": "#d6a10a"
         }
       ],
-      "links": [
-        {
-          "url": "https://arxiv.org/abs/2612.39766",
-          "label": "原文",
-          "kind": "primary",
-          "domain": "arxiv.org"
-        },
-        {
-          "url": "https://huggingface.co/papers/2612.39766",
-          "label": "来源讨论",
-          "kind": "other",
-          "domain": "huggingface.co"
-        },
-        {
-          "url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-          "label": "GitHub 仓库",
-          "kind": "other",
-          "domain": "github.com"
-        }
-      ],
       "placements": [
         {
           "source_id": "huggingface",
           "label": "Hugging Face Papers",
-          "rank": 5,
-          "state": "history",
-          "observed_at": "2026-12-24T11:14:03.304641+00:00",
-          "signal": "28 赞"
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "191 赞",
+          "published_at": "2026-12-23T00:00:00.000Z",
+          "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.39766",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.39766",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+          "domain": "github.com"
         }
       ],
       "zh_summary": {
@@ -1450,8 +1460,8 @@
           "label": "GitHub Trending",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "今日 +526 ★",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "今日 +424 ★",
           "published_at": "",
           "title": "earendil-works/pi"
         }
@@ -1532,7 +1542,7 @@
           "label": "GitHub Trending",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "今日 +550 ★",
           "published_at": "",
           "title": "google-gemini/demolab"
@@ -1574,8 +1584,8 @@
           "label": "GitHub Trending",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "今日 +441 ★",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "今日 +265 ★",
           "published_at": "",
           "title": "google/skills"
         }
@@ -1696,8 +1706,8 @@
           "label": "GitHub Trending",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "今日 +1,249 ★",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "今日 +1,267 ★",
           "published_at": "",
           "title": "nextlevelbuilder/ui-ux-pro-max-skill"
         }
@@ -1738,8 +1748,8 @@
           "label": "GitHub Trending",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
-          "signal": "今日 +2,957 ★",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
+          "signal": "今日 +1,654 ★",
           "published_at": "",
           "title": "NVIDIA/NOCA"
         }
@@ -1942,7 +1952,7 @@
           "label": "AI Alignment Forum",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-22T23:39:44+00:00",
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]"
@@ -2026,7 +2036,7 @@
           "label": "AI Alignment Forum",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:45:09+00:00",
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]"
@@ -2152,7 +2162,7 @@
           "label": "AI Alignment Forum",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-23T03:38:42+00:00",
           "title": "My personal takes on METR’s alignment assessment of Anthropic models"
@@ -2194,7 +2204,7 @@
           "label": "AI Alignment Forum",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-19T23:45:21+00:00",
           "title": "Five Basic Questions About Reward Hacking on METR Tasks"
@@ -2236,7 +2246,7 @@
           "label": "AI Alignment Forum",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-19T05:46:17+00:00",
           "title": "Towards Scalable Weight-Sparse Models"
@@ -2414,7 +2424,7 @@
           "label": "Anthropic",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
@@ -2456,7 +2466,7 @@
           "label": "Anthropic",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-17T00:00:00+00:00",
           "title": "Introducing Claude Conjectures"
@@ -2498,7 +2508,7 @@
           "label": "Anthropic",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-18T00:00:00+00:00",
           "title": "Expanding our safeguards on AI research"
@@ -2540,7 +2550,7 @@
           "label": "Anthropic",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Piloting a speed limit on AI self-improvement"
@@ -2582,7 +2592,7 @@
           "label": "Anthropic",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Updating Claude’s constitution"
@@ -2816,7 +2826,7 @@
           "label": "Google DeepMind",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-16T16:00:35+00:00",
           "title": "Advancing frontier cyber defense with Gemini Titanium"
@@ -2858,7 +2868,7 @@
           "label": "Google DeepMind",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-22T14:02:46+00:00",
           "title": "Bringing real-time security oversight to AI agents"
@@ -2900,7 +2910,7 @@
           "label": "Google DeepMind",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-15T17:53:30+00:00",
           "title": "How Gemini 4 is helping scientists accelerate their research"
@@ -2942,7 +2952,7 @@
           "label": "Google DeepMind",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-16T20:03:38+00:00",
           "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1"
@@ -2984,7 +2994,7 @@
           "label": "Google DeepMind",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-15T18:01:30+00:00",
           "title": "Lyria 4: Evolving music generation into co-production"
@@ -3262,8 +3272,8 @@
       "title": "Open-Source Agent Evaluation Platform",
       "url": "https://metr.org/blog/2026-12-17-hawk/",
       "domain": "metr.org",
-      "published_at": "2026-12-17T00:00:00-08:00",
-      "summary": "",
+      "published_at": "2026-12-17T08:00:00+00:00",
+      "summary": "METR maintains Hawk , an open-source AI evaluation platform: infrastructure for running large-scale and long-duration agentic evaluations, in which an AI model uses tools over many steps to complete a task. Hawk is already used by multiple organizations, including the EU AI Office , Trajectory Labs , SaferAI , and SecureBio , and is available to any organization that needs to evaluate AI agents’ capabilities and prop",
       "sources": [
         {
           "id": "metr",
@@ -3278,9 +3288,9 @@
           "label": "METR",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
-          "published_at": "2026-12-17T00:00:00-08:00",
+          "published_at": "2026-12-17T08:00:00+00:00",
           "title": "Open-Source Agent Evaluation Platform"
         }
       ],
@@ -3304,8 +3314,8 @@
       "title": "Summary of METR's review of evidence regarding Amazon Ergo",
       "url": "https://metr.org/blog/2026-12-22-amazon-ergo/",
       "domain": "metr.org",
-      "published_at": "2026-12-22T00:00:00-08:00",
-      "summary": "",
+      "published_at": "2026-12-22T08:00:00+00:00",
+      "summary": "Note: Amazon reviewed this post prior to publication and provided feedback around our description of the engagement, which we incorporated. This did not involve redaction of any conclusions or key information. As part of a light touch, experimental engagement, Amazon provided METR with the following information relevant to loss-of-control risks from their new model, Amazon Ergo: Scores on some capability benchmarks f",
       "sources": [
         {
           "id": "metr",
@@ -3320,9 +3330,9 @@
           "label": "METR",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
-          "published_at": "2026-12-22T00:00:00-08:00",
+          "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Summary of METR's review of evidence regarding Amazon Ergo"
         }
       ],
@@ -3346,8 +3356,8 @@
       "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
       "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
       "domain": "metr.org",
-      "published_at": "2026-12-22T00:00:00-08:00",
-      "summary": "",
+      "published_at": "2026-12-22T08:00:00+00:00",
+      "summary": "Download PDF Primary assessment window: Sep 28, 2026 – early November (frontier model: Model 4) Scope: Anthropic agreed to a scope broader than the full scope of our alignment assessment proposal ; for this report, we elected to focus on the scope of our proposal ( details ). Access: Anthropic provided the access we described as necessary, most of the access we described as additionally helpful, and broad access to s",
       "sources": [
         {
           "id": "metr",
@@ -3362,9 +3372,9 @@
           "label": "METR",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
-          "published_at": "2026-12-22T00:00:00-08:00",
+          "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models"
         }
       ],
@@ -3388,8 +3398,8 @@
       "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
       "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
       "domain": "metr.org",
-      "published_at": "2026-12-22T00:00:00-08:00",
-      "summary": "",
+      "published_at": "2026-12-22T08:00:00+00:00",
+      "summary": "Download PDF Primary assessment window: Mid-October – early December Scope: Anthropic agreed to a scope broader than the full scope of our monitoring and control assessment proposal ; for this report, we elected to focus on four of the five questions in that scope ( details ). Access: Anthropic provided access to most of the items listed in our proposal; we did not prioritize requesting additional access ( details ).",
       "sources": [
         {
           "id": "metr",
@@ -3404,9 +3414,9 @@
           "label": "METR",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
-          "published_at": "2026-12-22T00:00:00-08:00",
+          "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems"
         }
       ],
@@ -3430,8 +3440,8 @@
       "title": "Five Basic Questions About Reward Hacking on METR Tasks",
       "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
       "domain": "metr.org",
-      "published_at": "2026-12-19T00:00:00-08:00",
-      "summary": "",
+      "published_at": "2026-12-19T08:00:00+00:00",
+      "summary": "Executive summary LLMs sometimes reward hack: they score well on tasks by pursuing strategies that violate developers’ explicit or implicit guidelines. Examples of reward hacking include finding and using a hidden answer key , exploiting the grader’s blind spots , and tampering with the evaluation itself . In this post, I investigate reward hacking behaviors of 14 LLMs released between February and September 2026 on ",
       "sources": [
         {
           "id": "metr",
@@ -3446,9 +3456,9 @@
           "label": "METR",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
-          "published_at": "2026-12-19T00:00:00-08:00",
+          "published_at": "2026-12-19T08:00:00+00:00",
           "title": "Five Basic Questions About Reward Hacking on METR Tasks"
         }
       ],
@@ -3542,7 +3552,7 @@
           "label": "OpenAI",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "Animating worlds"
@@ -3584,7 +3594,7 @@
           "label": "OpenAI",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-22T19:00:00+00:00",
           "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra"
@@ -3626,7 +3636,7 @@
           "label": "OpenAI",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-22T12:00:00+00:00",
           "title": "An update on OpenAI’s approach to safety cases"
@@ -3668,7 +3678,7 @@
           "label": "OpenAI",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-22T00:00:00+00:00",
           "title": "Opening an OpenAI Office in Canada"
@@ -3710,7 +3720,7 @@
           "label": "OpenAI",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "A Sonnet for Another Machine"
@@ -3877,9 +3887,9 @@
       "id": "url:https://thinkingmachines.ai/news/inkling-interaction",
       "title": "New Inkling Interaction Model",
       "url": "https://thinkingmachines.ai/news/inkling-interaction/",
-      "summary": "",
+      "domain": "thinkingmachines.ai",
       "published_at": "2026-12-22T19:03:56+00:00",
-      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "summary": "",
       "sources": [
         {
           "id": "hackernews",
@@ -3888,28 +3898,30 @@
           "color": "#ff6600"
         }
       ],
-      "links": [
-        {
-          "url": "https://thinkingmachines.ai/news/inkling-interaction/",
-          "label": "原文",
-          "kind": "primary",
-          "domain": "thinkingmachines.ai"
-        },
-        {
-          "url": "https://news.ycombinator.com/item?id=51011477",
-          "label": "来源讨论",
-          "kind": "other",
-          "domain": "news.ycombinator.com"
-        }
-      ],
       "placements": [
         {
           "source_id": "hackernews",
           "label": "Hacker News",
           "rank": 5,
-          "state": "history",
+          "state": "fresh",
           "observed_at": "2026-12-24T11:14:03.304641+00:00",
-          "signal": "93 分 · 15 评论"
+          "signal": "93 分 · 15 评论",
+          "published_at": "2026-12-22T19:03:56+00:00",
+          "title": "New Inkling Interaction Model"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+          "domain": "thinkingmachines.ai"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51011477",
+          "domain": "news.ycombinator.com"
         }
       ],
       "zh_summary": {
@@ -3940,7 +3952,7 @@
           "label": "Transluce Research",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:31:53.888291+00:00",
+          "observed_at": "2026-12-24T21:20:01.926587+00:00",
           "signal": "",
           "published_at": "2026-12-18",
           "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents"

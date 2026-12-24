@@ -8,7 +8,7 @@
     "url": "https://www.anthropic.com/news",
     "order": "第三方 RSS 镜像 · 近 14 天"
   },
-  "generated_at": "2026-12-24T11:31:53.888291+00:00",
+  "generated_at": "2026-12-24T21:20:01.926587+00:00",
   "items": [
     {
       "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -36,7 +36,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/piloting-a-speed-limit",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -51,7 +51,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/updating-claudes-constitution",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -66,7 +66,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/expanding-safeguards-ai-research",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -81,7 +81,52 @@
       "github_url": "",
       "id": "url:https://anthropic.com/conjectures",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "rank": 6,
+      "published_at": "2026-12-16T00:00:00+00:00",
+      "summary": "We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://anthropic.com/news/model-hardware-standard-arm",
+      "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "rank": 8,
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "summary": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "rank": 7,
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "summary": "Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://anthropic.com/news/policy-principles-embedded-evaluators",
+      "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     }

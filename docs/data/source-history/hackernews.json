@@ -8,8 +8,53 @@
     "url": "https://news.ycombinator.com/",
     "order": "官方 Top Stories"
   },
-  "generated_at": "2026-12-24T11:31:53.888291+00:00",
+  "generated_at": "2026-12-24T21:20:01.926587+00:00",
   "items": [
+    {
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "rank": 2,
+      "published_at": "2026-12-24T20:02:13+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51042083",
+      "signal": "137 分 · 38 评论",
+      "github_url": "",
+      "id": "url:https://github.com/openai/codex/issues/70477",
+      "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets",
+      "url": "https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records",
+      "rank": 5,
+      "published_at": "2026-12-24T17:05:01+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51040075",
+      "signal": "131 分 · 51 评论",
+      "github_url": "",
+      "id": "url:https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records",
+      "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+      "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+      "rank": 4,
+      "published_at": "2026-12-24T15:42:51+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51039008",
+      "signal": "330 分 · 152 评论",
+      "github_url": "",
+      "id": "url:https://jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu",
+      "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "New technology can diagnose four deadly diseases in an hour with little blood",
       "url": "https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
@@ -181,6 +226,21 @@
       "legacy": true
     },
     {
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "rank": 1,
+      "published_at": "2026-12-23T19:17:45+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51027595",
+      "signal": "551 分 · 234 评论",
+      "github_url": "",
+      "id": "url:https://semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
       "id": "url:https://adriankrebs.ch/hn-lab-sentiment",
       "title": "Show HN: Tracking HN sentiment on AI labs and their models",
       "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
@@ -319,6 +379,21 @@
       "id": "url:https://borischerny.com/ai/2026/12/21/software-singularity.html",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
       "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Getting Started with Open Models",
+      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+      "rank": 3,
+      "published_at": "2026-12-21T14:59:51+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=50991550",
+      "signal": "285 分 · 36 评论",
+      "github_url": "",
+      "id": "url:https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+      "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     }

@@ -8,7 +8,7 @@
     "url": "https://huggingface.co/papers",
     "order": "Daily Papers 当日原生热榜"
   },
-  "generated_at": "2026-12-24T11:31:53.888291+00:00",
+  "generated_at": "2026-12-24T21:20:01.926587+00:00",
   "items": [
     {
       "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
@@ -28,16 +28,16 @@
     {
       "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
       "url": "https://arxiv.org/abs/2612.39625",
-      "rank": 4,
+      "rank": 5,
       "published_at": "2026-12-23T00:00:00.000Z",
       "summary": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-",
       "discussion_url": "https://huggingface.co/papers/2612.39625",
-      "signal": "51 赞",
+      "signal": "52 赞",
       "github_url": "https://github.com/inclusionAI/Agent-Venus",
       "source_date": "2026-12-24",
       "id": "arxiv:2612.39625",
       "first_collected_at": "2026-12-24T11:31:53.888291+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -59,15 +59,16 @@
     {
       "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
       "url": "https://arxiv.org/abs/2612.39766",
-      "rank": 5,
+      "rank": 1,
       "published_at": "2026-12-23T00:00:00.000Z",
       "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. ",
       "discussion_url": "https://huggingface.co/papers/2612.39766",
-      "signal": "28 赞",
+      "signal": "191 赞",
       "github_url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+      "source_date": "2026-12-24",
       "id": "arxiv:2612.39766",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -436,16 +437,16 @@
     {
       "title": "Parallelizing Flows for One-Pass Action Generation",
       "url": "https://arxiv.org/abs/2612.37079",
-      "rank": 2,
+      "rank": 3,
       "published_at": "2026-12-22T00:00:00.000Z",
       "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising",
       "discussion_url": "https://huggingface.co/papers/2612.37079",
-      "signal": "77 赞",
+      "signal": "92 赞",
       "github_url": "https://github.com/ky-ji/OneFlow",
       "source_date": "2026-12-24",
       "id": "arxiv:2612.37079",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -471,16 +472,16 @@
     {
       "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
       "url": "https://arxiv.org/abs/2612.37536",
-      "rank": 1,
+      "rank": 2,
       "published_at": "2026-12-22T00:00:00.000Z",
       "summary": "MemoraX W1 memory-writing models use two-stage supervised and reinforcement learning with quality and length rewards to produce structured memories, while an Efficient Writer reduces serialized memory tokens and offline distillation enables mode switching.",
       "discussion_url": "https://huggingface.co/papers/2612.37536",
-      "signal": "122 赞",
+      "signal": "155 赞",
       "github_url": "",
       "source_date": "2026-12-24",
       "id": "arxiv:2612.37536",
       "first_collected_at": "2026-12-24T11:31:53.888291+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -591,16 +592,16 @@
     {
       "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
       "url": "https://arxiv.org/abs/2612.32044",
-      "rank": 3,
+      "rank": 4,
       "published_at": "2026-12-19T00:00:00.000Z",
       "summary": "A gradient-projection method for LoRA-based multimodal continual instruction tuning reduces catastrophic forgetting by attenuating update components aligned with dominant recent gradient directions.",
       "discussion_url": "https://huggingface.co/papers/2612.32044",
-      "signal": "58 赞",
+      "signal": "60 赞",
       "github_url": "https://github.com/AMAP-ML/DiGPro",
       "source_date": "2026-12-24",
       "id": "arxiv:2612.32044",
       "first_collected_at": "2026-12-24T11:31:53.888291+00:00",
-      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
       "original_links": [],
       "legacy": false
     }
