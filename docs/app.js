@@ -54,7 +54,7 @@
 
   function formatRelativeTime(isoStr) {
     if (!isoStr) return "";
-    const t = Date.parse(isoStr);
+    const t = Date.parse(sourceInstant(isoStr));
     if (Number.isNaN(t)) return "";
     const diffMin = Math.max(0, Math.round((Date.now() - t) / 60000));
     if (diffMin < 15) return "刚刚";
@@ -64,25 +64,45 @@
     return `${Math.round(diffHr / 24)}天前`;
   }
 
+  const BEIJING_TZ = "Asia/Shanghai";
+  const beijingDateTime = new Intl.DateTimeFormat("en", {
+    timeZone: BEIJING_TZ, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+
+  function timeParts(isoStr) {
+    const utc = sourceInstant(isoStr);
+    const d = new Date(utc);
+    if (Number.isNaN(d.getTime())) return null;
+    return Object.fromEntries(beijingDateTime.formatToParts(d).map(({type, value}) => [type, value]));
+  }
+
+  function sourceInstant(isoStr) {
+    const raw = String(isoStr);
+    // Source times without an offset use UTC in the collector, not the browser's zone.
+    return /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(raw)
+      ? raw.replace(" ", "T") + "Z" : raw;
+  }
+
   function formatFullTime(isoStr) {
     if (!isoStr) return "-";
+    // Preserve dates that have no time information; don't invent midnight.
     if (/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr;
-    const d = new Date(isoStr);
-    if (Number.isNaN(d.getTime())) return isoStr;
-    return d.toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+    const p = timeParts(isoStr);
+    return p ? p.year + "-" + p.month + "-" + p.day + " " + p.hour + ":" + p.minute + "（北京时间）" : isoStr;
   }
 
   function formatCompactDateTime(isoStr) {
     if (!isoStr) return "-";
     const m = String(isoStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (m) return `${Number(m[2])}月${Number(m[3])}日`;
-    const t = Date.parse(isoStr);
+    if (m) return Number(m[2]) + "月" + Number(m[3]) + "日";
+    const t = Date.parse(sourceInstant(isoStr));
     if (Number.isNaN(t)) return isoStr;
     const diffHr = (Date.now() - t) / 3600000;
     if (diffHr >= 0 && diffHr < 1) return "刚刚";
-    if (diffHr >= 1 && diffHr < 24) return `${Math.round(diffHr)}小时前`;
-    const d = new Date(t);
-    return `${d.getMonth() + 1}月${d.getDate()}日`;
+    if (diffHr >= 1 && diffHr < 24) return Math.round(diffHr) + "小时前";
+    const p = timeParts(isoStr);
+    return p ? Number(p.month) + "月" + Number(p.day) + "日" : isoStr;
   }
 
   function domainFromUrl(url) {
@@ -214,6 +234,22 @@
   }
 
   function renderSidebar() {
+    const hash = location.hash || "#/";
+    const sourceRoute = hash.match(/^#\/(?:source|entry)\/([a-z_]+)/);
+    const isDailyTopic = hash.startsWith("#/topic/");
+    const isDaily = isDailyTopic || (!sourceRoute && hash === "#/" && state.nav === "all" && (state.sort === "latest" || state.sort === "categories"));
+    const sourceEl = document.getElementById("sidebar-sources");
+    const boards = (state.live && state.live.boards) || [];
+    const activeSource = sourceRoute && sourceRoute[1];
+    sourceEl.innerHTML = boards.map((board, i) => {
+      const active = activeSource === board.id;
+      return `<a class="sidebar-link sidebar-source ${i === 3 ? 'sidebar-source-break' : ''} ${active ? 'active' : ''}" href="#/source/${encodeURIComponent(board.id)}" ${active ? 'aria-current="page"' : ''}>
+        <span class="cat-box" style="background:${esc(board.color)}"></span><span class="sidebar-source-label">${esc(board.label)}</span>
+        ${board.state === 'disabled' ? '<small class="sidebar-source-unavailable">未接入</small>' : ''}</a>`;
+    }).join("") || '<span class="sidebar-heading">来源数据尚未加载</span>';
+    sourceEl.querySelectorAll("a").forEach((link) => { link.onclick = () => document.getElementById("d-layout").classList.remove("sidebar-open"); });
+    document.getElementById("sidebar-daily-section").hidden = !isDaily;
+
     const catEl = document.getElementById("sidebar-categories");
     catEl.innerHTML = state.data.categories
       .map(
@@ -236,19 +272,19 @@
       .join("");
 
     document.querySelectorAll("[data-nav]").forEach((btn) => {
-      const isLiveNav = btn.dataset.nav === "live" && state.sort === "live";
-      const isActive = isLiveNav || (state.sort !== "live" && state.sort !== "archive" && !state.category && !state.date && state.nav === btn.dataset.nav);
+      const isActive = !sourceRoute && (
+        (btn.dataset.nav === "live" && hash === "#/" && state.sort === "live")
+        || (btn.dataset.nav === "archive" && hash === "#/" && state.sort === "archive")
+        || (btn.dataset.nav === "bookmarks" && hash === "#/" && state.nav === "bookmarks")
+        || (btn.dataset.nav === "all" && isDaily));
       btn.classList.toggle("active", isActive);
       btn.onclick = () => {
-        if (btn.dataset.nav === "live") {
-          state.sort = "live";
-          state.nav = "all";
-        } else {
-          state.nav = btn.dataset.nav;
-          if (state.sort === "live" || state.sort === "archive") state.sort = "latest";
-        }
+        const target = btn.dataset.nav;
+        state.sort = target === "live" ? "live" : target === "archive" ? "archive" : "latest";
+        state.nav = target === "bookmarks" ? "bookmarks" : "all";
         state.category = "";
         state.date = "";
+        state.source = "";
         document.getElementById("d-layout").classList.remove("sidebar-open");
         goHome();
       };
@@ -267,6 +303,7 @@
     dateEl.querySelectorAll("[data-date]").forEach((btn) => {
       btn.onclick = () => {
         state.date = state.date === btn.dataset.date ? "" : btn.dataset.date;
+        state.nav = "all";
         if (state.sort === "live" || state.sort === "archive" || state.sort === "categories") state.sort = "latest";
         document.getElementById("d-layout").classList.remove("sidebar-open");
         goHome();
@@ -342,6 +379,42 @@
       ["engineering", "工程"],
       ["official", "官方与研究机构"],
     ];
+    const primaryList = (board) => {
+      // A pre-upgrade HF snapshot used the undated submissions endpoint;
+      // never display that order as the current Daily Papers hot list.
+      const oldHf = board.id === "huggingface" && board.order === "Daily Papers 原始顺序";
+      const fresh = board.state === "fresh" && !oldHf;
+      const label = oldHf ? "等待日榜刷新" : fresh ? "已更新" : board.state === "stale" ? "旧数据" : "不可用";
+      const rows = (fresh ? board.items : []).slice(0, 5).filter((r) => {
+        const item = details.get(r.id) || {};
+        return !q || [r.title, item.summary, JSON.stringify(item.zh_summary || {})].join(" ").toLowerCase().includes(q);
+      }).map((r) => {
+        const item = details.get(r.id) || {};
+        const date = r.published_at || r.first_collected_at;
+        return `<li class="primary-list-row">
+          <span class="primary-list-rank">${esc(r.rank)}</span>
+          <div class="primary-list-title-cell">
+            <a class="primary-list-title ${state.visited.includes(r.id) ? "visited" : ""}" href="#/entry/${encodeURIComponent(board.id)}/${encodeURIComponent(r.id)}" title="${esc(r.title)}">${esc(r.title)}</a>
+            ${item.zh_summary ? '<span class="source-zh" title="含中文分析">中</span>' : ""}
+          </div>
+          <span class="primary-list-signal" title="${esc(r.signal || "")}">${esc(r.signal || "—")}</span>
+          <span class="primary-list-time" title="${esc(formatFullTime(date))}">${date ? esc(formatCompactDateTime(date)) : "—"}</span>
+          <a class="primary-list-direct" href="${esc(r.discussion_url || r.url)}" target="_blank" rel="noopener" title="直达源站">↗</a>
+        </li>`;
+      }).join("");
+      const checked = board.observed_at ? formatFullTime(board.observed_at) : "";
+      const sourceDate = fresh && board.items[0] && board.items[0].source_date;
+      return `<section class="primary-source-list">
+        <header class="primary-list-header">
+          <a class="primary-list-name" href="#/source/${encodeURIComponent(board.id)}">${esc(board.label)}</a>
+          <span class="primary-list-caption">${esc(board.order)}${sourceDate ? " · " + esc(sourceDate) : ""} · <span class="source-status source-status-${oldHf ? "stale" : esc(board.state)}">${label}</span>${checked ? " · " + esc(checked) : ""}</span>
+          <a class="primary-list-history" href="#/source/${encodeURIComponent(board.id)}">收录历史 →</a>
+          <a class="source-direct" href="${esc(board.url)}" target="_blank" rel="noopener">源站 ↗</a>
+        </header>
+        ${oldHf ? '<p class="source-board-error">旧快照是近期投稿序列，不作为当日原生榜展示。</p>' : board.error ? `<p class="source-board-error">${esc(board.error)}</p>` : ""}
+        ${rows ? `<ol class="primary-list-rows">${rows}</ol>` : '<p class="source-board-empty">暂无当前数据</p>'}
+      </section>`;
+    };
     const card = (board) => {
       const stale = board.state === "stale";
       const fresh = board.state === "fresh";
@@ -381,7 +454,7 @@
         const boards = live.boards.filter((b) => b.group === group);
         if (!boards.length) return "";
         return `<section class="source-group ${group === "primary" ? "source-group-primary" : ""}">
-          <h2>${label}</h2><div class="source-board-grid">${boards.map(card).join("")}</div>
+          <h2>${label}</h2>${group === "primary" ? `<div class="primary-list-stack">${boards.map(primaryList).join("")}</div>` : `<div class="source-board-grid">${boards.map(card).join("")}</div>`}
         </section>`;
       }).join("")}`;
   }
@@ -536,7 +609,8 @@
           <button class="nav-tab ${state.sort === "live" ? "active" : ""}" data-sort="live">来源榜</button>
           <button class="nav-tab ${state.sort === "latest" ? "active" : ""}" data-sort="latest">历史日刊</button>
           <button class="nav-tab ${state.sort === "archive" ? "active" : ""}" data-sort="archive">已分析</button>
-          <button class="nav-tab ${state.sort === "categories" ? "active" : ""}" data-sort="categories">板块</button>
+          ${state.nav === "all" && (state.sort === "latest" || state.sort === "categories")
+            ? `<button class="nav-tab ${state.sort === "categories" ? "active" : ""}" data-sort="categories">日刊板块</button>` : ""}
         </div>
       </div>`;
 
@@ -821,7 +895,7 @@
       if (!state.notes[topic.id]) state.notes[topic.id] = [];
       state.notes[topic.id].push({
         text,
-        time: new Date().toLocaleString("zh-CN", { hour12: false }),
+        time: formatFullTime(new Date().toISOString()),
       });
       saveJSON("adb_notes", state.notes);
       renderDetail(topic.id);
@@ -991,7 +1065,7 @@
       if (!state.notes[item.id]) state.notes[item.id] = [];
       state.notes[item.id].push({
         text,
-        time: new Date().toLocaleString("zh-CN", { hour12: false }),
+        time: formatFullTime(new Date().toISOString()),
       });
       saveJSON("adb_notes", state.notes);
       rememberLiveItem(item);
@@ -1013,12 +1087,19 @@
     renderSidebar();
     const hash = location.hash || "#/";
     const mSource = hash.match(/^#\/source\/([a-z_]+)(?:\/(\d+))?$/);
-    if (mSource) { renderSourceHistory(mSource[1], Number(mSource[2] || 1), hash); return; }
+    if (mSource) {
+      state.sort = "live"; state.nav = "all"; state.category = ""; state.date = ""; state.source = "";
+      renderSourceHistory(mSource[1], Number(mSource[2] || 1), hash); return;
+    }
     const mEntry = hash.match(/^#\/entry\/([a-z_]+)\/(.+)$/);
-    if (mEntry) { renderSourceEntry(mEntry[1], decodeURIComponent(mEntry[2]), hash); return; }
+    if (mEntry) {
+      state.sort = "live"; state.nav = "all"; state.category = ""; state.date = ""; state.source = "";
+      renderSourceEntry(mEntry[1], decodeURIComponent(mEntry[2]), hash); return;
+    }
     state.historyBack = "";
     const mTopic = hash.match(/^#\/topic\/(.+)$/);
     if (mTopic) {
+      state.sort = "latest"; state.nav = "all";
       renderDetail(decodeURIComponent(mTopic[1]));
       return;
     }

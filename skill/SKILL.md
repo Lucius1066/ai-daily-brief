@@ -9,7 +9,7 @@ Repository: Lucius1066/ai-daily-brief.
 
 ## Summary-only mode (usual daily enrichment)
 
-The website refreshes every 4h without an LLM. Its main boards are the **native HN, alphaXiv, HF top 5**, and secondary sources have their own lists and permanent histories. There is no common heat index, recommendation system, or personalized ranking. Never change the native rank/order, fill unavailable boards with other sources, or generate claims from popularity.
+The website refreshes every 4h without an LLM. Its main boards are the **native HN, alphaXiv Hot, HF Daily Papers page top 5**, and secondary sources have their own lists and permanent histories. There is no common heat index, recommendation system, or personalized ranking. Never change the native rank/order, fill unavailable boards with other sources, or generate claims from popularity.
 
 1. Pull latest main. Inspect candidates from each source as needed:
    ```bash

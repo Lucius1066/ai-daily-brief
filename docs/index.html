@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Daily Brief</title>
-  <link rel="stylesheet" href="app.css?v=20261224-source-boards" />
+  <link rel="stylesheet" href="app.css?v=20261224-source-sidebar" />
 </head>
 <body>
   <header class="d-header">
@@ -35,18 +35,25 @@
       <nav class="sidebar-section">
         <button class="sidebar-link active" data-nav="live">来源榜</button>
         <button class="sidebar-link" data-nav="all">历史日刊</button>
+        <button class="sidebar-link" data-nav="archive">已分析</button>
         <button class="sidebar-link" data-nav="bookmarks">我的收藏</button>
         <a class="sidebar-link" href="https://github.com/Lucius1066/ai-daily-brief/discussions" target="_blank" rel="noopener">GitHub Discussions ↗</a>
       </nav>
 
-      <div class="sidebar-section">
-        <div class="sidebar-heading">板块</div>
-        <div id="sidebar-categories"></div>
-      </div>
+      <nav class="sidebar-section" aria-label="来源板块">
+        <div class="sidebar-heading">来源板块</div>
+        <div id="sidebar-sources"></div>
+      </nav>
 
-      <div class="sidebar-section">
-        <div class="sidebar-heading">期号</div>
-        <div id="sidebar-dates"></div>
+      <div id="sidebar-daily-section" hidden>
+        <div class="sidebar-section">
+          <div class="sidebar-heading">日刊板块</div>
+          <div id="sidebar-categories"></div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-heading">日刊期号</div>
+          <div id="sidebar-dates"></div>
+        </div>
       </div>
     </aside>
 
@@ -55,6 +62,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=20261224-source-boards"></script>
+  <script src="app.js?v=20261224-source-sidebar"></script>
 </body>
 </html>

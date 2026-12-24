@@ -1,4 +1,5 @@
 import contextlib
+import html
 import io
 import json
 import tempfile
@@ -251,11 +252,35 @@ class ParserTests(unittest.TestCase):
         self.assertEqual([(r["title"], r["rank"]) for r in result], [("first", 1), ("second", 2)])
 
     def test_hf_native_rank_not_upvotes(self):
-        papers = [{"title": "first", "paper": {"id": "2612.12345", "upvotes": 1}},
-                  {"title": "second", "paper": {"id": "2612.12346", "upvotes": 100}}]
-        with patch.object(fetch, "fetch_json", return_value=papers):
+        # Official Daily Papers HTML has the visible heading order and metadata.
+        # Deliberately reverse metadata/upvote order to detect accidental sorting.
+        props = {"dateString": "2026-12-24", "isTrending": False, "dailyPapers": [
+            {"title": "second", "paper": {"id": "2612.12346", "upvotes": 100}},
+            {"title": "first", "paper": {"id": "2612.12345", "upvotes": 1}},
+        ]}
+        page = ('<div data-target="DailyPapers" data-props="' + html.escape(json.dumps(props), quote=True)
+                + '"><h3><a href="/papers/2612.12345">first</a></h3>'
+                '<h3><a href="/papers/2612.12346">second</a></h3></div>')
+        with patch.object(fetch, "http_get", return_value=page.encode()), patch.object(fetch, "fetch_json") as api:
             result = fetch.fetch_hf(fetch.SOURCE_BY_ID["huggingface"])
+            api.assert_not_called()
         self.assertEqual([r["title"] for r in result], ["first", "second"])
+        self.assertEqual([r["rank"] for r in result], [1, 2])
+        self.assertEqual(result[0]["source_date"], "2026-12-24")
+
+    def test_hf_heading_fallback_uses_only_per_paper_metadata(self):
+        page = b'<h3><a href="/papers/2612.12345">first</a></h3>'
+        with patch.object(fetch, "http_get", return_value=page), patch.object(fetch, "fetch_json",
+                return_value={"id": "2612.12345", "title": "first", "upvotes": 42}) as api:
+            result = fetch.fetch_hf(fetch.SOURCE_BY_ID["huggingface"])
+            api.assert_called_once_with("https://huggingface.co/api/papers/2612.12345")
+        self.assertEqual(result[0]["signal"], "42 赞")
+
+    def test_hf_trending_not_daily_fails_closed(self):
+        props = html.escape(json.dumps({"isTrending": True, "dailyPapers": []}), quote=True)
+        page = '<div data-target="DailyPapers" data-props="' + props + '"><h3><a href="/papers/2612.12345">trending</a></h3></div>'
+        with patch.object(fetch, "http_get", return_value=page.encode()), self.assertRaises(ValueError):
+            fetch.fetch_hf(fetch.SOURCE_BY_ID["huggingface"])
 
     def test_alphaxiv_exclusive_native_link(self):
         papers = {"papers": [{"title": "Decision Assistants", "universal_paper_id": "2612.decision-assistants",
