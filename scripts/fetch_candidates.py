@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
@@ -51,7 +52,7 @@ SOURCES = [
          "https://www.alphaxiv.org/", "Hot · 近 3 天",
          "https://api.alphaxiv.org/papers/v3/feed?sort=Hot&pageNum=0&pageSize=5&interval=3%20Days"),
     spec("huggingface", "primary", "Hugging Face Papers", "HF", "#d6a10a",
-         "https://huggingface.co/papers", "Daily Papers 原始顺序", "https://huggingface.co/api/daily_papers?limit=5"),
+         "https://huggingface.co/papers", "Daily Papers 当日原生热榜", "https://huggingface.co/papers"),
     spec("lesswrong", "safety", "LessWrong", "LW", "#57785a",
          "https://www.lesswrong.com/", "Frontpage RSS · 近 14 天", "https://www.lesswrong.com/feed.xml?view=frontpage"),
     spec("alignmentforum", "safety", "AI Alignment Forum", "AF", "#527c77",
@@ -191,19 +192,76 @@ def fetch_hn(source):
     return result
 
 
+class HFDailyPage(HTMLParser):
+    """Read the public Daily Papers page's visible ranked headings.
+
+    The default undated daily_papers API lists recent submissions, while
+    sort=trending selects a different, site-wide Trending Papers view. Neither
+    represents the ordering of the Daily Papers page.
+    """
+    def __init__(self):
+        super().__init__()
+        self.heading = False
+        self.ids = []
+        self.daily = None
+        self.trending = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("data-target") == "DailyPapers":
+            try:
+                props = json.loads(a.get("data-props", ""))
+                if isinstance(props, dict):
+                    self.trending = bool(props.get("isTrending"))
+                    if not self.trending and isinstance(props.get("dailyPapers"), list):
+                        self.daily = props
+            except (TypeError, ValueError):
+                pass
+        if tag == "h3":
+            self.heading = True
+        if tag == "a" and self.heading:
+            url = urlparse(a.get("href", ""))
+            if url.hostname not in {None, "huggingface.co", "www.huggingface.co"}:
+                return
+            match = re.fullmatch(r"/papers/(\d{4}\.\d{4,5})/?", url.path)
+            if match and match.group(1) not in self.ids:
+                self.ids.append(match.group(1))
+
+    def handle_endtag(self, tag):
+        if tag == "h3":
+            self.heading = False
+
+
 def fetch_hf(source):
-    data = require_list(fetch_json(source["endpoint"]), "HF Daily Papers")
+    page = HFDailyPage()
+    page.feed(http_get(source["endpoint"]).decode("utf-8"))
+    # Metadata embedded in the public page avoids further requests. If absent,
+    # the visible heading sequence remains the authority; use the documented
+    # per-paper API only for metadata, never for rank.
+    if page.trending:
+        raise ValueError("Hugging Face returned Trending Papers, not Daily Papers")
+    entries = (page.daily or {}).get("dailyPapers", [])
+    metadata = {(it.get("paper") or {}).get("id"): it for it in entries if isinstance(it, dict)}
+    if not page.ids:
+        if page.daily is not None and not entries:
+            return []
+        raise ValueError("Hugging Face Daily Papers headings not found")
+    if entries and any(aid not in metadata for aid in page.ids[:LIMIT]):
+        raise ValueError("Hugging Face Daily Papers heading/metadata mismatch")
     result = []
-    for rank, item in enumerate(data[:LIMIT], 1):
-        paper = item.get("paper") or {}
-        aid = paper_id(paper.get("id"))
-        if not aid:
-            raise ValueError("HF paper identifier missing")
-        result.append(row(item.get("title") or paper.get("title"), f"https://arxiv.org/abs/{aid}", rank,
-                          published_at=paper.get("publishedAt") or item.get("publishedAt") or "",
-                          summary=paper.get("ai_summary") or item.get("summary") or paper.get("summary"),
-                          discussion_url=f"https://huggingface.co/papers/{aid}",
-                          github_url=paper.get("githubRepo"), signal=f"{paper.get('upvotes', 0)} 赞"))
+    for rank, aid in enumerate(page.ids[:LIMIT], 1):
+        item = metadata.get(aid, {})
+        paper = item.get("paper") or fetch_json(f"https://huggingface.co/api/papers/{aid}")
+        if not isinstance(paper, dict) or paper.get("id") != aid:
+            raise ValueError("Hugging Face paper metadata unavailable")
+        r = row(item.get("title") or paper.get("title"), f"https://arxiv.org/abs/{aid}", rank,
+                published_at=paper.get("publishedAt") or "",
+                summary=paper.get("ai_summary") or item.get("summary") or paper.get("summary"),
+                discussion_url=f"https://huggingface.co/papers/{aid}",
+                github_url=paper.get("githubRepo"), signal=f"{paper.get('upvotes', 0)} 赞")
+        if page.daily and page.daily.get("dateString"):
+            r["source_date"] = page.daily["dateString"]
+        result.append(r)
     return result
 
 

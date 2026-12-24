@@ -6,7 +6,7 @@
 
 ## 首页与细榜
 
-- 主榜并列展示 Hacker News 官方 Top Stories、alphaXiv Hot（3天）、Hugging Face Daily Papers 当轮原生前 5 项。保持原生顺序；同来源的重复文章不补位。失败时只标记状态、上次成功时间和历史入口，不拿历史条目冒充当前 Top 5。
+- 主榜按源采用紧凑横向条目列表，分别展示 Hacker News 官方 Top Stories、alphaXiv Hot（3天）、Hugging Face Daily Papers 当轮原生前 5 项。保持原生顺序；同来源的重复文章不补位。失败时只标记状态、上次成功时间和历史入口，不拿历史条目冒充当前 Top 5。
 - 次级分组：AI 安全（LessWrong / AI Alignment Forum）、开源模型与研究社区（Reddit）、工程（Lobsters / GitHub Trending）、官方与研究机构（OpenAI、Anthropic、Google DeepMind、Transluce Research、METR）。每个来源分别展示最近收录预览，最多 5 条、最多回看近 14 天。新内容少时就显示少量。
 - 点击来源进入细榜，永久保留实际收录过的文章，按来源提供的原始发布时间倒序，缺失时用首次收录时间。25 条/页；仅加载所打开的来源文件。重复刷新同一文章不会重新计入新文章。
 - 同一文章的不同来源行保持独立，使用共同 canonical ID 和中文分析；LessWrong/Alignment Forum 的同 ID 交叉发布不视为两份独立证据。精确 URL、arXiv ID、LW/AF post ID 用于身份判断；不按标题相似或关联仓库合并不同文章。
@@ -18,7 +18,7 @@
 |---|---|
 | [Hacker News](https://github.com/HackerNews/API) | 官方 topstories.json，按返回 ID 顺序读取前 5 |
 | [alphaXiv](https://www.alphaxiv.org/) | Hot feed (3 Days)，兼容独家论文的真实页面标识 |
-| [HF Papers](https://huggingface.co/papers) | Daily Papers API 原始顺序 |
+| [HF Papers](https://huggingface.co/papers) | Daily Papers 官网当日可见榜位（不使用无日期 API 或全站 Trending；原文元数据来自同页/官方 API） |
 | [LessWrong](https://www.lesswrong.com/feed.xml?view=frontpage)、[Alignment Forum](https://www.alignmentforum.org/feed.xml) | 站点 RSS，近14天按发布时间 |
 | [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/)、[r/MachineLearning](https://www.reddit.com/r/MachineLearning/) | **暂未接入**。Reddit 官方已宣布于 2026-11-13 停止 RSS；未配置获授权 API，不绕行访问限制。[官方说明](https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026) |
 | [Lobsters](https://lobste.rs/hottest.json) | Hottest 公共 JSON 顺序 |

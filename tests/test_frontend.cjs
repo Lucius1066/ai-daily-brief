@@ -15,7 +15,7 @@ const native = (id, title, rank) => ({id, title, rank, published_at: "2026-12-24
   url: "https://example.test/" + id, discussion_url: "", summary: "", signal: "42 points"});
 const hn = src("hackernews", "primary", "Hacker News");
 const ax = src("alphaxiv", "primary", "alphaXiv");
-const hf = src("huggingface", "primary", "Hugging Face");
+const hf = {...src("huggingface", "primary", "Hugging Face"), order: "Daily Papers 当日原生热榜"};
 const lw = src("lesswrong", "safety", "LessWrong");
 const oldHistory = {
   source: hn,
@@ -33,9 +33,9 @@ const global = {
   }),
 };
 vm.createContext(global);
-vm.runInContext(source.replace("  boot();", "  globalThis.test = {state, renderList, renderSourceBoards, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems};"), global);
-const {state, renderList, renderSourceBoards, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems} = global.test;
-state.data = {topics: [], categories: [], issues: []};
+vm.runInContext(source.replace("  boot();", "  globalThis.test = {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems};"), global);
+const {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems} = global.test;
+state.data = {topics: [], categories: [{id: "consensus", name: "旧跨榜共识", color: "#000"}], issues: [{date: "2026-12-24"}]};
 const shared = {...native("shared", "Canonical paper", 1), sources:[hn,ax], zh_summary:{tldr:"已核实"}};
 state.live = {
   generated_at:"2026-12-24T11:00:00Z",
@@ -65,6 +65,52 @@ async function main() {
   assert.match(view(), /#\/source\/hackernews/);
   assert.match(view(), /#\/entry\/hackernews\/shared/);
   assert.doesNotMatch(view(), /热度指数|综合热度|↑30/);
+  assert.doesNotMatch(view(), /data-sort="categories"/);
+
+  assert.match(view(), /primary-list-row/);
+  assert.equal((view().match(/class="primary-source-list"/g) || []).length, 3);
+  assert.doesNotMatch(view(), /class="source-board primary-board"/);
+  assert.match(view(), /2026-12-24 19:00（北京时间）/);
+  assert.equal(formatFullTime("2026-12-24T11:14:00Z"), "2026-12-24 19:14（北京时间）");
+  assert.equal(formatFullTime("2026-12-24T16:30:00Z"), "2026-12-25 00:30（北京时间）");
+  assert.equal(formatFullTime("2026-12-24T11:14:00"), "2026-12-24 19:14（北京时间）");
+  assert.equal(formatFullTime("2026-12-24"), "2026-12-24");
+  assert.equal(formatCompactDateTime("2020-01-01T20:00:00Z"), "1月2日");
+
+  // Navigation is flat by actual source, not the historical editorial categories.
+  renderSidebar();
+  const sidebar = () => document.getElementById("sidebar-sources").innerHTML;
+  const dailySidebar = () => document.getElementById("sidebar-daily-section");
+  assert.match(sidebar(), /#\/source\/hackernews/);
+  assert.match(sidebar(), /#\/source\/alphaxiv/);
+  assert.match(sidebar(), /#\/source\/huggingface/);
+  assert.match(sidebar(), /#\/source\/lesswrong/);
+  assert.doesNotMatch(sidebar(), /旧跨榜共识/);
+  assert.equal(dailySidebar().hidden, true);
+  state.sort = "latest";
+  renderSidebar();
+  assert.equal(dailySidebar().hidden, false);
+  global.location.hash = "#/source/lesswrong";
+  renderSidebar();
+  assert.equal(dailySidebar().hidden, true);
+  assert.match(sidebar(), /href="#\/source\/lesswrong" aria-current="page"/);
+  render(); // Enter a source from the historical view; its Back leads to the live source overview.
+  assert.equal(state.sort, "live");
+  assert.equal(state.nav, "all");
+  global.location.hash = "#/";
+  state.sort = "live";
+
+  // Old HF submissions snapshot cannot masquerade as the daily hot page.
+  const saved = state.live.boards[2];
+  state.live.boards[2] = {...saved, state: "fresh", order: "Daily Papers 原始顺序",
+    items:[native("oldhf", "Old wrong HF order", 1)]};
+  renderList();
+  assert.doesNotMatch(view(), /Old wrong HF order/);
+  assert.match(view(), /等待日榜刷新/);
+  state.live.boards[2] = {...saved, state: "fresh", items:[native("newhf", "Native HF paper", 1)]};
+  renderList();
+  assert.match(view(), /Native HF paper/);
+  state.live.boards[2] = saved;
 
   state.sort="archive";
   renderList();
