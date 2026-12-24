@@ -3,75 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Daily Brief — 前沿信息元聚合社区</title>
-  <meta name="description" content="Discourse 风格前沿 AI 与工程早报社区：聚合 Hugging Face Daily Papers、alphaXiv、Hacker News、GitHub Trending 与核心实验室动态" />
+  <title>AI Daily Brief</title>
   <link rel="stylesheet" href="app.css" />
 </head>
 <body>
   <header class="d-header">
-    <div class="d-header-inner">
-      <a href="#/" class="brand" id="brand-link">
-        <span class="brand-mark">AI</span>
-        <span class="brand-text">
-          <strong>AI Daily Brief</strong>
-          <small>Meta-Aggregator Forum</small>
-        </span>
-      </a>
-
-      <div class="header-search">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="search-input" type="search" placeholder="搜索论文、模型、实验室或关键词... (按 / 聚焦)" autocomplete="off" />
+    <div class="d-header-wrap">
+      <div class="header-left">
+        <button id="sidebar-toggle" class="header-icon-btn" aria-label="切换侧边栏" title="侧边栏">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#/" class="site-title">AI Daily Brief</a>
       </div>
 
-      <div class="header-actions">
-        <button id="bookmark-filter-btn" class="icon-btn" title="只看收藏">☆ 收藏 <span id="bookmark-count" class="count-pill">0</span></button>
-        <button id="theme-toggle" class="icon-btn" title="切换深浅主题">☾ 暗色</button>
-        <a class="icon-btn" href="https://github.com/Lucius1066/ai-daily-brief/discussions" target="_blank" rel="noopener">Discussions ↗</a>
-        <a class="icon-btn" href="https://github.com/Lucius1066/ai-daily-brief" target="_blank" rel="noopener">GitHub</a>
+      <div class="header-right">
+        <div class="search-wrap" id="search-wrap">
+          <input id="search-input" type="search" placeholder="搜索话题..." autocomplete="off" />
+        </div>
+        <button id="search-toggle" class="header-icon-btn" aria-label="搜索" title="搜索 (/)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button id="theme-toggle" class="header-icon-btn" aria-label="切换主题" title="切换深浅色">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <div class="d-shell">
-    <aside class="d-sidebar" id="sidebar">
-      <div class="sidebar-group">
-        <div class="sidebar-label">导航</div>
-        <button class="sidebar-item active" data-nav="all">
-          <span class="nav-icon">☰</span> 全部话题
-          <span class="nav-count" id="count-all">0</span>
-        </button>
-        <button class="sidebar-item" data-nav="consensus">
-          <span class="nav-icon">🔥</span> 跨榜热议
-          <span class="nav-count" id="count-consensus">0</span>
-        </button>
-        <button class="sidebar-item" data-nav="deep_dive">
-          <span class="nav-icon">✦</span> 精选深挖
-          <span class="nav-count" id="count-deep">0</span>
-        </button>
-        <button class="sidebar-item" data-nav="bookmarks">
-          <span class="nav-icon">★</span> 我的收藏与笔记
-          <span class="nav-count" id="count-bookmarks">0</span>
-        </button>
-      </div>
+  <div class="d-layout" id="d-layout">
+    <aside class="d-sidebar" id="d-sidebar">
+      <nav class="sidebar-section">
+        <button class="sidebar-link active" data-nav="all">话题</button>
+        <button class="sidebar-link" data-nav="bookmarks">我的收藏</button>
+        <a class="sidebar-link" href="https://github.com/Lucius1066/ai-daily-brief/discussions" target="_blank" rel="noopener">GitHub Discussions ↗</a>
+      </nav>
 
-      <div class="sidebar-group">
-        <div class="sidebar-label">板块 CATEGORIES</div>
+      <div class="sidebar-section">
+        <div class="sidebar-heading">板块</div>
         <div id="sidebar-categories"></div>
       </div>
 
-      <div class="sidebar-group">
-        <div class="sidebar-label">信源 SOURCES</div>
-        <div id="sidebar-sources" class="source-chip-list"></div>
-      </div>
-
-      <div class="sidebar-group">
-        <div class="sidebar-label">日期归档 ISSUES</div>
+      <div class="sidebar-section">
+        <div class="sidebar-heading">期号</div>
         <div id="sidebar-dates"></div>
       </div>
     </aside>
 
-    <main class="d-main" id="main-content">
-      <div class="loading-box">正在加载论坛话题...</div>
+    <main id="main-outlet" class="main-outlet">
+      <div class="empty-msg">加载中...</div>
     </main>
   </div>
 
