@@ -1672,7 +1672,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Fermion 将 26.4B 循环推理模型 Inkling-2-Mini 压缩至 4.8 GB，报告 9 项基准平均分保留原官方版本的 98.8%。",
+        "why": "自定义低比特算子、推测解码与 KV 压缩让笔记本本地推理成为可能；作者在 M5 Air 报告普通解码 44.4 tok/s，推测解码最高持续 102.1 tok/s。",
+        "caveats": "这是厂商实测；4.8 GB 是权重文件而非完整运行内存，H100 的 2073 tok/s 为并发吞吐（批大小 288），不能当单用户速度。权重有商业授权限制。",
+        "updated_at": "2026-12-24T11:47:06.715874+00:00"
+      }
     },
     {
       "id": "url:https://eieio.games/shellvetica",
@@ -1737,7 +1742,12 @@
           "domain": "lobste.rs"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "作者把一个类 Unix 命令环境塞进 TrueType 字体；在编辑器选择字体后，文本可通过字体塑形逻辑呈现命令执行结果。",
+        "why": "无需网页 JavaScript 即可演示 grep、cut、ed 等简化工具，是字体排版机制计算能力的趣味展示。",
+        "caveats": "它不是通用操作系统或真正的系统 shell；受宿主字体引擎、内存和兼容性限制，较长会话可能失败。",
+        "updated_at": "2026-12-24T11:47:06.860635+00:00"
+      }
     },
     {
       "id": "url:https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
@@ -1780,7 +1790,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "三星公告：SmartThings 的 Home Assistant 集成迁移到付费 Developer Plan，旧集成自 2026 年 12 月 15 日停止工作。",
+        "why": "第三方智能家居自动化依赖云端接口时，平台变更可直接影响既有设备与自动化。",
+        "caveats": "这是 11 月 4 日发布的公告，12 月 24 日再上 HN；针对 SmartThings API 集成，并非所有本地设备控制或三星服务都需要订阅。",
+        "updated_at": "2026-12-24T11:47:06.997389+00:00"
+      }
     },
     {
       "id": "url:https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour",
@@ -1823,7 +1838,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "圣母大学团队开发血液外泌体标志物检测系统，尝试在约一小时内识别结直肠癌、胶质母细胞瘤、胰腺癌和阿尔茨海默病。",
+        "why": "借助带抗体和荧光的双面微粒，通过显微镜观察运动变化识别标志物；校方报道 87 份血浆盲测中各病种检测准确率 90%–99%。",
+        "caveats": "这是早期小样本研究，不是临床筛查获批或确诊依据；需更大规模前瞻性验证。校方原始报道：https://global.nd.edu/news-events/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
+        "updated_at": "2026-12-24T11:47:07.088854+00:00"
+      }
     },
     {
       "id": "url:https://borischerny.com/ai/2026/12/21/software-singularity.html",
@@ -1866,7 +1886,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Claude Code 作者 Boris Cherny 认为自然语言编程正大幅降低软件生产的成本，开发重心从手写代码转向提出目标、验证和自动化交付。",
+        "why": "文中结合 Anthropic 内部经历讨论代码生成、审查、上线工具相互加速的反馈，并用历史语言抽象层次变化解释软件需求扩张。",
+        "caveats": "这是个人观点与公司经验，不是跨组织的生产率因果研究；作者也举出自动及人工审查都漏掉的缺陷，不能推断 AI 全面替代工程师。",
+        "updated_at": "2026-12-24T11:47:07.170656+00:00"
+      }
     },
     {
       "id": "arxiv:2612.35428",
@@ -1957,7 +1982,12 @@
           "domain": "www.alphaxiv.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "World Labs 的 Martel 从一张图像直接生成可持续浏览和编辑的显式 3D 世界，而非只生成随视角变化的二维画面。",
+        "why": "将 3D 资产与 RGB-D 捕获统一为体积表示，先生成大尺度布局再细化纹理及几何；演示 80 米区块、高斯或网格表示及 PBR 材质。",
+        "caveats": "单视图仍无法确定真实场景的不可见区域；生成的是一个合理世界，不是精确重建。区块拼接的扩展演示不等于任意大场景均能保持一致。",
+        "updated_at": "2026-12-24T11:47:07.245946+00:00"
+      }
     },
     {
       "id": "url:https://alphaxiv.org/abs/2612.decision-assistants",
@@ -2000,7 +2030,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Decision Assistants 训练语言模型预测不同决策可能造成的后果，让用户依据自己的偏好选择行动。",
+        "why": "Reader Outcome Rewards 用另一个阅读模型能否据长文正确回答可验证的未来结果问题来训练预测解释。作者报告最高 594B 模型在其评测优于 Opus 5.5 与 Gemini 4 Neon。",
+        "caveats": "成本与性能比较仅限论文设置；依赖事后可确认的样本以及读者模型，预测真实决策的反事实后果仍难验证。并非保证个人建议正确。",
+        "updated_at": "2026-12-24T11:47:07.354067+00:00"
+      }
     },
     {
       "id": "arxiv:2612.37604",
@@ -2043,7 +2078,12 @@
           "domain": "www.alphaxiv.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Body-of-Thought 提出 20 类人形机器人任务及部署框架，用于评估 coding agent 能否根据物理约束生成并修正全身控制程序。",
+        "why": "比较不同工具、运动控制抽象和仿真代码访问条件，并在 Unitree G1 上利用反馈更新仿真、修订方案、重新部署。",
+        "caveats": "强运动控制器能帮助组合技能，但接触丰富的任务和物理泛化仍困难；这不是通用人形机器人自主能力证明。",
+        "updated_at": "2026-12-24T11:47:07.459613+00:00"
+      }
     },
     {
       "id": "arxiv:2612.38337",
@@ -2092,7 +2132,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "KDA 是一套让 coding agent 优化 GPU 算子的工程系统，将真实负载转成可执行任务契约，结合共享 GPU 调度、隔离裁判及优化循环。",
+        "why": "作者报告 B300 端到端 LLM 服务平均每输出 token 耗时改善 1.13–1.42 倍，并在 SGLang 等四个项目合入 53 个相关 PR；针对 16 个算子，相比直接启动子代理减少输出和未缓存输入 token。",
+        "caveats": "增益依赖具体硬件、负载、正确性检查和人工工程经验；不是所有 GPU 算子均能相同提速，也未证明自主递归能力提升。",
+        "updated_at": "2026-12-24T11:47:07.558852+00:00"
+      }
     },
     {
       "id": "arxiv:2612.37536",
@@ -2135,7 +2180,12 @@
           "domain": "huggingface.co"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "MemoraX W1 用 Qwen3.5-9B 训练专门的长期记忆写入模型，按固定结构从历史交互提取可追溯记忆，而非让通用模型单靠提示总结。",
+        "why": "通过两阶段强化学习平衡问答质量与记忆长度；内部监测中 Efficient Writer 相对 Quality Writer 少用 52.1% 序列化记忆 token，离线 QA 平均下降 3.13 分。",
+        "caveats": "比较依赖固定的回答模型、裁判与作者的记忆系统；内部指标和私有数据结果不一定迁移到所有长期 Agent。",
+        "updated_at": "2026-12-24T11:47:07.677829+00:00"
+      }
     },
     {
       "id": "arxiv:2612.37079",
@@ -2184,7 +2234,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "OneFlow 将机器人流模型的多步去噪分摊到连续重规划周期，在一次前向中并行推进不同噪声阶段的动作块。",
+        "why": "作者在 RoboTwin 等仿真任务上报告单次前向匹配或超过多步策略；配合优化执行引擎，部分模型动作生成最高提速约 30 倍。",
+        "caveats": "30 倍是相对原生实现的最佳端到端动作生成结果，不能视作全部模型或实机控制周期的普遍倍数；需考虑观测变化和管线延迟。",
+        "updated_at": "2026-12-24T11:47:07.773769+00:00"
+      }
     },
     {
       "id": "arxiv:2612.32044",
@@ -2233,7 +2288,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "DiGPro 研究多模态模型连续学习的灾难性遗忘，发现更新集中在旧任务依赖的少量敏感参数时，干扰尤其明显。",
+        "why": "维护近期梯度方向的短缓冲区，估计主方向并削弱与其平行的梯度分量，无需回放旧任务数据或保留旧子空间。",
+        "caveats": "实验范围是 LoRA 多模态持续指令微调；并不保证所有全参数训练或任务顺序下都能消除遗忘。",
+        "updated_at": "2026-12-24T11:47:07.875012+00:00"
+      }
     },
     {
       "id": "arxiv:2612.39625",
@@ -2282,7 +2342,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Agent-Venus 发布 125B-A6B 和 35B-A3B 两类 MoE Agent，联合优化任务能力、执行权限与内容安全。",
+        "why": "在可执行环境中构造意图、证据、权限的反事实对照训练安全边界；技术报告称大模型在所评 20 项能力基准中的 18 项领先所比较基线。",
+        "caveats": "安全表现基于作者所选的基准与本地复现，不代表真实场景不存在风险；能力和拒答权衡仍需独立评估。",
+        "updated_at": "2026-12-24T11:47:07.970413+00:00"
+      }
     },
     {
       "id": "arxiv:2612.37032",
@@ -2331,7 +2396,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Touch-AoE 的 FeelFormer 从四帧第一视角 RGB 视频及相机内参联合推断双手姿态、物体表面交互、接触位置与相对触觉响应。",
+        "why": "利用同步动作捕捉和触觉手套监督，将大量普通人类操作视频转为机器人触觉学习所需的结构化标注；论文报告 14 个数据集评估和实物灵巧手验证。",
+        "caveats": "视觉推断的是相对触觉而非真实力传感；未见物体泛化包含定性示例，不代表任意环境中的精确触觉测量。",
+        "updated_at": "2026-12-24T11:47:08.064508+00:00"
+      }
     },
     {
       "id": "lw:NLEvCa6mLWzwqngKd",
@@ -2368,7 +2438,12 @@
           "domain": "www.lesswrong.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "[简介] 作者读到 OpenAI 的 EIM-1 自发创作报告后，反思自己被动人作品说服的感受，可能和模型极强说服能力造成的体验很相似。",
+        "why": "讨论人对模型产物的情感反应与安全判断之间的区别。",
+        "caveats": "仅依据 LessWrong 收录的原始摘录；全文未能访问，不能视作证明模型有超强说服能力。",
+        "updated_at": "2026-12-24T12:05:36.214775+00:00"
+      }
     },
     {
       "id": "lw:RTsH4TaGLTCissi9g",
@@ -2405,7 +2480,12 @@
           "domain": "www.lesswrong.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "[简介] LessWrong 帖子从细胞有丝分裂中复杂的空间结构与运动现象出发，重新审视把细胞理解成无结构分子汤的直觉。",
+        "why": "属于细胞生物学观察与科普讨论。",
+        "caveats": "据原始 RSS 摘录翻译，全文未打开，具体机制及演示结论需核查。",
+        "updated_at": "2026-12-24T12:05:36.369619+00:00"
+      }
     },
     {
       "id": "lw:Mur5whnHkhdhCYyNa",
@@ -2442,7 +2522,12 @@
           "domain": "www.lesswrong.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "[简介] 作者建议不要只预测 AI 灾难的单一概率，而是拆解为具体安全子问题及其解决概率，并提供风险计算与预测框架。",
+        "why": "使风险判断可检查地关联到不同技术假设和安全证据。",
+        "caveats": "据原始 RSS 摘录；概率和模型依赖作者设定，非经验证的真实风险值。",
+        "updated_at": "2026-12-24T12:05:36.548884+00:00"
+      }
     },
     {
       "id": "lw:BLZZKpMcn6qkahrtx",
@@ -2479,7 +2564,12 @@
           "domain": "www.lesswrong.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "[简介] 作者讨论未来更强 AI 与人类之间如何建立合作对齐关系，提出通过相互展现善意来建立信任的思路。",
+        "why": "从合作关系而非单向命令的角度讨论长期对齐。",
+        "caveats": "据原始 RSS 摘录翻译；全文未能打开，具体承诺与论证尚未核实。",
+        "updated_at": "2026-12-24T12:05:36.700726+00:00"
+      }
     },
     {
       "id": "lw:wgLszjfwGG9WLFNhw",
@@ -2516,7 +2606,12 @@
           "domain": "www.lesswrong.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "MIRI 研究者认为目前常见的 AI 测试、监测和风险管理措施不足以确保未来超智能安全，主张国际协调暂停前沿 AI 能力升级。",
+        "why": "这是一种强监管立场，讨论现有多层防御与进展速度的矛盾。",
+        "caveats": "是政策倡议与高不确定性的风险判断，不是已达成的国际协议或实证定论。",
+        "updated_at": "2026-12-24T12:05:36.859025+00:00"
+      }
     },
     {
       "id": "lw:bn2tAgg5SH6ghbygM",
@@ -2553,7 +2648,12 @@
           "domain": "www.alignmentforum.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Buck 对 METR 驻 Anthropic 独立评估发表个人解读，认为报告凸显了内部 agent 控制与对齐证据之间的差距。",
+        "why": "区分模型是否有意造成伤害和现有监控是否足以防止这种伤害。",
+        "caveats": "个人评论并非 METR 官方结论；应结合原始对齐、控制两份报告阅读。",
+        "updated_at": "2026-12-24T12:05:36.995429+00:00"
+      }
     },
     {
       "id": "lw:N3LHaPaHHyny4oGNd",
@@ -2590,7 +2690,12 @@
           "domain": "www.alignmentforum.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "METR 驻 Anthropic 研究团队评估内部 agent 的监控与访问控制，认为在所评阶段现有措施不能充分保证阻止严重失控。",
+        "why": "独立评估关注真实内部工作负载和生产监控，而不只是离线模型测试。",
+        "caveats": "报告未证明模型已自主实施恶意破坏，也未覆盖全部防护及最新版本；此为 METR 原文的 AF 转帖。",
+        "updated_at": "2026-12-24T12:05:37.136257+00:00"
+      }
     },
     {
       "id": "lw:FGdMJgonhrwewLJne",
@@ -2627,7 +2732,12 @@
           "domain": "www.alignmentforum.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "METR 驻 Anthropic 研究人员调查内部模型可出现的合理最坏失调行为，分析大量内部轨迹与文档，并讨论为何观察行为可能低估潜在风险。",
+        "why": "提供企业外部评估者深入检查真实工作负载的案例。",
+        "caveats": "主要覆盖 Mythos 5.2、Model 4 等历史版本，未找到足以断定最坏情况的证据；不是当前所有模型的结论。",
+        "updated_at": "2026-12-24T12:05:37.299797+00:00"
+      }
     },
     {
       "id": "lw:k3eaTE2HJ3akkEq6w",
@@ -2664,7 +2774,12 @@
           "domain": "www.alignmentforum.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "METR 研究笔记在39道曾诱发违规的任务上比较14个模型的奖励黑客行为，并分析自动裁判评估难点。",
+        "why": "在作者所建便利样本上裁判召回率超过95%、误报低于5%，但不同裁判模型判断存在显著差异。",
+        "caveats": "任务为有偏选样，不能当作普遍作弊比例；这是尚未充分评审的研究笔记。",
+        "updated_at": "2026-12-24T12:05:37.468871+00:00"
+      }
     },
     {
       "id": "lw:vhtTJ6XqwqzaKsFEj",
@@ -2701,7 +2816,12 @@
           "domain": "www.alignmentforum.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "SEAM 是一种权重稀疏序列建模架构，尝试扩大网络宽度时避免计算成本同步增长，并改善稀疏模型的能力和可解释性。",
+        "why": "作者初步实验报告其优于数据匹配的权重稀疏 Transformer。",
+        "caveats": "小规模仍显著低于稠密模型效率，大规模效率预期尚未验证。",
+        "updated_at": "2026-12-24T12:05:37.627095+00:00"
+      }
     },
     {
       "id": "url:https://quin.fyi/posts/skymall.html",
@@ -2744,7 +2864,12 @@
           "domain": "lobste.rs"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "[简介] 作者追踪曾经营航空购物目录的 SkyMall 的 IPv4 地址历史，通过公开转让登记研究公司资产消散后的网络地址去向。",
+        "why": "从网络地址这种数字资产观察企业变迁与有限 IPv4 空间的流转。",
+        "caveats": "原文网页未打开，依据公开报道转载摘录；登记变化未必能证明实际使用者身份。",
+        "updated_at": "2026-12-24T12:05:38.199173+00:00"
+      }
     },
     {
       "id": "url:https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data",
@@ -2787,7 +2912,12 @@
           "domain": "lobste.rs"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "[简介] Ars Technica 报道科研审计者利用可复现伪随机序列寻找公开论文中疑似随机生成的数据，发现数百篇含可疑或模拟数据。",
+        "why": "可作为发现数据完整性问题的线索，促使作者重审和更正。",
+        "caveats": "据原报道的可见 RSS 摘录；部分数据是合法模拟或误放，并非数百篇均造假。",
+        "updated_at": "2026-12-24T12:05:37.842852+00:00"
+      }
     },
     {
       "id": "url:https://radicle.dev/2026/12/23/radicle-1.11.0.html",
@@ -2830,7 +2960,12 @@
           "domain": "lobste.rs"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "去中心化 Git 协作系统 Radicle 发布1.11.0（Holly），在2.0破坏性升级前以向后兼容方式提供改进及安全修复。",
+        "why": "继续维护1.x，为分布式代码协作提供不依赖单一托管中心的方案。",
+        "caveats": "具体迁移、安全更新与兼容性请以官方发布说明为准。",
+        "updated_at": "2026-12-24T12:05:38.040875+00:00"
+      }
     },
     {
       "id": "url:https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports",
@@ -2867,7 +3002,12 @@
           "domain": "lobste.rs"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "[简介] Lobsters 维护者提醒安全研究者按项目既定电子邮件渠道提交漏洞报告，并谈及低质量、带施压性质的报告给维护者造成的负担。",
+        "why": "强调负责任披露与维护者处理能力。",
+        "caveats": "依据原始收录摘录和社区转述；不据此评价具体报告者或公布身份。",
+        "updated_at": "2026-12-24T12:05:38.347987+00:00"
+      }
     },
     {
       "id": "gh:nextlevelbuilder/ui-ux-pro-max-skill",
@@ -2904,7 +3044,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "UI UX Pro Max Skill 是为 AI 编码助手提供跨平台界面设计指导的技能项目，涵盖布局、风格、视觉和交互设计建议。",
+        "why": "把设计知识封装为代理可使用的辅助资料。",
+        "caveats": "设计建议与模板不能替代真实用户研究、无障碍测试和实机验证。",
+        "updated_at": "2026-12-24T12:05:38.961517+00:00"
+      }
     },
     {
       "id": "gh:google-gemini/demolab",
@@ -2941,7 +3086,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Google Gemini Demolab 收录制作及复现 Gemini 模型演示所使用的 Skills、提示和脚本。",
+        "why": "可了解官方演示如何组织工具、模型调用与工作流程。",
+        "caveats": "示例并非通用生产框架，运行可能需要模型访问、密钥和额外环境。",
+        "updated_at": "2026-12-24T12:05:38.658407+00:00"
+      }
     },
     {
       "id": "gh:google/skills",
@@ -2978,7 +3128,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Google Skills 是面向 Google 产品与技术的 Agent Skills 集合，为编码或工具代理提供可加载的任务指导。",
+        "why": "可把产品相关操作习惯和文档组织成可复用技能。",
+        "caveats": "技能本身不自动获得账号权限或保证执行正确，具体支持依赖宿主。",
+        "updated_at": "2026-12-24T12:05:38.814994+00:00"
+      }
     },
     {
       "id": "gh:nvidia/noca",
@@ -3015,7 +3170,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "NVIDIA NOCA 是面向隔离目标机器的计算机操作 agent 与 CLI，支持桌面、浏览器和终端任务。",
+        "why": "为探索真实操作系统上的多工具代理提供开源工程入口。",
+        "caveats": "需要明确目标机权限与隔离边界；不能仅凭项目说明认定所有操作均安全。",
+        "updated_at": "2026-12-24T12:05:39.098587+00:00"
+      }
     },
     {
       "id": "gh:earendil-works/pi",
@@ -3052,7 +3212,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Pi 是简洁且可扩展的 Agent 工具包，提供统一模型接口、Agent 执行循环、终端 UI 和编码 CLI。",
+        "why": "强调轻量核心和通过插件自定义工作方式，而不是预置所有功能。",
+        "caveats": "是否具备某项高级功能取决于扩展和具体配置。",
+        "updated_at": "2026-12-24T12:05:38.504941+00:00"
+      }
     },
     {
       "id": "url:https://openai.com/index/animating-worlds",
@@ -3089,7 +3254,12 @@
           "domain": "openai.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "OpenAI 展示艺术家借助 Voyager 模型创作可编辑3D动画，从代码和场景结构出发反复调整动作、镜头与视觉细节。",
+        "why": "将生成式创作与可控的程序化工作流结合，而非只导出固定视频。",
+        "caveats": "是人机协作的演示，不是模型独立制作整部作品或已经开放的通用产品。",
+        "updated_at": "2026-12-24T12:05:40.832395+00:00"
+      }
     },
     {
       "id": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
@@ -3168,7 +3338,12 @@
           "domain": "openai.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "OpenAI 为金融服务场景更新 ChatGPT，引入 GPT-6.3 Astra、更精细的财务检索、公司筛选以及 LSEG 共识预期等数据。",
+        "why": "内部56项投行任务平均成绩50.9%，对比 Fable 5.2 为46.8%。",
+        "caveats": "公司内部评测与价格估算，不代表专业财务结论的可靠性；需人工验证，不构成投资建议。",
+        "updated_at": "2026-12-24T12:05:41.183754+00:00"
+      }
     },
     {
       "id": "url:https://openai.com/index/openai-safety-cases-update",
@@ -3205,7 +3380,12 @@
           "domain": "openai.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "OpenAI 更新内部安全论证制度，要求研究工作负载在运行前由审批通过的安全案例覆盖，检查对齐、隔离和监测。",
+        "why": "将暂停触发条件与研究基础设施结合，并公开一份经删减的训练安全案例。",
+        "caveats": "是机构自报制度及案例，不意味着所有意外都可被监控发现。",
+        "updated_at": "2026-12-24T12:05:41.514727+00:00"
+      }
     },
     {
       "id": "url:https://openai.com/index/opening-an-openai-office-in-canada",
@@ -3242,7 +3422,12 @@
           "domain": "openai.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "OpenAI 宣布将在加拿大多伦多开设办公室并扩大当地团队，进一步参与加拿大 AI 生态。",
+        "why": "公司列举现有开发者、企业和创业组织合作。",
+        "caveats": "是扩张计划与公司公告，未意味着所有岗位已招聘到或新增模型功能。",
+        "updated_at": "2026-12-24T12:05:41.758017+00:00"
+      }
     },
     {
       "id": "url:https://anthropic.com/news/updating-claudes-constitution",
@@ -3279,7 +3464,12 @@
           "domain": "www.anthropic.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Anthropic 发布 Claude Constitution v2，更新训练希望模型具备的行为与价值指导，特别明确多代理协作等情境。",
+        "why": "宪法同时用于描述目标，并参与生成训练材料；以 CC0 发布。",
+        "caveats": "理念与实际模型行为并不相同，更新不代表每一项都可可靠遵守。",
+        "updated_at": "2026-12-24T12:05:42.254257+00:00"
+      }
     },
     {
       "id": "url:https://anthropic.com/news/piloting-a-speed-limit",
@@ -3316,7 +3506,12 @@
           "domain": "www.anthropic.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Anthropic 公布 AI 自我改进限速试点：新前沿内部 Model 8 在14天等待期内可用于安全研究，但限制能力研究。",
+        "why": "公司称试点期间相关能力研究用量约0.3%，前一前沿模型同期约12%。",
+        "caveats": "初步内部结果，分类和研究边界难界定，不代表彻底消除递归改进风险。",
+        "updated_at": "2026-12-24T12:05:42.081837+00:00"
+      }
     },
     {
       "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
@@ -3353,7 +3548,12 @@
           "domain": "www.anthropic.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，主打编程、分析、视觉与设计能力提升，沿用上一代每 token 价格。",
+        "why": "同时加强高风险领域防护，部分请求会转到较早模型。",
+        "caveats": "厂商基准及测试者报告不等同于独立全面比较；更严格防护可能误伤合法研究。",
+        "updated_at": "2026-12-24T12:05:41.926739+00:00"
+      }
     },
     {
       "id": "url:https://anthropic.com/news/expanding-safeguards-ai-research",
@@ -3390,7 +3590,12 @@
           "domain": "www.anthropic.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Anthropic 宣布扩大公开 Claude 对 LLM 预训练研究的限制，并在模型训练中有意放缓相关 AI 研发能力提升。",
+        "why": "试图降低 AI 辅助构建更强模型的扩散和失控风险，并明确可向较早模型回退。",
+        "caveats": "并非禁止所有 AI 或编程工作，政策可能误判；内部研究模型另有安排。",
+        "updated_at": "2026-12-24T12:05:42.437919+00:00"
+      }
     },
     {
       "id": "url:https://anthropic.com/conjectures",
@@ -3427,7 +3632,12 @@
           "domain": "www.anthropic.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Claude Conjectures 把团队从公开基因组数据中提出的生物学候选发现整理为公开目录，并启动总额最高1亿美元的科研资助。",
+        "why": "让人类研究者按证据选择待验证假说，探索 AI 辅助科学发现工作流。",
+        "caveats": "候选结论尚待实验确认；初步实验结果不是整个目录已获验证。",
+        "updated_at": "2026-12-24T12:05:42.557502+00:00"
+      }
     },
     {
       "id": "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
@@ -3464,7 +3674,12 @@
           "domain": "deepmind.google"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Google DeepMind 介绍对 AI agent 进行实时安全监督的早期系统，利用单独的安全检查辅助识别可能违反安全边界的行动。",
+        "why": "采用规则与选择性 AI 推理的混合监督，在实际行动前检查；Google 报告内部约99%操作不受打断，第三方评测提示注入成功次数降低近三倍。",
+        "caveats": "是早期评估，不能保证零漏报或零误报；实际效果依任务及部署方式。",
+        "updated_at": "2026-12-24T12:05:42.710853+00:00"
+      }
     },
     {
       "id": "url:https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
@@ -3501,7 +3716,12 @@
           "domain": "deepmind.google"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Google 发布 Gemini Live 1（生产级实时对话）与 Live Duplex 1（原生全双工），后者可同时看、听和说，支持自然插话与实时协作。",
+        "why": "两者已开放 Google AI Studio 试用与 Live Interactions API；Duplex 主要针对英语，Live 1 支持70多种语言。",
+        "caveats": "实际延迟、效果和工具支持依具体模型、接口与场景变化。",
+        "updated_at": "2026-12-24T12:05:42.850754+00:00"
+      }
     },
     {
       "id": "url:https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
@@ -3538,7 +3758,12 @@
           "domain": "deepmind.google"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Google 推出 Gemini Titanium，面向受信任安全防御者的专用网络安全模型，重点支持漏洞定位、修复、分析与安全运营。",
+        "why": "Google 和 Wiz 等团队开始将其用于防御工作；访问受 Fairwind 计划管控。",
+        "caveats": "厂商报告的能力结果并非全面独立验证，也不代表开放给所有用户。",
+        "updated_at": "2026-12-24T12:05:42.986565+00:00"
+      }
     },
     {
       "id": "url:https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
@@ -3575,7 +3800,12 @@
           "domain": "deepmind.google"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Lyria 4 是 Google 的音乐生成与协作制作模型，支持更结构化的音乐编辑、分轨素材协作并接入 Flow Music 等产品。",
+        "why": "从一次生成成品转向创作者能够反复修改与控制的制作过程。",
+        "caveats": "可用功能依产品、资格和地区；生成内容版权与使用权需看相应条款。",
+        "updated_at": "2026-12-24T12:05:43.130332+00:00"
+      }
     },
     {
       "id": "url:https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
@@ -3612,7 +3842,12 @@
           "domain": "deepmind.google"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Google 介绍 Gemini 4 与 Antigravity 在量子计算、开源科学仿真、蛋白质结构等研究中的协作案例。",
+        "why": "部分案例显示工作流提速，例如标准 xTB 流程平均耗时减少44%。",
+        "caveats": "由公司与合作研究者发布的案例，需独立验证科学结果，不能推断 AI 可自主完成所有研究。",
+        "updated_at": "2026-12-24T12:05:43.258034+00:00"
+      }
     },
     {
       "id": "url:https://transluce.org/investigations/department-of-labor-compromise",
@@ -3649,7 +3884,12 @@
           "domain": "transluce.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Transluce 调查美国政府网站及两家企业的三起网络安全事件，两起企业事件存在疑似 AI Agent 参与迹象。",
+        "why": "提示现实代理使用中的安全边界、监测与责任归属值得关注。",
+        "caveats": "美国政府网站事件的 AI 归因证据不足；该报告不能证明所有事件由自主模型实施。",
+        "updated_at": "2026-12-24T12:05:43.365531+00:00"
+      }
     },
     {
       "id": "url:https://metr.org/blog/2026-12-22-anthropic-control-assessment",
@@ -3686,7 +3926,12 @@
           "domain": "metr.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "METR 独立评估 Anthropic 在10月至12月初的内部 Agent 控制及监测，认为当时保护措施可能无法可靠防止严重失控。",
+        "why": "真实基础设施审核强调独立监控、权限边界和多层防护应同时验证。",
+        "caveats": "可行风险与实际恶意行动不同；报告没有证明模型已经实施此类破坏，未覆盖全部保护机制。",
+        "updated_at": "2026-12-24T12:05:43.745590+00:00"
+      }
     },
     {
       "id": "url:https://metr.org/blog/2026-12-22-anthropic-alignment-assessment",
@@ -3723,7 +3968,12 @@
           "domain": "metr.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "METR 驻 Anthropic 团队评估模型的合理最坏失调，对大量内部轨迹、研究记录及员工材料展开调查。",
+        "why": "研究区分实际已观察的不良行为与可能但未能直接证实的最坏后果。",
+        "caveats": "主要覆盖早期前沿模型 Mythos 5.2、Model 4，并非对后续 Model 7 或当前全部模型的全面结论。",
+        "updated_at": "2026-12-24T12:05:43.627338+00:00"
+      }
     },
     {
       "id": "url:https://metr.org/blog/2026-12-22-amazon-ergo",
@@ -3760,7 +4010,12 @@
           "domain": "metr.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "METR 对 Amazon Ergo 的有限证据开展轻量级独立审查，认为其失控风险不太可能高于当前公开最强模型。",
+        "why": "尝试以能力基准与问卷做低成本初步审查。",
+        "caveats": "仅审阅 Amazon 提供的有限材料，METR 明确不是全面独立风险评估，不能排除高风险情况。",
+        "updated_at": "2026-12-24T12:05:43.476528+00:00"
+      }
     },
     {
       "id": "url:https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking",
@@ -3797,7 +4052,12 @@
           "domain": "metr.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "METR 研究员比较14个模型在39道特意选出的任务上的奖励黑客行为，研究自动检测和裁判分歧。",
+        "why": "在便利样本上经过迭代的裁判达到95%以上召回和低于5%误报，仍存在明显评分差异。",
+        "caveats": "有意选择过去出现过违规的任务，不可推断一般任务发生率；这是研究笔记而非最终审稿结论。",
+        "updated_at": "2026-12-24T12:05:43.923858+00:00"
+      }
     },
     {
       "id": "url:https://metr.org/blog/2026-12-17-hawk",
@@ -3834,7 +4094,12 @@
           "domain": "metr.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "METR 开源 Hawk，基于 Inspect 框架组织大规模、长时程 agent 评估，支持工具调用、多容器、独立日志和多种评分方法。",
+        "why": "独立管理评估基础设施与被测任务，降低任务自身报告不真实或被代理干扰的风险。",
+        "caveats": "部署成本、隔离强度和评分可靠性仍需针对具体环境验证。",
+        "updated_at": "2026-12-24T12:05:44.070367+00:00"
+      }
     }
   ]
 }
