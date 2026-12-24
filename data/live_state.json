@@ -1,334 +1,334 @@
 {
-  "runs": 2,
-  "updated_at": "2026-12-24T08:15:36.015891+00:00",
+  "runs": 3,
+  "updated_at": "2026-12-24T08:27:00.150895+00:00",
   "items": {
     "url:https://openai.com/index/surprising-agent-behavior-in-eim1": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 1,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 16,
       "best_rank": 1
     },
     "arxiv:2612.39740": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 16,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 3,
       "best_rank": 2
     },
     "arxiv:2612.37438": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 2,
-      "best_rank": 2
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 1,
+      "best_rank": 1
     },
     "arxiv:2612.38982": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 6,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 4,
       "best_rank": 4
     },
     "arxiv:2612.35478": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 33,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 34,
       "best_rank": 5
     },
     "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 14,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 36,
       "best_rank": 6
     },
     "url:https://openai.com/index/animating-worlds": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 15,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 27,
       "best_rank": 7
     },
     "url:https://openai.com/index/chatgpt-financial-services-updates": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 40,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 48,
       "best_rank": 8
     },
     "url:https://openai.com/index/openai-safety-cases-update": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 48,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 51,
       "best_rank": 9
     },
     "arxiv:2612.38632": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 9,
-      "best_rank": 9
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 7,
+      "best_rank": 7
     },
     "arxiv:2612.35428": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 5,
-      "best_rank": 5
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 2,
+      "best_rank": 2
     },
     "arxiv:2612.39604": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 21,
-      "best_rank": 12
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 8,
+      "best_rank": 8
     },
     "arxiv:2612.35454": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 10,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 11,
       "best_rank": 10
     },
     "url:https://eieio.games/shellvetica": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 4,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 10,
       "best_rank": 4
     },
     "arxiv:2612.39200": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 13,
-      "best_rank": 13
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 9,
+      "best_rank": 9
     },
     "gh:shash42/decision-assistants": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 11,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 12,
       "best_rank": 11
     },
     "url:https://borischerny.com/ai/2026/12/21/software-singularity.html": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 7,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 50,
       "best_rank": 7
     },
     "gh:mlflow/mlflow": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 27,
-      "best_rank": 18
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 13,
+      "best_rank": 13
     },
     "arxiv:2612.38446": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 19,
-      "best_rank": 19
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 14,
+      "best_rank": 14
     },
     "arxiv:2612.37604": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 45,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 37,
       "best_rank": 19
     },
     "url:https://adriankrebs.ch/hn-lab-sentiment": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 12,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 17,
       "best_rank": 12
     },
     "gh:pydantic/pydantic": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 22,
-      "best_rank": 22
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 18,
+      "best_rank": 18
     },
     "arxiv:2612.39286": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 46,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 38,
       "best_rank": 23
     },
     "arxiv:2612.38337": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 41,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 28,
       "best_rank": 23
     },
     "url:https://anthropic.com/news/updating-claudes-constitution": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 18,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 52,
       "best_rank": 18
     },
     "url:https://micjm.com/blog/opus-5.6-most-condescending": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 8,
-      "best_rank": 8
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 6,
+      "best_rank": 6
     },
     "gh:apache/kafka": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 34,
-      "best_rank": 27
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 19,
+      "best_rank": 19
     },
     "arxiv:2612.38570": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 25,
-      "best_rank": 25
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 20,
+      "best_rank": 20
     },
     "arxiv:2612.39739": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 43,
-      "best_rank": 28
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 21,
+      "best_rank": 21
     },
     "url:https://anthropic.com/news/piloting-a-speed-limit": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 28,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 54,
       "best_rank": 28
     },
     "gh:solidjs/solid": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 52,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 45,
       "best_rank": 31
     },
     "arxiv:2612.37079": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 23,
-      "best_rank": 23
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 22,
+      "best_rank": 22
     },
     "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 42,
-      "best_rank": 33
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 55,
+      "best_rank": 32
     },
     "arxiv:2612.36607": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 44,
-      "best_rank": 34
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 39,
+      "best_rank": 33
     },
     "url:https://vectorware.com/blog/beating-cuda-with-ordinary-rust": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 17,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 23,
       "best_rank": 17
     },
     "gh:sveltejs/svelte": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 38,
-      "best_rank": 36
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 33,
+      "best_rank": 33
     },
     "url:https://anthropic.com/news/expanding-safeguards-ai-research": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 50,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 57,
       "best_rank": 37
     },
     "arxiv:2612.39633": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 53,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 44,
       "best_rank": 38
     },
     "url:https://devin.ai/blog/neon-vs-opus": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 20,
-      "best_rank": 20
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 15,
+      "best_rank": 15
     },
     "gh:golang/go": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 35,
-      "best_rank": 35
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 29,
+      "best_rank": 29
     },
     "url:https://openai.com/index/opening-an-openai-office-in-canada": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
       "last_rank": 56,
       "best_rank": 41
     },
     "arxiv:2612.39464": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 51,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 43,
       "best_rank": 42
     },
     "url:https://pagedout.institute/download/PagedOut_010.pdf": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
       "last_rank": 24,
       "best_rank": 24
     },
     "gh:dmlc/xgboost": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 49,
-      "best_rank": 44
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 41,
+      "best_rank": 41
     },
     "url:https://openai.com/index/voyager": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
       "last_rank": 58,
       "best_rank": 45
     },
     "arxiv:2612.38455": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 29,
-      "best_rank": 29
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 25,
+      "best_rank": 25
     },
     "arxiv:2612.37752": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 54,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 47,
       "best_rank": 46
     },
     "url:https://lithowar.com/stand-with-asml": {
@@ -340,87 +340,87 @@
     },
     "gh:vllm-project/vllm": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 39,
-      "best_rank": 39
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 35,
+      "best_rank": 35
     },
     "url:https://openai.com/index/gpt-ada-physics": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
       "last_rank": 59,
       "best_rank": 50
     },
     "url:https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 26,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 30,
       "best_rank": 26
     },
     "gh:n8n-io/n8n": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 30,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 31,
       "best_rank": 30
     },
     "url:https://openai.com/index/next-generation-game-development": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
       "last_rank": 60,
       "best_rank": 53
     },
     "url:https://righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 31,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 40,
       "best_rank": 31
     },
     "gh:electron/electron": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 47,
-      "best_rank": 47
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 46,
+      "best_rank": 46
     },
     "url:https://quin.fyi/posts/skymall.html": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 36,
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 42,
       "best_rank": 36
     },
     "gh:eslint/eslint": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 55,
-      "best_rank": 55
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 49,
+      "best_rank": 49
     },
     "arxiv:2612.39625": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 32,
-      "best_rank": 32
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 26,
+      "best_rank": 26
     },
     "arxiv:2612.37035": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 57,
-      "best_rank": 57
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 53,
+      "best_rank": 53
     },
     "gh:ruvnet/ruview": {
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_seen_at": "2026-12-24T08:15:36.015891+00:00",
-      "seen_runs": 2,
-      "last_rank": 37,
-      "best_rank": 37
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 3,
+      "last_rank": 32,
+      "best_rank": 32
     },
     "url:https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart": {
       "first_seen_at": "2026-12-24T08:15:36.015891+00:00",
@@ -428,6 +428,13 @@
       "seen_runs": 1,
       "last_rank": 3,
       "best_rank": 3
+    },
+    "url:https://fermionresearch.com/research/neutrino-2": {
+      "first_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "last_seen_at": "2026-12-24T08:27:00.150895+00:00",
+      "seen_runs": 1,
+      "last_rank": 5,
+      "best_rank": 5
     }
   }
 }

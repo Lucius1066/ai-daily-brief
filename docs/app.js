@@ -410,9 +410,12 @@
             .join("");
           const srcLabels = (it.sources || []).map((s) => `<span class="discourse-tag">${esc(s.label)}</span>`).join("");
           const zhTag = it.zh_summary ? '<span class="discourse-tag">含中文分析</span>' : "";
+          const seenTag = it.first_seen_at ? `<span class="discourse-tag">发现 ${esc(formatFullTime(it.first_seen_at))}</span>` : "";
           const heatVal = it.heat_index != null ? it.heat_index : "—";
           const hClass = heatClass(it.heat_index);
-          const breakdownTip = (it.signal_breakdown || []).join(" | ");
+          const hd = it.heat_detail || {};
+          const decayHint = hd.decay_factor != null ? `基础 ${hd.base} × 衰减 ${hd.decay_factor} (半衰期 ${hd.half_life_h}h)` : "";
+          const breakdownTip = [decayHint, ...(it.signal_breakdown || [])].filter(Boolean).join(" | ");
           const pubDisplay = formatCompactDateTime(it.published_at || it.first_seen_at);
           const timeTip = `最早发布: ${formatFullTime(it.published_at)} | 首次发现: ${formatFullTime(it.first_seen_at)}`;
 
@@ -424,6 +427,7 @@
                 </div>
                 <div class="link-bottom-line">
                   ${srcLabels}
+                  ${seenTag}
                   ${zhTag}
                 </div>
               </td>
@@ -770,9 +774,13 @@
       `;
     }
 
-    const breakdownHtml = (item.signal_breakdown || [])
-      .map((line) => `<li>${esc(line)}</li>`)
-      .join("");
+    const hd = item.heat_detail || {};
+    const decayLine =
+      hd.decay_factor != null
+        ? `<li>热度计算：基础分 <strong>${esc(hd.base)}</strong> × 时间衰减 <strong>${esc(hd.decay_factor)}</strong>（渠道混合半衰期 ${esc(hd.half_life_h)}h，有效经过 ${esc(hd.effective_age_h)}h${hd.fatigue ? `，霸屏疲劳 -${esc(hd.fatigue)}` : ""}）= <strong>${esc(item.heat_index)}</strong></li>`
+        : "";
+    const breakdownHtml =
+      (item.signal_breakdown || []).map((line) => `<li>${esc(line)}</li>`).join("") + decayLine;
 
     const links = item.links || [{ label: "原文链接", domain: item.domain, url: item.url, kind: "primary" }];
     const oneboxesHtml = links

@@ -79,6 +79,17 @@ SOURCE_WEIGHT = {
     "anthropic_blog": 0.90,
 }
 
+# Natural half-life (hours) per channel: fast news vs slower academic paper fermentation
+SOURCE_HALF_LIFE_HOURS = {
+    "hackernews": 20.0,
+    "github_trending": 24.0,
+    "openai_blog": 30.0,
+    "deepmind_blog": 30.0,
+    "anthropic_blog": 30.0,
+    "huggingface": 60.0,
+    "alphaxiv": 60.0,
+}
+
 LAB_FEEDS = [
     ("openai_blog", "https://openai.com/news/rss.xml"),
     ("deepmind_blog", "https://deepmind.google/blog/rss.xml"),
@@ -541,18 +552,34 @@ def compute_single_board_score(src: str, sig: dict[str, Any]) -> float:
     return min(65.0, 65.0 * blended * min(1.05, weight))
 
 
-def compute_heat_index(c: dict[str, Any], status: str = "steady", rank_delta: int = 0) -> int:
-    """Unified 0-100 cross-platform Heat Index.
+def compute_heat_with_decay(
+    c: dict[str, Any],
+    status: str = "steady",
+    rank_delta: int = 0,
+    first_seen_at: str | None = None,
+    seen_runs: int = 1,
+) -> tuple[int, dict[str, Any]]:
+    """Unified 0-100 cross-platform Heat Index with channel-hybrid half-life decay.
 
-    - Single-board normalized score: 0-65
-    - Multi-board consensus bonus:   0-25 (+18 for 2 boards, +25 for 3+)
-    - Freshness & velocity bonus:    0-10
+    Base (0-100):
+      - Single-board normalized score: 0-65
+      - Multi-board consensus bonus:   0-25 (+18 for 2 boards, +25 for 3+)
+      - Velocity & freshness bonus:    0-10
+
+    Time Decay:
+      - H_mix = mean natural half-life across the channels where this item appeared
+        (fast news ~20-30h, papers ~60h, breakout paper+HN ~40h)
+      - Re-ignition anchor blends true publication age with board first-seen age
+      - D(t) = 0.25 + 0.75 * 2^(-t_eff / H_mix)
+      - Fatigue penalty after 6+ stagnant runs (24h+) prevents stale items camping on top
     """
+    now = datetime.now(timezone.utc)
     sigs = c.get("signals") or {}
     board_scores = [compute_single_board_score(src, sig) for src, sig in sigs.items()]
     single_best = max(board_scores) if board_scores else 20.0
 
-    src_count = len(c.get("sources") or [])
+    sources = c.get("sources") or []
+    src_count = len(sources)
     consensus = 0.0 if src_count <= 1 else (18.0 if src_count == 2 else 25.0)
 
     momentum = 0.0
@@ -561,16 +588,41 @@ def compute_heat_index(c: dict[str, Any], status: str = "steady", rank_delta: in
     elif status == "rising" and rank_delta >= 3:
         momentum += 5.0
 
-    dt = parse_dt(c.get("published_at"))
-    if dt:
-        age_hours = (datetime.now(timezone.utc) - dt).total_seconds() / 3600.0
-        if age_hours <= 24:
-            momentum += 4.0
-        elif age_hours <= 48:
-            momentum += 2.0
+    pub_dt = parse_dt(c.get("published_at"))
+    seen_dt = parse_dt(first_seen_at) or now
+    t_seen_h = max(0.0, (now - seen_dt).total_seconds() / 3600.0)
+    t_pub_h = max(0.0, (now - pub_dt).total_seconds() / 3600.0) if pub_dt else t_seen_h
+
+    if t_pub_h <= 24.0:
+        momentum += 4.0
+    elif t_pub_h <= 48.0:
+        momentum += 2.0
     momentum = min(10.0, momentum)
 
-    return max(10, min(100, round(single_best + consensus + momentum)))
+    base = min(100.0, single_best + consensus + momentum)
+
+    # Channel-weighted hybrid half-life
+    hl_values = [SOURCE_HALF_LIFE_HOURS.get(s, 30.0) for s in sources] or [30.0]
+    half_life_h = sum(hl_values) / len(hl_values)
+
+    has_paper_channel = any(s in {"huggingface", "alphaxiv"} for s in sources)
+    if has_paper_channel:
+        t_eff_h = 0.40 * t_pub_h + 0.60 * t_seen_h
+    else:
+        t_eff_h = 0.75 * t_pub_h + 0.25 * t_seen_h
+
+    decay_factor = 0.25 + 0.75 * (2.0 ** (-t_eff_h / max(1.0, half_life_h)))
+    fatigue = min(12.0, max(0, seen_runs - 6) * 1.5) if status != "rising" else 0.0
+
+    final_score = max(10, min(100, round(base * decay_factor - fatigue)))
+    detail = {
+        "base": round(base),
+        "half_life_h": round(half_life_h, 1),
+        "effective_age_h": round(t_eff_h, 1),
+        "decay_factor": round(decay_factor, 2),
+        "fatigue": round(fatigue, 1),
+    }
+    return final_score, detail
 
 
 def build_signal_breakdown(c: dict[str, Any]) -> list[str]:
@@ -642,7 +694,13 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
             rank_delta = (prev_rank - idx) if isinstance(prev_rank, int) else 0
             status = "rising" if rank_delta >= 3 else "steady"
 
-        heat_index = compute_heat_index(c, status=status, rank_delta=rank_delta)
+        heat_index, heat_detail = compute_heat_with_decay(
+            c,
+            status=status,
+            rank_delta=rank_delta,
+            first_seen_at=first_seen_at,
+            seen_runs=seen_runs,
+        )
         c["lifecycle"] = {
             "status": status,
             "rank_delta": rank_delta,
@@ -651,6 +709,7 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
             "best_rank": best_rank,
         }
         c["heat_index"] = heat_index
+        c["heat_detail"] = heat_detail
         c["live_score"] = heat_index
         enriched.append(c)
 
@@ -714,6 +773,7 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
             "sources": src_badges,
             "source_count": c["source_count"],
             "heat_index": c["heat_index"],
+            "heat_detail": c["heat_detail"],
             "signal_breakdown": build_signal_breakdown(c),
             "status": c["lifecycle"]["status"],
             "rank_delta": c["lifecycle"]["rank_delta"],
