@@ -72,45 +72,68 @@ async function main() {
   assert.doesNotMatch(view(), /热度指数|综合热度|↑30/);
   assert.doesNotMatch(view(), /data-sort="categories"/);
 
-  assert.match(view(), /<details class="post-disclosure post-disclosure-primary">/);
-  assert.equal((view().match(/新的共同摘要/g) || []).length, 2); // once per source occurrence, not duplicated within a post
+  assert.match(view(), /<table class="topic-list source-topic-table" aria-label="Hacker News 帖子列表">/);
+  assert.match(view(), /<th scope="col">帖子<\/th>/);
+  assert.equal((view().match(/新的共同摘要/g) || []).length, 2); // once per source occurrence
   assert.match(view(), /中文摘要待补/);
-  assert.match(view(), /为什么值得关注/);
-  assert.match(view(), /关键事实与局限/);
+  assert.doesNotMatch(view(), /<details|<summary|post-disclosure|为什么值得关注|关键事实与局限/);
 
   const analyzed = sourcePostHtml(hn, {...native("sample", "Clickable title", 1), discussion_url:"https://example.test/discussion"}, {
     zh_summary:{tldr:"**完整摘要** [来源](https://example.test/source)", why:"完整摘要 来源", caveats:"不能复现"}, summary:"raw not preferred"
   }, "primary");
-  const closed = analyzed.match(/<summary[^>]*>([\s\S]*?)<\/summary>/)[1];
-  assert.match(closed, /完整摘要 来源/);
-  assert.doesNotMatch(closed, /<a\b|不能复现|raw not preferred/); // native summary has no nested links
-  assert.equal((analyzed.match(/完整摘要 来源/g) || []).length,1); // tldr not repeated after opening
-  assert.match(analyzed, /关键事实与局限/);
-  assert.match(analyzed, /不能复现/);
-  assert.match(analyzed, /阅读原文/);
-  assert.match(analyzed, /来源讨论/);
-  assert.match(analyzed, /完整帖子 \/ 收藏/);
-  assert.doesNotMatch(analyzed, /<details[^>]*\sopen(?:=|\s|>)/);
+  assert.match(analyzed, /<tr class="topic-list-item source-topic-row primary-list-row">/);
+  assert.match(analyzed, /<a class="topic-title source-topic-title [^"]*" href="#\/entry\/hackernews\/sample">Clickable title<\/a>/);
+  assert.match(analyzed, /badge-category" href="#\/source\/hackernews"/);
+  assert.match(analyzed, /title="42 points"/);
+  assert.match(analyzed, /原始发布时间 2026-12-24/);
+  assert.match(analyzed, /完整摘要 来源/);
+  assert.doesNotMatch(analyzed, /不能复现|raw not preferred|<details|<summary|post-disclosure/);
+  assert.equal((analyzed.match(/完整摘要 来源/g) || []).length,1);
+  assert.match(analyzed, /href="https:\/\/example.test\/sample" target="_blank" rel="noopener">原文/);
   const raw = sourcePostHtml(ax, {...native("raw","Source title",2),summary:"Actual source abstract"}, {}, "secondary");
   assert.match(raw, /来源简介（未核实）/);
   assert.match(raw, /Actual source abstract/);
-  const empty = sourcePostHtml(hn, native("missing","No abstract",3), {}, "primary");
+  const empty = sourcePostHtml(hn, {...native("missing","No abstract",3),signal:"",published_at:""}, {}, "primary");
   assert.match(empty, /中文摘要待补/);
   assert.doesNotMatch(empty, /来源简介（未核实）/);
-  const escaped = sourcePostHtml(hn, {...native("escape","<script>","1"),summary:"<script>alert(1)</script>"}, {}, "primary");
-  assert.doesNotMatch(escaped, /<script>/);
+  assert.match(empty, /title="来源未提供热度"/);
+  assert.match(empty, /title="来源未提供发布时间"/);
+  const escaped = sourcePostHtml(hn, {...native("escape","<script>","1"),summary:"<script>alert(1)</script>",url:"javascript:alert(1)"}, {}, "primary");
+  assert.doesNotMatch(escaped, /<script>|href="javascript:/);
   assert.match(escaped, /&lt;script&gt;/);
+  const fresherRow = sourcePostHtml(ax, {...native("fresher","Fresher history",2),zh_summary:{tldr:"更新摘要",updated_at:"2026-12-24T12:00:00Z"}}, {zh_summary:{tldr:"过时摘要",updated_at:"2026-12-24T11:00:00Z"}}, "history");
+  assert.match(fresherRow,/更新摘要/);
+  assert.doesNotMatch(fresherRow,/过时摘要/);
 
-  // Mobile CSS contract: title wraps, native disclosure grid has all expected
-  // areas, and opening removes the summary clamp. These checks don't pretend
-  // to be a real-browser pixel test.
+  // The actual title link goes to the established source detail route,
+  // with complete analysis, source links, bookmark, no inline accordion.
+  const titleRoute = analyzed.match(/class="topic-title source-topic-title [^"]*" href="([^"]+)"/)[1];
+  state.live.items.push({...native("sample","Clickable title",1),sources:[hn],zh_summary:{tldr:"**完整摘要** [来源](https://example.test/source)",why:"完整摘要 来源",caveats:"不能复现"}});
+  global.location.hash = titleRoute;
+  await renderSourceEntry("hackernews", "sample", titleRoute);
+  assert.match(view(), /<h1>Clickable title<\/h1>/);
+  assert.match(view(), /<strong>完整摘要<\/strong>/);
+  assert.match(view(), /关键事实与局限/);
+  assert.match(view(), /不能复现/);
+  assert.doesNotMatch(view(), /为什么值得关注/); // duplicate body suppressed
+  assert.match(view(), /id="bm-btn"/);
+  assert.match(view(), /直达原文/);
+  state.live.items.pop();
+  global.location.hash="#/";
+  renderList();
+
+  // Desktop columns and mobile wrapping/metadata are explicit CSS contracts;
+  // no details/disclosure selectors or card layout.
   const css = fs.readFileSync("docs/app.css", "utf8");
-  assert.match(css,/\.post-disclosure-summary:focus-visible/);
-  assert.match(css,/\.post-disclosure\[open\] \.post-disclosure-preview[^}]*-webkit-line-clamp:\s*unset/);
+  assert.match(css,/\.source-topic-table [^{]*\.source-topic-signal[^}]*text-align:\s*center/);
+  assert.match(css,/\.source-topic-title:focus-visible/);
+  assert.match(css,/\.source-topic-table \.topic-excerpt[^}]*-webkit-line-clamp:\s*2/);
+  assert.doesNotMatch(css,/\.post-disclosure/);
   const mobile = css.slice(css.lastIndexOf("@media (max-width: 700px)"));
-  assert.match(mobile,/grid-template-areas: "rank content toggle" "\. signal time"/);
-  assert.match(mobile,/\.post-disclosure-title[^}]*white-space:\s*normal/);
-  assert.match(mobile,/\.post-disclosure-content[^}]*grid-area:\s*content/);
+  assert.match(mobile,/grid-template-areas: "topic topic" "signal date"/);
+  assert.match(mobile,/\.source-topic-title[^}]*white-space:\s*normal/);
+  assert.match(mobile,/\.source-topic-table \.source-topic-main[^}]*grid-area:\s*topic/);
+  assert.match(mobile,/\.source-topic-table \.topic-excerpt[^}]*-webkit-line-clamp:\s*3/);
 
   assert.match(view(), /primary-list-row/);
   assert.equal((view().match(/class="primary-source-list"/g) || []).length, 3);
@@ -173,7 +196,7 @@ async function main() {
   assert.match(first, /旧快照迁入/);
   assert.doesNotMatch(first, /Historical 25/);
   assert.match(first, /下一页/);
-  assert.equal((first.match(/<details class="post-disclosure post-disclosure-history">/g)||[]).length, 25);
+  assert.equal((first.match(/<tr class="topic-list-item source-topic-row source-history-row">/g)||[]).length, 25);
   assert.match(first, /中文摘要待补/);
   assert.match(second, /Historical 25/);
   assert.match(second, /首次收录/);
@@ -224,6 +247,6 @@ async function main() {
   state.live = {items:[shared]};
   state.sort="live";
   assert.match(renderSourceBoards(), /等待新版来源榜首次成功刷新/);
-  console.log("Frontend primary native order, secondary preview, source history pagination, direct deep links, archive and bookmarks passed");
+  console.log("Frontend topic list + excerpts, native rank/metadata, title links, mobile CSS, history pagination, archive and bookmarks passed");
 }
 main().catch((error) => { console.error(error); process.exitCode = 1; });

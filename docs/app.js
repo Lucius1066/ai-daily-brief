@@ -388,66 +388,56 @@
 
   function previewText(value) {
     if (typeof value !== "string") return "";
-    // Summaries are text, not HTML. Strip Markdown decoration in the closed
-    // disclosure so a link inside a native summary cannot steal keyboard input.
+    // The compact excerpt is plain text; links and Markdown remain in the full post.
     return value.replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, "$1")
       .replace(/\*\*([^*]+)\*\*/g, "$1")
       .replace(/`([^`]+)`/g, "$1")
       .replace(/\s+/g, " ").trim();
   }
 
+  // Discourse-style topic list: a real title link, category/source badge,
+  // excerpt and truthful source metadata. Full analysis lives in the post.
   function sourcePostHtml(source, row, item, kind) {
-    const zh = analysisFor(item) || analysisFor(row);
+    const zh = newestAnalysis(analysisFor(row), analysisFor(item));
     const tldr = previewText(zh && zh.tldr);
     const excerpt = previewText(row.summary) || previewText(item && item.summary);
-    const intro = tldr || excerpt || "中文摘要待补，展开可阅读原文。";
-    const introLabel = tldr ? "摘要：" : excerpt ? "来源简介（未核实）：" : "";
+    const intro = tldr || excerpt || "中文摘要待补，可点击标题阅读原文。";
+    const introLabel = tldr ? "" : excerpt ? "来源简介（未核实）： " : "";
     const primary = kind === "primary";
     const history = kind === "history";
-    const date = row.published_at || row.first_collected_at;
-    const dateText = date ? (row.published_at ? "" : "收录 ") + formatCompactDateTime(date) : "—";
-    const historyMeta = history
-      ? (row.published_at ? "原始发布时间" : "首次收录") + " " + formatFullTime(date) + (row.legacy ? " · 旧快照迁入" : "")
-      : date ? dateText : "";
-    // Keep the preview in the summary: opening removes its visual clamp,
-    // rather than repeating the same tldr in the expanded panel.
-    const used = new Set([intro]);
-    const analysis = [["why", "为什么值得关注"], ["caveats", "关键事实与局限"]].map(([key, label]) => {
-      const value = zh && zh[key];
-      const plain = previewText(value);
-      if (!plain || used.has(plain)) return "";
-      used.add(plain);
-      return `<section class="post-analysis-field"><h4>${label}</h4><p>${renderInline(value)}</p></section>`;
-    }).join("");
+    const published = row.published_at;
+    // Do not substitute a different source's publication date for this row.
+    const date = published || row.first_collected_at;
+    const dateLabel = date ? (published ? "原始发布时间" : "首次收录") : "来源未提供发布时间";
+    const dateText = date ? (published ? "" : "收录 ") + formatCompactDateTime(date) : "—";
+    const route = "#/entry/" + encodeURIComponent(source.id) + "/" + encodeURIComponent(row.id);
     const original = row.url || (item && item.url);
-    const discussion = row.discussion_url;
-    const safeLink = (url) => typeof url === "string" && /^https?:\/\//i.test(url);
-    const link = (url, label) => safeLink(url)
-      ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>` : "";
-    return `<details class="post-disclosure post-disclosure-${kind}">
-      <summary class="post-disclosure-summary">
-        ${primary ? `<span class="primary-list-rank">${esc(row.rank)}</span>` : !history ? '<span class="source-rank" aria-hidden="true">·</span>' : ""}
-        <span class="post-disclosure-content">
-          <span class="post-disclosure-title-line">
-            <span class="${primary ? "primary-list-title" : "source-row-title"} post-disclosure-title ${state.visited.includes(row.id) ? "visited" : ""}" title="${esc(row.title)}">${esc(row.title)}</span>
-            ${zh ? '<span class="source-zh" title="含中文分析">中</span>' : ""}
-          </span>
-          <span class="post-disclosure-preview${!tldr && !excerpt ? " post-disclosure-pending" : ""}">${introLabel ? `<span class="post-preview-label">${introLabel}</span>` : ""}${esc(intro)}</span>
-          ${!primary && historyMeta ? `<span class="source-row-meta">${esc(historyMeta)}</span>` : ""}
-        </span>
-        ${primary ? `<span class="primary-list-signal" title="${esc(row.signal || "")}">${esc(row.signal || "—")}</span>
-        <span class="primary-list-time" title="${esc(formatFullTime(date))}">${esc(dateText)}</span>` : ""}
-        <span class="post-disclosure-toggle" aria-hidden="true">›</span>
-      </summary>
-      <div class="post-disclosure-body">
-        ${analysis}
-        <div class="post-disclosure-links">
-          ${link(original, "阅读原文")}
-          ${discussion !== original ? link(discussion, "来源讨论") : ""}
-          <a href="#/entry/${encodeURIComponent(source.id)}/${encodeURIComponent(row.id)}">完整帖子 / 收藏 →</a>
+    const sourceColor = /^#[0-9a-f]{3,8}$/i.test(source.color || "") ? source.color : "#919191";
+    const rowClass = primary ? "primary-list-row" : history ? "source-history-row" : "source-board-row";
+    return `<tr class="topic-list-item source-topic-row ${rowClass}">
+      <td class="main-link source-topic-main">
+        <div class="link-top-line">
+          <a class="topic-title source-topic-title ${state.visited.includes(row.id) ? "visited" : ""}" href="${route}">${esc(row.title)}</a>
         </div>
-      </div>
-    </details>`;
+        <div class="link-bottom-line source-topic-tags">
+          <a class="badge-category" href="#/source/${encodeURIComponent(source.id)}"><span class="cat-box" style="background:${esc(sourceColor)}"></span>${esc(source.label)}</a>
+          ${primary && row.rank != null ? `<span class="discourse-tag">#${esc(row.rank)}</span>` : ""}
+          ${tldr ? '<span class="source-zh">中文摘要</span>' : ""}
+          ${history && row.legacy ? '<span class="discourse-tag">旧快照迁入</span>' : ""}
+          ${typeof original === "string" && /^https?:\/\//i.test(original) ? `<a class="source-topic-origin" href="${esc(original)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}
+        </div>
+        <p class="topic-excerpt${!tldr && !excerpt ? " source-topic-pending" : ""}">${introLabel ? `<span class="source-excerpt-label">${introLabel}</span>` : ""}${esc(intro)}</p>
+      </td>
+      <td class="source-topic-signal" title="${esc(row.signal || "来源未提供热度")}"><span class="source-topic-mobile-label">热度 </span>${esc(row.signal || "—")}</td>
+      <td class="source-topic-date" title="${esc(dateLabel + (date ? " " + formatFullTime(date) : ""))}"><span class="source-topic-mobile-label">${published ? "发布 " : date ? "" : "日期 "}</span>${esc(dateText)}</td>
+    </tr>`;
+  }
+
+  function sourceTopicTable(source, rows) {
+    return `<table class="topic-list source-topic-table" aria-label="${esc(source.label)} 帖子列表">
+      <thead><tr><th scope="col">帖子</th><th scope="col" class="source-topic-signal">来源热度</th><th scope="col" class="source-topic-date">发布日期 / 收录</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
   }
 
   function renderSourceBoards() {
@@ -475,7 +465,7 @@
         return !q || [r.title, r.summary, item.summary, JSON.stringify(item.zh_summary || {})].join(" ").toLowerCase().includes(q);
       }).map((r) => {
         const item = details.get(r.id) || {};
-        return `<li class="primary-list-row">${sourcePostHtml(board, r, item, "primary")}</li>`;
+        return sourcePostHtml(board, r, item, "primary");
       }).join("");
       const checked = board.observed_at ? formatFullTime(board.observed_at) : "";
       const sourceDate = fresh && board.items[0] && board.items[0].source_date;
@@ -487,7 +477,7 @@
           <a class="source-direct" href="${esc(board.url)}" target="_blank" rel="noopener">源站 ↗</a>
         </header>
         ${oldHf ? '<p class="source-board-error">旧快照是近期投稿序列，不作为当日原生榜展示。</p>' : board.error ? `<p class="source-board-error">${esc(board.error)}</p>` : ""}
-        ${rows ? `<ol class="primary-list-rows">${rows}</ol>` : '<p class="source-board-empty">暂无当前数据</p>'}
+        ${rows ? sourceTopicTable(board, rows) : '<p class="source-board-empty">暂无当前数据</p>'}
       </section>`;
     };
     const card = (board) => {
@@ -501,7 +491,7 @@
         return !q || [r.title, r.summary, item.summary, JSON.stringify(item.zh_summary || {})].join(" ").toLowerCase().includes(q);
       }).map((r) => {
         const item = details.get(r.id) || {};
-        return `<li class="source-board-row">${sourcePostHtml(board, r, item, "secondary")}</li>`;
+        return sourcePostHtml(board, r, item, "secondary");
       }).join("");
       return `<article class="source-board ${board.group === "primary" ? "primary-board" : ""}">
         <header class="source-board-header">
@@ -510,7 +500,7 @@
         </header>
         <p class="source-board-subtitle">${primary ? esc(board.order) : "最近收录"}${board.observed_at ? " · " + esc(formatFullTime(board.observed_at)) : ""} <a href="${esc(board.url)}" target="_blank" rel="noopener">源站 ↗</a></p>
         ${board.error ? `<p class="source-board-error">${esc(board.error)}${board.notice_url ? ` <a href="${esc(board.notice_url)}" target="_blank" rel="noopener">说明</a>` : ""}</p>` : ""}
-        ${rows ? `<ol class="source-board-list">${rows}</ol>` : `<p class="source-board-empty">${fresh ? (q ? "没有匹配条目" : "暂无新条目") : "暂无当前数据"}</p>`}
+        ${rows ? sourceTopicTable(board, rows) : `<p class="source-board-empty">${fresh ? (q ? "没有匹配条目" : "暂无新条目") : "暂无当前数据"}</p>`}
         <a class="source-history-link" href="#/source/${encodeURIComponent(board.id)}">查看全部收录历史 →</a>
       </article>`;
     };
@@ -549,14 +539,14 @@
     const root = "#/source/" + encodeURIComponent(data.source.id);
     const rows = items.slice((page - 1) * pageSize, page * pageSize).map((r) => {
       const item = details.get(r.id);
-      return `<article class="source-history-row">${sourcePostHtml(data.source, r, item, "history")}</article>`;
+      return sourcePostHtml(data.source, r, item, "history");
     }).join("");
     return `<div class="source-history-heading">
       <a href="#/">← 来源榜</a>
       <h1>${esc(data.source.label)}</h1>
       <a href="${esc(data.source.url)}" target="_blank" rel="noopener">打开源站 ↗</a>
       <p class="source-home-meta">共 ${data.items.length} 条收录记录${q ? " · 匹配 " + items.length + " 条" : ""} · 按原始发布时间倒序，缺失时使用首次收录；非实时排名</p>
-      </div><div class="source-history-list">${rows || '<div class="empty-msg">暂无匹配历史</div>'}</div>
+      </div><div class="source-history-list">${rows ? sourceTopicTable(data.source, rows) : '<div class="empty-msg">暂无匹配历史</div>'}</div>
       <div class="source-history-pagination">${page > 1 ? `<a href="${root}/${page - 1}">上一页</a>` : "<span></span>"}
         <span>第 ${page} / ${pages} 页</span>
         ${page < pages ? `<a href="${root}/${page + 1}">下一页</a>` : "<span></span>"}</div>`;
@@ -984,16 +974,18 @@
     const mainSrc = (item.sources && item.sources[0]) || { abbr: "AI", label: "Feed", color: "#0088cc" };
     const bookmarked = state.bookmarks.includes(item.id);
     const notes = state.notes[item.id] || [];
-    const zh = item.zh_summary;
+    const zh = analysisFor(item);
 
     let zhBlock = "";
     if (zh) {
-      zhBlock = `
-        <h4>AI 中文摘要分析</h4>
-        ${zh.tldr ? `<p>${renderInline(zh.tldr)}</p>` : ""}
-        ${zh.why ? `<h4>为什么值得关注</h4><p>${renderInline(zh.why)}</p>` : ""}
-        ${zh.caveats ? `<h4>关键事实与局限</h4><p>${renderInline(zh.caveats)}</p>` : ""}
-      `;
+      const used = new Set();
+      const sections = [["tldr", "AI 中文摘要分析"], ["why", "为什么值得关注"], ["caveats", "关键事实与局限"]].map(([key, label]) => {
+        const plain = previewText(zh[key]);
+        if (!plain || used.has(plain)) return "";
+        used.add(plain);
+        return `<h4>${label}</h4><p>${renderInline(zh[key])}</p>`;
+      });
+      zhBlock = sections.join("");
     } else {
       zhBlock = `
         <h4>AI 中文摘要分析</h4>
