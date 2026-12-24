@@ -10,6 +10,22 @@
 - **快轨（每 4 小时自动刷新，零 API 成本）**：`.github/workflows/refresh-live.yml` 定时运行 `python scripts/fetch_candidates.py --live`，拉取 7 个前沿信源、执行 `arXiv ID` / `GitHub repo` / 标题相似度三层归并，并追踪生命周期（`NEW` 新上榜、`↑` 排名飙升），更新前端 **「实时」Tab**（`docs/data/live.json`）。
 - **慢轨（每日 1–2 次深度精选，由 OpenAI Dot 驱动）**：Dot 按 [`skill/SKILL.md`](./skill/SKILL.md) 拆子代理深挖原文，撰写结构化深度帖写入 `docs/posts/YYYY-MM-DD.md` 并同步 `docs/data/forum.json`。
 
+### 实时中文分析（与每日论坛帖独立）
+
+```bash
+# 当前榜单（原用法不变）
+python scripts/brief_cli.py top --limit 10 --missing-summary
+# 近 24 小时实际出现过的候选，按窗口最高热度排序（也可用 48h）
+python scripts/brief_cli.py top --window-hours 24 --limit 15 --missing-summary
+python scripts/brief_cli.py set-summary --id "arxiv:..." --tldr "..." --why "..." --caveats "..."
+```
+
+- 4h 任务最多保留每轮前 60 个候选的过去 48h 观测（含榜位和热度），实时 Tab 仍展示前 35。首次升级只迁移已有的最后一张快照，不伪造历史。
+- 排名涨幅只比较连续两轮最终榜位，不参与热度计算；任何信源异常时不报 NEW/上升，主要榜单全部失效时不替换旧榜。
+- Dot 每天由两名子代理分读精选原文、写入中文分析。只提交 `data/summaries.json`，开 PR 等确认；下一次读取合并版本的成功刷新会同步网站与已分析归档。不要手动提交实时榜等生成文件。正在审核的摘要 PR 也应跳过对应 ID。
+- 网站「已分析」Tab 保留已审核内容；实时条目收藏和笔记将附带本地快照，滑出榜单后仍能打开（仅当前浏览器）。
+- 中文分析的事实来自论文/原始发布及真实讨论；上榜信号只是发现线索，跨榜不等于独立验证。4h 采集不需要 LLM。
+
 ## 目录结构
 
 ```text
@@ -20,7 +36,8 @@ ai-daily-brief/
 │   ├── index.html            # 主入口
 │   ├── app.css / app.js      # 精简 Discourse 布局（最新/实时/热门/跨榜/板块）
 │   ├── data/forum.json       # 深度精选帖子数据（publish_post.py 自动生成）
-│   ├── data/live.json        # 每 4 小时实时热榜快照（fetch_candidates.py --live 生成）
+│   ├── data/live.json        # 每 4 小时实时热榜快照（自动生成）
+│   ├── data/analyses.json    # 已核实中文分析归档（自动生成）
 │   └── posts/                # 每日早报 Markdown（YYYY-MM-DD.md）
 ├── scripts/
 │   ├── fetch_candidates.py   # 7 源采集 + 三层跨源归并 + 4 小时热度/新晋追踪
@@ -28,7 +45,9 @@ ai-daily-brief/
 │   └── post_discussion.py    # 可选同步发布到 GitHub Discussions
 ├── data/
 │   ├── seen.json             # 深度早报已推送去重库
-│   └── live_state.json       # 实时榜单生命周期与排名变化状态（自动清理 14 天前记录）
+│   ├── live_state.json       # 实时榜单生命周期与排名变化状态（自动清理 14 天前记录）
+│   ├── candidate_queue.json  # 最近 48h 候选观察（自动生成）
+│   └── summaries.json        # 唯一的人工/Agent 中文分析源
 └── skill/
     └── SKILL.md              # 提供给 OpenAI Dot / 其他 Agent 的标准执行技能
 ```

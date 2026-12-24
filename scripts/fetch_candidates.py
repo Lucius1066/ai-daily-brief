@@ -43,6 +43,9 @@ LIVE_STATE_PATH = ROOT / "data" / "live_state.json"
 SUMMARIES_PATH = ROOT / "data" / "summaries.json"
 PREFS_PATH = ROOT / "data" / "preferences.json"
 LIVE_JSON_PATH = ROOT / "docs" / "data" / "live.json"
+QUEUE_PATH = ROOT / "data" / "candidate_queue.json"
+ANALYSES_PATH = ROOT / "docs" / "data" / "analyses.json"
+QUEUE_HOURS = 48
 USER_AGENT = "ai-daily-brief/0.4 (+https://github.com/Lucius1066/ai-daily-brief)"
 
 ARXIV_ID_RE = re.compile(
@@ -217,7 +220,9 @@ def parse_dt(val: str | None) -> datetime | None:
 def fetch_hacker_news(limit: int = 30) -> list[dict[str, Any]]:
     data = fetch_json(f"https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage={limit}")
     items = []
-    for idx, hit in enumerate(data.get("hits", []), start=1):
+    if not isinstance(data, dict) or not isinstance(data.get("hits"), list):
+        raise ValueError("Unexpected HN response shape")
+    for idx, hit in enumerate(data["hits"], start=1):
         oid = str(hit.get("objectID", ""))
         title = (hit.get("title") or "").strip()
         if not title:
@@ -280,7 +285,9 @@ def fetch_hf_daily_papers(limit: int = 25) -> list[dict[str, Any]]:
 def fetch_alphaxiv(limit: int = 25) -> list[dict[str, Any]]:
     url = f"https://api.alphaxiv.org/papers/v3/feed?sort=Hot&pageNum=0&pageSize={limit}&interval=3%20Days"
     data = fetch_json(url)
-    papers = data.get("papers", []) if isinstance(data, dict) else []
+    if not isinstance(data, dict) or not isinstance(data.get("papers"), list):
+        raise ValueError("Unexpected alphaXiv response shape")
+    papers = data["papers"]
     items = []
     for idx, p in enumerate(papers[:limit], start=1):
         title = (p.get("title") or "").strip()
@@ -343,7 +350,7 @@ def fetch_github_trending(limit: int = 20) -> list[dict[str, Any]]:
             "arxiv_id": extract_arxiv_id(desc),
             "github_repo": slug.lower(),
             "github_url": repo_url,
-            "published_at": datetime.now(timezone.utc).date().isoformat(),
+            "published_at": "",
             "summary": desc[:400],
             "language": lang,
             "signal": {
@@ -357,6 +364,8 @@ def fetch_github_trending(limit: int = 20) -> list[dict[str, Any]]:
 def fetch_lab_rss(source_name: str, feed_url: str, max_age_days: int = 7, limit: int = 8) -> list[dict[str, Any]]:
     raw = http_get(feed_url, timeout=15)
     root = ET.fromstring(raw)
+    if root.tag not in {"rss", "{http://www.w3.org/2005/Atom}feed"}:
+        raise ValueError("Unexpected RSS/Atom document")
     cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_days)
     items = []
 
@@ -439,7 +448,8 @@ def merge_item_into_group(g: dict[str, Any], item: dict[str, Any]) -> None:
     src = item["source"]
     if src not in g["sources"]:
         g["sources"].append(src)
-    g["signals"][src] = item["signal"]
+    if src not in g["signals"] or item["signal"]["rank"] < g["signals"][src]["rank"]:
+        g["signals"][src] = item["signal"]
 
     existing_norm = {normalize_url(u) for u in g["links"]}
     for link in (item.get("url"), item.get("discussion_url"), item.get("github_url")):
@@ -449,23 +459,34 @@ def merge_item_into_group(g: dict[str, Any], item: dict[str, Any]) -> None:
 
 
 def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[dict[str, Any]]:
-    # Pass 1: build github_repo -> arxiv_id cross-link table
-    gh_to_arxiv: dict[str, str] = {}
+    # Prefer stable ordering over whichever concurrent request finishes first.
+    raw_items = sorted(raw_items, key=lambda it: (it["source"], it["rank"], it["url"], it["title"]))
+    # A repository can support more than one paper; only bridge an unambiguous link.
+    gh_to_arxiv: dict[str, set[str]] = {}
     for item in raw_items:
         if item.get("arxiv_id") and item.get("github_repo"):
-            gh_to_arxiv[item["github_repo"]] = item["arxiv_id"]
+            gh_to_arxiv.setdefault(item["github_repo"], set()).add(item["arxiv_id"])
 
     # Pass 2: exact canonical-ID merge + fuzzy title merge across distinct sources
     groups: dict[str, dict[str, Any]] = {}
     for item in raw_items:
         arxiv_id = item.get("arxiv_id")
         gh_repo = item.get("github_repo")
-        if not arxiv_id and gh_repo and gh_repo in gh_to_arxiv:
-            arxiv_id = gh_to_arxiv[gh_repo]
+        # A release, issue or PR is an event, not the repository itself.
+        # Preserve its URL identity even if its repo is linked to a paper.
+        repo_url = f"https://github.com/{gh_repo}" if gh_repo else ""
+        is_repo_root = bool(gh_repo and normalize_url(item["url"]).lower() == repo_url)
+        github_event = bool(gh_repo and (urlparse(item["url"]).hostname or "").removeprefix("www.") == "github.com" and not is_repo_root)
+        linked = gh_to_arxiv.get(gh_repo, set())
+        if not arxiv_id and is_repo_root and len(linked) == 1:
+            arxiv_id = next(iter(linked))
 
-        if arxiv_id:
+        if github_event:
+            cid = f"url:{normalize_url(item['url'])}"
+            arxiv_id = None
+        elif arxiv_id:
             cid = f"arxiv:{arxiv_id}"
-        elif gh_repo:
+        elif is_repo_root:
             cid = f"gh:{gh_repo}"
         else:
             cid = f"url:{normalize_url(item['url'])}"
@@ -477,6 +498,11 @@ def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[
         if g is None:
             # Fuzzy title clustering across different platforms (e.g. blog URL vs HN mirror)
             for existing in groups.values():
+                if cid.startswith(("arxiv:", "gh:")) or existing["canonical_id"].startswith(("arxiv:", "gh:")):
+                    # Never collapse two distinct precise IDs by title.
+                    continue
+                if github_event or (urlparse(existing["primary_url"]).hostname or "").removeprefix("www.") == "github.com":
+                    continue
                 if item["source"] not in existing["sources"] and titles_match(item["title"], existing["title"]):
                     g = existing
                     break
@@ -523,7 +549,7 @@ def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[
         g["meta_score"] = round(base_score + consensus_bonus + lab_bonus, 3)
         ranked.append(g)
 
-    ranked.sort(key=lambda x: (x["meta_score"], x["source_count"]), reverse=True)
+    ranked.sort(key=lambda x: (-x["meta_score"], -x["source_count"], x["canonical_id"]))
     return ranked
 
 
@@ -596,22 +622,23 @@ def compute_heat_with_decay(
     first_seen_at: str | None = None,
     seen_runs: int = 1,
     prefs: dict[str, Any] | None = None,
+    now: datetime | None = None,
 ) -> tuple[int, dict[str, Any]]:
     """Unified 0-100 cross-platform Heat Index with channel-hybrid half-life decay.
 
     Base (0-100):
       - Single-board normalized score: 0-65
       - Multi-board consensus bonus:   0-25 (+18 for 2 boards, +25 for 3+)
-      - Velocity & freshness bonus:    0-10
+      - Novelty & freshness bonus:     0-10 (rank movement is descriptive only)
 
     Time Decay:
       - H_mix = mean natural half-life across the channels where this item appeared
         (fast news ~20-30h, papers ~60h, breakout paper+HN ~40h)
       - Re-ignition anchor blends true publication age with board first-seen age
       - D(t) = 0.25 + 0.75 * 2^(-t_eff / H_mix)
-      - Fatigue penalty after 6+ stagnant runs (24h+) prevents stale items camping on top
+      - Fatigue penalty after 6+ consecutive observations prevents stale items camping on top
     """
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     sigs = c.get("signals") or {}
     board_scores = [compute_single_board_score(src, sig) for src, sig in sigs.items()]
     single_best = max(board_scores) if board_scores else 20.0
@@ -623,8 +650,6 @@ def compute_heat_with_decay(
     momentum = 0.0
     if status == "new":
         momentum += 6.0
-    elif status == "rising" and rank_delta >= 3:
-        momentum += 5.0
 
     pub_dt = parse_dt(c.get("published_at"))
     seen_dt = parse_dt(first_seen_at) or now
@@ -650,7 +675,7 @@ def compute_heat_with_decay(
         t_eff_h = 0.75 * t_pub_h + 0.25 * t_seen_h
 
     decay_factor = 0.25 + 0.75 * (2.0 ** (-t_eff_h / max(1.0, half_life_h)))
-    fatigue = min(12.0, max(0, seen_runs - 6) * 1.5) if status != "rising" else 0.0
+    fatigue = min(12.0, max(0, seen_runs - 6) * 1.5)
     pref_delta, pref_matched = compute_preference_delta(c, prefs or {})
 
     final_score = max(10, min(100, round(base * decay_factor - fatigue + pref_delta)))
@@ -699,93 +724,115 @@ def load_summaries() -> dict[str, Any]:
         return {}
 
 
-def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: dict[str, Any], top_n: int = 35) -> list[dict[str, Any]]:
-    """Track 4-hour lifecycle/velocity and export docs/data/live.json."""
-    now = datetime.now(timezone.utc)
+def read_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def update_queue(previous: dict[str, Any], items: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
+    """Keep observations for the last 48 hours, even after items leave the board."""
+    cutoff = now - timedelta(hours=QUEUE_HOURS)
+    entries = {}
+    for cid, entry in (previous.get("items") or {}).items():
+        observations = [o for o in entry["observations"]
+                        if cutoff <= (parse_dt(o["at"]) or cutoff - timedelta(seconds=1)) <= now]
+        if observations:
+            entries[cid] = {"item": entry["item"], "observations": observations}
+    for item in items:
+        entry = entries.setdefault(item["id"], {"item": item, "observations": []})
+        entry["item"] = {k: v for k, v in item.items() if k != "zh_summary"}
+        at = now.isoformat()
+        entry["observations"] = [o for o in entry["observations"] if o["at"] != at]
+        entry["observations"].append({"at": at, "rank": item["rank"], "heat_index": item["heat_index"]})
+    return {"generated_at": now.isoformat(), "retention_hours": QUEUE_HOURS, "items": entries}
+
+
+def summary_projection(entry: Any) -> dict[str, Any] | None:
+    if isinstance(entry, dict):
+        return {k: v for k, v in entry.items() if k != "item"}
+    return {"tldr": entry} if isinstance(entry, str) and entry.strip() else None
+
+
+def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: dict[str, Any],
+                                 top_n: int = 35, *, now: datetime | None = None) -> list[dict[str, Any]]:
+    """Rank once, then measure movement on the same final rank definition."""
+    # A completely failed scrape must not replace the last good board or notify.
+    if not ranked or not any(st.get("ok") for st in source_status.values()):
+        raise RuntimeError("No valid candidates; previous live snapshot retained")
+    now = now or datetime.now(timezone.utc)
     now_iso = now.isoformat()
-
-    if LIVE_STATE_PATH.exists():
-        try:
-            state = json.loads(LIVE_STATE_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            state = {"runs": 0, "items": {}}
-    else:
-        state = {"runs": 0, "items": {}}
-
+    state = read_json(LIVE_STATE_PATH, {"runs": 0, "items": {}})
     prev_items: dict[str, Any] = state.get("items") or {}
     run_number = int(state.get("runs") or 0) + 1
+    healthy = all(st.get("ok") for st in source_status.values())
+    comparable = healthy and state.get("healthy", True)
     is_bootstrap = run_number == 1
     summaries_map = load_summaries()
     prefs = load_preferences()
+    previous_live = read_json(LIVE_JSON_PATH, {"items": []})
+    queue = read_json(QUEUE_PATH, {"items": {}})
+
+    # Migrate only the last observable snapshot. Do not invent earlier history.
+    if not QUEUE_PATH.exists():
+        prior_at = parse_dt(previous_live.get("generated_at"))
+        if prior_at and now - timedelta(hours=QUEUE_HOURS) <= prior_at <= now:
+            seed = [{**it, "rank": n} for n, it in enumerate(previous_live.get("items") or [], 1)]
+            queue = update_queue(queue, seed, prior_at)
 
     enriched: list[dict[str, Any]] = []
-    for idx, c in enumerate(ranked[:60], start=1):
+    for c in ranked[:60]:
         cid = c["canonical_id"]
-        prev = prev_items.get(cid)
-        if prev is None:
-            first_seen_at = now_iso
-            seen_runs = 1
-            best_rank = idx
-            status = "steady" if is_bootstrap else "new"
-            rank_delta = 0
-        else:
-            first_seen_at = prev.get("first_seen_at") or now_iso
-            seen_runs = int(prev.get("seen_runs") or 1) + 1
-            prev_rank = prev.get("last_rank")
-            best_rank = min(int(prev.get("best_rank") or idx), idx)
-            rank_delta = (prev_rank - idx) if isinstance(prev_rank, int) else 0
-            status = "rising" if rank_delta >= 3 else "steady"
-
+        prev = prev_items.get(cid, {})
+        consecutive = bool(prev and prev.get("last_seen_at") == state.get("updated_at"))
+        first_seen_at = prev.get("first_seen_at") or now_iso
+        seen_runs = int(prev.get("seen_runs", 0)) + 1
+        consecutive_runs = int(prev.get("consecutive_runs", 1)) + 1 if consecutive else 1
+        status = "new" if not prev and not is_bootstrap and comparable else "steady"
         heat_index, heat_detail = compute_heat_with_decay(
-            c,
-            status=status,
-            rank_delta=rank_delta,
-            first_seen_at=first_seen_at,
-            seen_runs=seen_runs,
-            prefs=prefs,
+            c, status=status, first_seen_at=first_seen_at,
+            seen_runs=consecutive_runs, prefs=prefs, now=now,
         )
-        c["lifecycle"] = {
-            "status": status,
-            "rank_delta": rank_delta,
-            "seen_runs": seen_runs,
-            "first_seen_at": first_seen_at,
-            "best_rank": best_rank,
-        }
-        c["heat_index"] = heat_index
-        c["heat_detail"] = heat_detail
-        c["live_score"] = heat_index
-        enriched.append(c)
+        enriched.append({
+            **c,
+            "lifecycle": {"status": status, "rank_delta": 0, "seen_runs": seen_runs,
+                          "consecutive_runs": consecutive_runs, "first_seen_at": first_seen_at},
+            "heat_index": heat_index,
+            "heat_detail": heat_detail,
+            "live_score": heat_index,
+        })
 
-    enriched.sort(key=lambda x: (x["heat_index"], x["source_count"], x["meta_score"]), reverse=True)
-
-    # Save updated state (prune entries older than 14 days)
+    enriched.sort(key=lambda x: (-x["heat_index"], -x["source_count"], -x["meta_score"], x["canonical_id"]))
     cutoff = now - timedelta(days=14)
-    new_state_items: dict[str, Any] = {}
-    for cid, entry in prev_items.items():
-        last_dt = parse_dt(entry.get("last_seen_at"))
-        if not last_dt or last_dt >= cutoff:
-            new_state_items[cid] = entry
-
-    for final_rank, c in enumerate(enriched, start=1):
+    new_state_items = {cid: entry for cid, entry in prev_items.items()
+                       if (parse_dt(entry.get("last_seen_at")) or cutoff) >= cutoff}
+    for final_rank, c in enumerate(enriched, 1):
         cid = c["canonical_id"]
         lc = c["lifecycle"]
+        prev = prev_items.get(cid, {})
+        prev_rank = prev.get("last_rank")
+        if comparable and prev.get("last_seen_at") == state.get("updated_at") and isinstance(prev_rank, int):
+            lc["rank_delta"] = prev_rank - final_rank
+            if lc["rank_delta"] >= 3:
+                lc["status"] = "rising"
+        best_rank = min(int(prev.get("best_rank") or final_rank), final_rank)
+        lc["best_rank"] = best_rank
         new_state_items[cid] = {
-            "first_seen_at": lc["first_seen_at"],
-            "last_seen_at": now_iso,
-            "seen_runs": lc["seen_runs"],
-            "last_rank": final_rank,
-            "best_rank": min(lc["best_rank"], final_rank),
+            "first_seen_at": lc["first_seen_at"], "last_seen_at": now_iso,
+            "seen_runs": lc["seen_runs"], "consecutive_runs": lc["consecutive_runs"],
+            "last_rank": final_rank, "best_rank": best_rank,
         }
 
-    LIVE_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    LIVE_STATE_PATH.write_text(
-        json.dumps({"runs": run_number, "updated_at": now_iso, "items": new_state_items}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-    # Export frontend-ready docs/data/live.json
-    live_items = []
-    for c in enriched[:top_n]:
+    # Build frontend-ready entries for the full ranked candidate window.
+    candidates = []
+    for rank, c in enumerate(enriched, 1):
         src_badges = [SOURCE_DISPLAY[s] for s in c["sources"] if s in SOURCE_DISPLAY]
         primary_domain = urlparse(c["primary_url"]).netloc.lower().removeprefix("www.")
 
@@ -805,14 +852,13 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
             else:
                 all_links.append({"label": dom, "domain": dom, "url": lk, "kind": "other"})
 
-        zh = summaries_map.get(c["canonical_id"])
-        live_items.append({
+        candidates.append({
+            "rank": rank,
             "id": c["canonical_id"],
             "title": c["title"],
             "url": c["primary_url"],
             "domain": primary_domain,
             "summary": c["summary"][:420],
-            "zh_summary": zh if isinstance(zh, dict) else ({"tldr": zh} if isinstance(zh, str) and zh.strip() else None),
             "sources": src_badges,
             "source_count": c["source_count"],
             "heat_index": c["heat_index"],
@@ -821,12 +867,27 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
             "status": c["lifecycle"]["status"],
             "rank_delta": c["lifecycle"]["rank_delta"],
             "seen_runs": c["lifecycle"]["seen_runs"],
+            "consecutive_runs": c["lifecycle"]["consecutive_runs"],
             "first_seen_at": c["lifecycle"]["first_seen_at"],
             "published_at": c["published_at"],
             "links": all_links[:4],
         })
 
-    LIVE_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
+    queue = update_queue(queue, candidates, now)
+    # Archive previously analyzed items, including the seed live snapshot from older
+    # versions. The summary cache owns the analysis; page files are projections.
+    previous_analyses = read_json(ANALYSES_PATH, {"items": []})
+    available = {it["id"]: it for it in previous_analyses.get("items", [])}
+    available.update({it["id"]: it for it in previous_live.get("items", [])})
+    available.update({cid: entry["item"] for cid, entry in queue["items"].items()})
+    analyses = []
+    for cid, entry in sorted(summaries_map.items()):
+        item = available.get(cid) or (entry.get("item") if isinstance(entry, dict) else None)
+        if item:
+            analyses.append({**item, "zh_summary": summary_projection(entry)})
+
+    live_items = [{**it, "zh_summary": summary_projection(summaries_map.get(it["id"]))}
+                  for it in candidates[:top_n]]
     live_payload = {
         "generated_at": now_iso,
         "cadence_hours": 4,
@@ -834,7 +895,11 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
         "source_status": source_status,
         "items": live_items,
     }
-    LIVE_JSON_PATH.write_text(json.dumps(live_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json(LIVE_STATE_PATH, {"runs": run_number, "updated_at": now_iso,
+                                "healthy": healthy, "items": new_state_items})
+    write_json(QUEUE_PATH, queue)
+    write_json(ANALYSES_PATH, {"generated_at": now_iso, "items": analyses})
+    write_json(LIVE_JSON_PATH, live_payload)
     return enriched
 
 
@@ -874,6 +939,8 @@ def main() -> None:
             name = future_map[fut]
             try:
                 res = fut.result()
+                if not res and not name.endswith("_blog"):
+                    raise ValueError("Unexpected empty ranking board")
                 raw_items.extend(res)
                 source_status[name] = {"ok": True, "count": len(res)}
             except Exception as exc:
@@ -884,6 +951,8 @@ def main() -> None:
     ranked = merge_and_rank(raw_items, seen_ids)
 
     if args.live:
+        if not any(st["ok"] for name, st in source_status.items() if not name.endswith("_blog")):
+            raise RuntimeError("All ranking boards unavailable; previous live snapshot retained")
         ranked = update_live_state_and_export(ranked, source_status)
 
     if args.out:
