@@ -33,8 +33,8 @@ const global = {
   }),
 };
 vm.createContext(global);
-vm.runInContext(source.replace("  boot();", "  globalThis.test = {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems, sourcePostHtml, previewText};"), global);
-const {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems, sourcePostHtml, previewText} = global.test;
+vm.runInContext(source.replace("  boot();", "  globalThis.test = {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems, sourcePostHtml, previewText, summaryListExcerpt};"), global);
+const {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems, sourcePostHtml, previewText, summaryListExcerpt} = global.test;
 state.data = {topics: [], categories: [{id: "consensus", name: "旧跨榜共识", color: "#000"}], issues: [{date: "2026-12-24"}]};
 const shared = {...native("shared", "Canonical paper", 1), sources:[hn,ax], zh_summary:{tldr:"已核实"}};
 state.live = {
@@ -75,6 +75,8 @@ async function main() {
   assert.match(view(), /<table class="topic-list source-topic-table" aria-label="Hacker News 帖子列表">/);
   assert.match(view(), /<th scope="col">帖子<\/th>/);
   assert.equal((view().match(/新的共同摘要/g) || []).length, 2); // once per source occurrence
+  assert.equal((view().match(/值得关注的事实/g) || []).length, 2);
+  assert.doesNotMatch(view(), /需独立复现/); // caveats stay in full analysis
   assert.match(view(), /中文摘要待补/);
   assert.doesNotMatch(view(), /<details|<summary|post-disclosure|为什么值得关注|关键事实与局限/);
 
@@ -90,6 +92,32 @@ async function main() {
   assert.doesNotMatch(analyzed, /不能复现|raw not preferred|<details|<summary|post-disclosure/);
   assert.equal((analyzed.match(/完整摘要 来源/g) || []).length,1);
   assert.match(analyzed, /href="https:\/\/example.test\/sample" target="_blank" rel="noopener">原文/);
+  for (const kind of ["primary", "secondary", "history"]) {
+    const rich = sourcePostHtml(hn, native("rich", "Longer excerpt", 1), {
+      zh_summary:{tldr:"团队发布了新工具。核心结果是20%。",
+        why:"核心结果是20%。 这个结果有助于缩短迭代周期。 原文：https://example.test/long-ref",
+        caveats:"仍需独立复核。"}
+    }, kind);
+    const excerpt = rich.match(/<p class="topic-excerpt[^"]*">([\s\S]*?)<\/p>/)[1];
+    assert.match(excerpt, /团队发布了新工具。核心结果是20%。/);
+    assert.match(excerpt, /这个结果有助于缩短迭代周期。/);
+    assert.equal((excerpt.match(/核心结果是20%/g)||[]).length,1);
+    assert.doesNotMatch(excerpt, /https?:\/\/|仍需独立复核|原文：/);
+  }
+  const partial = sourcePostHtml(hn,native("partial","Only supplied excerpt",1), {
+    zh_summary:{tldr:"[简介] 这是根据来源摘录得到的信息。",why:"可以关注这一研究方向。",caveats:"未核实原文"}
+  },"primary");
+  assert.match(partial, /source-zh">中文简介<\/span>/);
+  assert.match(partial, /来源简介（未核实）/);
+  assert.match(partial, /这是根据来源摘录得到的信息。/);
+  assert.doesNotMatch(partial, /\[简介\]|source-zh">中文摘要/);
+  const metadataPartial = sourcePostHtml(hn,native("partial2","Marked in metadata",1),{
+    zh_summary:{tldr:"来自有限摘录的简介",why:"一个来源提到的新方向",input_kind:"source_excerpt"}
+  },"history");
+  assert.match(metadataPartial,/来源简介（未核实）/);
+  const visible = summaryListExcerpt({tldr:"1.5倍加速。",why:"15倍不是相同测量。",caveats:"有待复核"});
+  assert.match(visible.text,/1\.5倍加速/);
+  assert.match(visible.text,/15倍不是相同测量/);
   const raw = sourcePostHtml(ax, {...native("raw","Source title",2),summary:"Actual source abstract"}, {}, "secondary");
   assert.match(raw, /来源简介（未核实）/);
   assert.match(raw, /Actual source abstract/);
@@ -127,13 +155,13 @@ async function main() {
   const css = fs.readFileSync("docs/app.css", "utf8");
   assert.match(css,/\.source-topic-table [^{]*\.source-topic-signal[^}]*text-align:\s*center/);
   assert.match(css,/\.source-topic-title:focus-visible/);
-  assert.match(css,/\.source-topic-table \.topic-excerpt[^}]*-webkit-line-clamp:\s*2/);
+  assert.match(css,/\.source-topic-table \.topic-excerpt[^}]*-webkit-line-clamp:\s*5/);
   assert.doesNotMatch(css,/\.post-disclosure/);
   const mobile = css.slice(css.lastIndexOf("@media (max-width: 700px)"));
   assert.match(mobile,/grid-template-areas: "topic topic" "signal date"/);
   assert.match(mobile,/\.source-topic-title[^}]*white-space:\s*normal/);
   assert.match(mobile,/\.source-topic-table \.source-topic-main[^}]*grid-area:\s*topic/);
-  assert.match(mobile,/\.source-topic-table \.topic-excerpt[^}]*-webkit-line-clamp:\s*3/);
+  assert.match(mobile,/\.source-topic-table \.topic-excerpt[^}]*-webkit-line-clamp:\s*6/);
 
   assert.match(view(), /primary-list-row/);
   assert.equal((view().match(/class="primary-source-list"/g) || []).length, 3);
@@ -228,7 +256,7 @@ async function main() {
   state.sort = "live";
   state.nav = "all";
   renderList();
-  let actualCount = 0, actualSummarized = 0;
+  let actualCount = 0, actualSummarized = 0, actualExpanded = 0;
   for (const board of actualLive.boards.filter((b) => b.group === "primary" && b.state === "fresh")) {
     if (board.id === "huggingface" && board.order === "Daily Papers 原始顺序") continue;
     for (const row of board.items.slice(0,5)) {
@@ -238,11 +266,29 @@ async function main() {
       assert.ok(view().includes(rendered)); // rendered in the actual user homepage entry point
       if (cache[row.id]?.tldr) {
         actualSummarized++;
-        assert.ok(rendered.includes(previewText(cache[row.id].tldr).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")));
+        const combined = summaryListExcerpt(cache[row.id]);
+        assert.ok(rendered.includes(combined.text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")));
+        if (combined.text.length > combined.tldr.length) actualExpanded++;
+        if (combined.partial) assert.match(rendered,/来源简介（未核实）/);
       }
     }
   }
-  console.log("Current snapshot: " + actualCount + " main-board rows, " + actualSummarized + " summaries from cache projected in memory");
+  console.log("Current snapshot: " + actualCount + " main-board rows, " + actualSummarized + " summaries from cache projected in memory, " + actualExpanded + " expanded with distinct significance");
+  if (actualSummarized >= 2) assert.ok(actualExpanded > 0);
+  // Every existing canonical summary remains readable and excerpt-only articles
+  // retain the provenance label. No model or generated-content write required.
+  let allAnalyzed = 0, allExpanded = 0, allPartial = 0, totalTldr = 0, totalExcerpt = 0;
+  for (const [id, analysis] of Object.entries(cache)) {
+    const combined = summaryListExcerpt(typeof analysis === "string" ? {tldr:analysis} : analysis);
+    if (!combined.tldr) continue;
+    allAnalyzed++;
+    totalTldr += combined.tldr.length;
+    totalExcerpt += combined.text.length;
+    if (combined.text.length > combined.tldr.length) allExpanded++;
+    if (combined.partial) allPartial++;
+    assert.doesNotMatch(combined.text,/https?:\/\/|www\./);
+  }
+  console.log("Archive: " + allAnalyzed + " summaries, " + allExpanded + " expanded, " + allPartial + " labeled source introductions. Average excerpt chars: " + Math.round(totalTldr/Math.max(1,allAnalyzed)) + " → " + Math.round(totalExcerpt/Math.max(1,allAnalyzed)));
 
   state.live = {items:[shared]};
   state.sort="live";
