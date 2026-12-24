@@ -33,8 +33,8 @@ const global = {
   }),
 };
 vm.createContext(global);
-vm.runInContext(source.replace("  boot();", "  globalThis.test = {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems};"), global);
-const {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems} = global.test;
+vm.runInContext(source.replace("  boot();", "  globalThis.test = {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems, sourcePostHtml, previewText};"), global);
+const {state, render, renderList, renderSidebar, renderSourceBoards, formatFullTime, formatCompactDateTime, sourceHistoryHtml, renderSourceEntry, renderLiveDetail, allLiveItems, sourcePostHtml, previewText} = global.test;
 state.data = {topics: [], categories: [{id: "consensus", name: "旧跨榜共识", color: "#000"}], issues: [{date: "2026-12-24"}]};
 const shared = {...native("shared", "Canonical paper", 1), sources:[hn,ax], zh_summary:{tldr:"已核实"}};
 state.live = {
@@ -48,7 +48,12 @@ state.live = {
     {...src("localllama","models","LocalLLaMA"),state:"disabled",items:[],error:"RSS stopped"},
   ],
 };
-state.analyses = [{...native("archived","Archived paper",null),sources:[ax],zh_summary:{tldr:"有中文"}}];
+state.analyses = [
+  {...native("archived","Archived paper",null),sources:[ax],zh_summary:{tldr:"有中文"}},
+  {...shared,zh_summary:{tldr:"新的共同摘要",why:"值得关注的事实",caveats:"需独立复现",updated_at:"2026-12-24T12:00:00Z"}},
+];
+// The live snapshot may lag approved analysis; canonical summary must still appear.
+state.live.items[0].zh_summary = null;
 const view = () => document.getElementById("main-outlet").innerHTML;
 
 async function main() {
@@ -66,6 +71,46 @@ async function main() {
   assert.match(view(), /#\/entry\/hackernews\/shared/);
   assert.doesNotMatch(view(), /热度指数|综合热度|↑30/);
   assert.doesNotMatch(view(), /data-sort="categories"/);
+
+  assert.match(view(), /<details class="post-disclosure post-disclosure-primary">/);
+  assert.equal((view().match(/新的共同摘要/g) || []).length, 2); // once per source occurrence, not duplicated within a post
+  assert.match(view(), /中文摘要待补/);
+  assert.match(view(), /为什么值得关注/);
+  assert.match(view(), /关键事实与局限/);
+
+  const analyzed = sourcePostHtml(hn, {...native("sample", "Clickable title", 1), discussion_url:"https://example.test/discussion"}, {
+    zh_summary:{tldr:"**完整摘要** [来源](https://example.test/source)", why:"完整摘要 来源", caveats:"不能复现"}, summary:"raw not preferred"
+  }, "primary");
+  const closed = analyzed.match(/<summary[^>]*>([\s\S]*?)<\/summary>/)[1];
+  assert.match(closed, /完整摘要 来源/);
+  assert.doesNotMatch(closed, /<a\b|不能复现|raw not preferred/); // native summary has no nested links
+  assert.equal((analyzed.match(/完整摘要 来源/g) || []).length,1); // tldr not repeated after opening
+  assert.match(analyzed, /关键事实与局限/);
+  assert.match(analyzed, /不能复现/);
+  assert.match(analyzed, /阅读原文/);
+  assert.match(analyzed, /来源讨论/);
+  assert.match(analyzed, /完整帖子 \/ 收藏/);
+  assert.doesNotMatch(analyzed, /<details[^>]*\sopen(?:=|\s|>)/);
+  const raw = sourcePostHtml(ax, {...native("raw","Source title",2),summary:"Actual source abstract"}, {}, "secondary");
+  assert.match(raw, /来源简介（未核实）/);
+  assert.match(raw, /Actual source abstract/);
+  const empty = sourcePostHtml(hn, native("missing","No abstract",3), {}, "primary");
+  assert.match(empty, /中文摘要待补/);
+  assert.doesNotMatch(empty, /来源简介（未核实）/);
+  const escaped = sourcePostHtml(hn, {...native("escape","<script>","1"),summary:"<script>alert(1)</script>"}, {}, "primary");
+  assert.doesNotMatch(escaped, /<script>/);
+  assert.match(escaped, /&lt;script&gt;/);
+
+  // Mobile CSS contract: title wraps, native disclosure grid has all expected
+  // areas, and opening removes the summary clamp. These checks don't pretend
+  // to be a real-browser pixel test.
+  const css = fs.readFileSync("docs/app.css", "utf8");
+  assert.match(css,/\.post-disclosure-summary:focus-visible/);
+  assert.match(css,/\.post-disclosure\[open\] \.post-disclosure-preview[^}]*-webkit-line-clamp:\s*unset/);
+  const mobile = css.slice(css.lastIndexOf("@media (max-width: 700px)"));
+  assert.match(mobile,/grid-template-areas: "rank content toggle" "\. signal time"/);
+  assert.match(mobile,/\.post-disclosure-title[^}]*white-space:\s*normal/);
+  assert.match(mobile,/\.post-disclosure-content[^}]*grid-area:\s*content/);
 
   assert.match(view(), /primary-list-row/);
   assert.equal((view().match(/class="primary-source-list"/g) || []).length, 3);
@@ -128,6 +173,8 @@ async function main() {
   assert.match(first, /旧快照迁入/);
   assert.doesNotMatch(first, /Historical 25/);
   assert.match(first, /下一页/);
+  assert.equal((first.match(/<details class="post-disclosure post-disclosure-history">/g)||[]).length, 25);
+  assert.match(first, /中文摘要待补/);
   assert.match(second, /Historical 25/);
   assert.match(second, /首次收录/);
   assert.doesNotMatch(second, /Historical 0/);
@@ -149,6 +196,30 @@ async function main() {
   renderLiveDetail("old25");
   assert.match(view(), /Historical 25/);
   assert.ok(allLiveItems().some((r) => r.id === "old25"));
+
+  const actualLive = JSON.parse(fs.readFileSync("docs/data/live.json", "utf8"));
+  const cache = JSON.parse(fs.readFileSync("data/summaries.json", "utf8")).summaries || {};
+  state.live = actualLive;
+  state.analyses = actualLive.items.filter((r) => cache[r.id]).map((r) => ({...r, zh_summary:cache[r.id]}));
+  state.historyRecord = null;
+  state.sort = "live";
+  state.nav = "all";
+  renderList();
+  let actualCount = 0, actualSummarized = 0;
+  for (const board of actualLive.boards.filter((b) => b.group === "primary" && b.state === "fresh")) {
+    if (board.id === "huggingface" && board.order === "Daily Papers 原始顺序") continue;
+    for (const row of board.items.slice(0,5)) {
+      actualCount++;
+      const item = allLiveItems().find((it) => it.id === row.id);
+      const rendered = sourcePostHtml(board, row, item, "primary");
+      assert.ok(view().includes(rendered)); // rendered in the actual user homepage entry point
+      if (cache[row.id]?.tldr) {
+        actualSummarized++;
+        assert.ok(rendered.includes(previewText(cache[row.id].tldr).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")));
+      }
+    }
+  }
+  console.log("Current snapshot: " + actualCount + " main-board rows, " + actualSummarized + " summaries from cache projected in memory");
 
   state.live = {items:[shared]};
   state.sort="live";

@@ -1056,3 +1056,52 @@ aside.onebox article.onebox-body p {
   .primary-list-header { gap: 6px 10px; }
   .primary-list-caption { order: 2; flex: 0 0 100%; }
 }
+/* A source post is a native disclosure: title + one preview, then optional details. */
+.primary-list-row,.source-board-row,.source-history-row {
+  display: block; padding: 0; min-width: 0;
+}
+.post-disclosure { min-width: 0; }
+.post-disclosure-summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) 1.1rem;
+  gap: 8px; align-items: start; cursor: pointer; list-style: none;
+  padding: 8px 2px; min-width: 0;
+}
+.post-disclosure-summary::-webkit-details-marker { display: none; }
+.post-disclosure-summary::marker { content: ""; }
+.post-disclosure-summary:focus-visible { outline: 2px solid var(--tertiary); outline-offset: -2px; border-radius: 4px; }
+.post-disclosure-summary:hover .post-disclosure-title { color: var(--tertiary); }
+.post-disclosure-primary .post-disclosure-summary {
+  grid-template-columns: 1.6rem minmax(0, 1fr) 8.8rem 5rem 1.4rem; gap: 9px;
+}
+.post-disclosure-secondary .post-disclosure-summary { grid-template-columns: 1rem minmax(0, 1fr) 1rem; gap: 5px; }
+.post-disclosure-history .post-disclosure-summary { padding: 11px 2px; }
+.post-disclosure-content { min-width: 0; display: block; }
+.post-disclosure-title-line { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.post-disclosure-title { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.post-disclosure-preview {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; overflow-wrap: anywhere; white-space: normal;
+  margin-top: 3px; color: var(--primary-high); font-size: 0.79rem; line-height: 1.4;
+}
+.post-preview-label,.post-disclosure-pending { color: var(--primary-medium); }
+.post-disclosure-toggle { display: block; color: var(--primary-medium); font-size: 1.08rem; line-height: 1.25; text-align: center; }
+.post-disclosure[open] .post-disclosure-preview { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.post-disclosure[open] .post-disclosure-title { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.post-disclosure[open] .post-disclosure-toggle { transform: rotate(90deg); color: var(--tertiary); }
+.post-disclosure-body { padding: 1px 14px 11px; margin-left: 0; overflow-wrap: anywhere; color: var(--primary-high); font-size: 0.86rem; line-height: 1.6; }
+.post-disclosure-primary .post-disclosure-body { margin-left: 2.2rem; padding-left: 0; }
+.post-disclosure-secondary .post-disclosure-body { margin-left: 1.3rem; padding-left: 0; }
+.post-analysis-field h4 { margin: 8px 0 3px; font-size: 0.84rem; color: var(--primary); }
+.post-analysis-field p { margin: 0 0 7px; }
+.post-disclosure-links { display: flex; flex-wrap: wrap; gap: 6px 15px; margin-top: 8px; font-size: 0.8rem; }
+@media (max-width: 700px) {
+  .post-disclosure-primary .post-disclosure-summary {
+    grid-template-columns: 1.3rem minmax(0, 1fr) auto;
+    grid-template-areas: "rank content toggle" ". signal time"; gap: 4px 7px;
+  }
+  .post-disclosure-primary .post-disclosure-content { grid-area: content; }
+  .post-disclosure-primary .post-disclosure-toggle { grid-area: toggle; }
+  .post-disclosure-primary .post-disclosure-body { margin-left: 1.7rem; padding-right: 2px; }
+  .post-disclosure-title { white-space: normal; overflow-wrap: anywhere; }
+  .post-disclosure-links { gap: 6px 12px; }
+}
