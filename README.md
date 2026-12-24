@@ -5,20 +5,30 @@
 - **在线阅读（GitHub Pages）**：https://lucius1066.github.io/ai-daily-brief/
 - **核心思路**：把榜单采集、跨源归并（按 `arXiv ID` / GitHub 仓库合并多榜条目）与历史去重做成确定性 Python 脚本；把深度阅读原文、交叉核实、筛选与撰写交给 Agent（如 OpenAI Dot 及其子代理）。
 
+## 快慢双轨架构
+
+- **快轨（每 4 小时自动刷新，零 API 成本）**：`.github/workflows/refresh-live.yml` 定时运行 `python scripts/fetch_candidates.py --live`，拉取 7 个前沿信源、执行 `arXiv ID` / `GitHub repo` / 标题相似度三层归并，并追踪生命周期（`NEW` 新上榜、`↑` 排名飙升），更新前端 **「实时」Tab**（`docs/data/live.json`）。
+- **慢轨（每日 1–2 次深度精选，由 OpenAI Dot 驱动）**：Dot 按 [`skill/SKILL.md`](./skill/SKILL.md) 拆子代理深挖原文，撰写结构化深度帖写入 `docs/posts/YYYY-MM-DD.md` 并同步 `docs/data/forum.json`。
+
 ## 目录结构
 
 ```text
 ai-daily-brief/
-├── docs/                     # GitHub Pages 站点根目录（零构建，直接渲染 Markdown）
-│   ├── index.html            # Docsify 入口（含侧边栏与全文搜索）
-│   ├── README.md             # 首页与最新一期索引
-│   ├── _sidebar.md           # 历史归档导航
+├── .github/workflows/
+│   └── refresh-live.yml      # 每 4 小时免密钥自动更新实时热榜
+├── docs/                     # GitHub Pages 站点根目录（简化 Discourse 风格前端）
+│   ├── index.html            # 主入口
+│   ├── app.css / app.js      # 精简 Discourse 布局（最新/实时/热门/跨榜/板块）
+│   ├── data/forum.json       # 深度精选帖子数据（publish_post.py 自动生成）
+│   ├── data/live.json        # 每 4 小时实时热榜快照（fetch_candidates.py --live 生成）
 │   └── posts/                # 每日早报 Markdown（YYYY-MM-DD.md）
 ├── scripts/
-│   ├── fetch_candidates.py   # 多源采集 + 跨榜归并加权 + 历史去重（纯标准库，零依赖）
-│   └── publish_post.py       # 写入早报后自动更新索引、侧边栏与已推送记录
+│   ├── fetch_candidates.py   # 7 源采集 + 三层跨源归并 + 4 小时热度/新晋追踪
+│   ├── publish_post.py       # 同步 forum.json、索引与已推送记录
+│   └── post_discussion.py    # 可选同步发布到 GitHub Discussions
 ├── data/
-│   └── seen.json             # 已推送条目记录（避免跨天重复）
+│   ├── seen.json             # 深度早报已推送去重库
+│   └── live_state.json       # 实时榜单生命周期与排名变化状态（自动清理 14 天前记录）
 └── skill/
     └── SKILL.md              # 提供给 OpenAI Dot / 其他 Agent 的标准执行技能
 ```

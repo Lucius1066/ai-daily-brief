@@ -1,0 +1,41 @@
+name: Refresh 4h Live Feed
+
+on:
+  schedule:
+    # Every 4 hours (UTC 00:00, 04:00, 08:00, 12:00, 16:00, 20:00 -> Beijing 08/12/16/20/00/04)
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-feed-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh-live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch multi-source 4h snapshot
+        run: python scripts/fetch_candidates.py --live
+
+      - name: Commit updated live snapshot if changed
+        run: |
+          git config user.name "ai-daily-brief-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/data/live.json data/live_state.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "live: refresh 4h snapshot"
+          git push

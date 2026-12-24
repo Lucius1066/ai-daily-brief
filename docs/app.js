@@ -1,6 +1,7 @@
 (function () {
   const state = {
     data: null,
+    live: null,
     nav: "all",
     category: "",
     source: "",
@@ -45,6 +46,25 @@
   function shortDate(isoDate) {
     const m = String(isoDate || "").match(/^\d{4}-(\d{2})-(\d{2})$/);
     return m ? `${Number(m[1])}月${Number(m[2])}日` : isoDate;
+  }
+
+  function formatRelativeTime(isoStr) {
+    if (!isoStr) return "";
+    const t = Date.parse(isoStr);
+    if (Number.isNaN(t)) return "";
+    const diffMin = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (diffMin < 15) return "刚刚";
+    if (diffMin < 60) return `${diffMin}分钟前`;
+    const diffHr = Math.round(diffMin / 60);
+    if (diffHr < 24) return `${diffHr}小时前`;
+    return `${Math.round(diffHr / 24)}天前`;
+  }
+
+  function formatFullTime(isoStr) {
+    if (!isoStr) return "-";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return isoStr;
+    return d.toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
   }
 
   function getCategoryMap() {
@@ -136,9 +156,17 @@
       .join("");
 
     document.querySelectorAll("[data-nav]").forEach((btn) => {
-      btn.classList.toggle("active", !state.category && !state.date && state.nav === btn.dataset.nav);
+      const isLiveNav = btn.dataset.nav === "live" && state.sort === "live";
+      const isActive = isLiveNav || (state.sort !== "live" && !state.category && !state.date && state.nav === btn.dataset.nav);
+      btn.classList.toggle("active", isActive);
       btn.onclick = () => {
-        state.nav = btn.dataset.nav;
+        if (btn.dataset.nav === "live") {
+          state.sort = "live";
+          state.nav = "all";
+        } else {
+          state.nav = btn.dataset.nav;
+          if (state.sort === "live") state.sort = "latest";
+        }
         state.category = "";
         state.date = "";
         document.getElementById("d-layout").classList.remove("sidebar-open");
@@ -150,6 +178,7 @@
       btn.onclick = () => {
         state.category = state.category === btn.dataset.cat ? "" : btn.dataset.cat;
         state.nav = "all";
+        if (state.sort === "live" || state.sort === "categories") state.sort = "latest";
         document.getElementById("d-layout").classList.remove("sidebar-open");
         goHome();
       };
@@ -158,6 +187,7 @@
     dateEl.querySelectorAll("[data-date]").forEach((btn) => {
       btn.onclick = () => {
         state.date = state.date === btn.dataset.date ? "" : btn.dataset.date;
+        if (state.sort === "live" || state.sort === "categories") state.sort = "latest";
         document.getElementById("d-layout").classList.remove("sidebar-open");
         goHome();
       };
@@ -174,6 +204,13 @@
     for (const t of state.data.topics) {
       for (const s of t.sources || []) {
         if (!map.has(s.id)) map.set(s.id, s);
+      }
+    }
+    if (state.live && Array.isArray(state.live.items)) {
+      for (const it of state.live.items) {
+        for (const s of it.sources || []) {
+          if (!map.has(s.id)) map.set(s.id, s);
+        }
       }
     }
     return Array.from(map.values());
@@ -269,19 +306,95 @@
       })
       .join("");
 
+    const showFilters = state.sort !== "categories";
     const navHtml = `
       <div class="navigation-container">
-        <select id="cat-select" class="d-select" aria-label="板块筛选">${catOptions}</select>
-        <select id="src-select" class="d-select" aria-label="来源筛选">${srcOptions}</select>
+        ${showFilters && state.sort !== "live" ? `<select id="cat-select" class="d-select" aria-label="板块筛选">${catOptions}</select>` : ""}
+        ${showFilters ? `<select id="src-select" class="d-select" aria-label="来源筛选">${srcOptions}</select>` : ""}
         <div class="nav-tabs">
           <button class="nav-tab ${state.sort === "latest" ? "active" : ""}" data-sort="latest">最新</button>
+          <button class="nav-tab ${state.sort === "live" ? "active" : ""}" data-sort="live">实时</button>
           <button class="nav-tab ${state.sort === "top" ? "active" : ""}" data-sort="top">热门</button>
           <button class="nav-tab ${state.sort === "consensus" ? "active" : ""}" data-sort="consensus">跨榜</button>
           <button class="nav-tab ${state.sort === "categories" ? "active" : ""}" data-sort="categories">板块</button>
         </div>
       </div>`;
 
-    if (state.sort === "categories") {
+    if (state.sort === "live") {
+      const liveData = state.live;
+      let liveItems = liveData && Array.isArray(liveData.items) ? [...liveData.items] : [];
+      if (state.source) {
+        liveItems = liveItems.filter((it) => (it.sources || []).some((s) => s.id === state.source));
+      }
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        liveItems = liveItems.filter((it) => `${it.title} ${it.summary || ""}`.toLowerCase().includes(q));
+      }
+
+      const statuses = (liveData && liveData.source_status) || {};
+      const totalSrc = Object.keys(statuses).length;
+      const okSrc = Object.values(statuses).filter((x) => x && x.ok).length;
+
+      const liveRows = liveItems
+        .map((it) => {
+          const badge =
+            it.status === "new"
+              ? '<span class="badge-velocity is-new">NEW</span>'
+              : it.status === "rising" && it.rank_delta > 0
+                ? `<span class="badge-velocity is-rising">↑${it.rank_delta}</span>`
+                : "";
+          const avatars = (it.sources || [])
+            .map((s) => `<span class="d-avatar" style="background:${esc(s.color)}" title="${esc(s.label)}">${esc(s.abbr)}</span>`)
+            .join("");
+          const srcLabels = (it.sources || []).map((s) => `<span class="discourse-tag">${esc(s.label)}</span>`).join("");
+          const extras = (it.extra_links || [])
+            .map((lk) => `<a class="live-ext-link" href="${esc(lk.url)}" target="_blank" rel="noopener">${esc(lk.label)} ↗</a>`)
+            .join("");
+          const hotClass = it.source_count >= 2 ? "num-hot" : "num-strong";
+
+          return `
+            <tr class="topic-list-item">
+              <td class="main-link">
+                <div class="link-top-line">
+                  ${badge}<a class="topic-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+                </div>
+                <div class="link-bottom-line">
+                  ${srcLabels}
+                  ${extras}
+                </div>
+              </td>
+              <td class="posters"><div class="avatar-row">${avatars}</div></td>
+              <td class="num"><span class="${hotClass}">${esc(it.heat || "")}</span></td>
+              <td class="num col-sources">${it.source_count || 1}</td>
+              <td class="num">${esc(formatRelativeTime(it.first_seen_at))}</td>
+            </tr>`;
+        })
+        .join("");
+
+      outlet.innerHTML = `
+        ${navHtml}
+        <div class="live-meta-bar">
+          <span><span class="live-dot"></span>每 ${liveData ? liveData.cadence_hours || 4 : 4} 小时自动刷新 · 上次更新 ${esc(formatFullTime(liveData && liveData.generated_at))}</span>
+          <span>信源健康 ${okSrc}/${totalSrc} · 共 ${liveItems.length} 条</span>
+        </div>
+        ${
+          liveItems.length
+            ? `<table class="topic-list">
+                <thead>
+                  <tr>
+                    <th>实时候选（点击直达原文）</th>
+                    <th class="posters"></th>
+                    <th class="num">热度</th>
+                    <th class="num col-sources">榜数</th>
+                    <th class="num">首次发现</th>
+                  </tr>
+                </thead>
+                <tbody>${liveRows}</tbody>
+              </table>`
+            : `<div class="empty-msg">暂无实时数据</div>`
+        }
+      `;
+    } else if (state.sort === "categories") {
       const catRows = state.data.categories
         .map((c) => {
           const count = state.data.topics.filter((t) => t.category === c.id).length;
@@ -357,18 +470,25 @@
       `;
     }
 
-    document.getElementById("cat-select").onchange = (e) => {
-      state.category = e.target.value;
-      renderSidebar();
-      renderList();
-    };
-    document.getElementById("src-select").onchange = (e) => {
-      state.source = e.target.value;
-      renderList();
-    };
+    const catSel = document.getElementById("cat-select");
+    if (catSel) {
+      catSel.onchange = (e) => {
+        state.category = e.target.value;
+        renderSidebar();
+        renderList();
+      };
+    }
+    const srcSel = document.getElementById("src-select");
+    if (srcSel) {
+      srcSel.onchange = (e) => {
+        state.source = e.target.value;
+        renderList();
+      };
+    }
     outlet.querySelectorAll("[data-sort]").forEach((btn) => {
       btn.onclick = () => {
         state.sort = btn.dataset.sort;
+        renderSidebar();
         renderList();
       };
     });
@@ -562,9 +682,16 @@
     window.addEventListener("hashchange", render);
 
     try {
-      const resp = await fetch("data/forum.json?t=" + Date.now());
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.data = await resp.json();
+      const ts = Date.now();
+      const [forumResp, liveResp] = await Promise.all([
+        fetch("data/forum.json?t=" + ts),
+        fetch("data/live.json?t=" + ts).catch(() => null),
+      ]);
+      if (!forumResp.ok) throw new Error(`HTTP ${forumResp.status}`);
+      state.data = await forumResp.json();
+      if (liveResp && liveResp.ok) {
+        state.live = await liveResp.json();
+      }
       render();
     } catch (err) {
       document.getElementById("main-outlet").innerHTML = `<div class="empty-msg">加载失败：${esc(err.message)}</div>`;

@@ -3,13 +3,17 @@
 
 Collects candidates from:
 - Hacker News Front Page (Algolia API)
-- Hugging Face Daily Papers (JSON API)
+- Hugging Face Daily Papers (JSON API with curl fallback)
 - alphaXiv Hot Feed (v3 JSON API)
 - GitHub Trending Daily (HTML parser)
 - Major AI Lab RSS Feeds (OpenAI, DeepMind, Anthropic)
 
-Performs canonical-ID cross-source merging (arXiv ID + GitHub repo cross-linking),
-multi-board consensus scoring, and historical deduplication via data/seen.json.
+Features:
+- Canonical-ID cross-source merging (arXiv ID + GitHub repo cross-linking)
+- Fuzzy title-similarity clustering across heterogeneous sources
+- 4-hour lifecycle & rank-velocity tracking via data/live_state.json
+- Live frontend snapshot export to docs/data/live.json (--live)
+- Historical deduplication via data/seen.json
 """
 
 from __future__ import annotations
@@ -22,11 +26,11 @@ import re
 import shutil
 import subprocess
 import time
-import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
@@ -34,12 +38,50 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 ROOT = Path(__file__).resolve().parent.parent
 SEEN_PATH = ROOT / "data" / "seen.json"
-USER_AGENT = "ai-daily-brief/0.2 (+https://github.com/Lucius1066/ai-daily-brief)"
+LIVE_STATE_PATH = ROOT / "data" / "live_state.json"
+LIVE_JSON_PATH = ROOT / "docs" / "data" / "live.json"
+USER_AGENT = "ai-daily-brief/0.4 (+https://github.com/Lucius1066/ai-daily-brief)"
 
-ARXIV_ID_RE = re.compile(r"(?:arxiv\.org/(?:abs|pdf|html)/|alphaxiv\.org/(?:abs|overview)/|huggingface\.co/papers/)(\d{4}\.\d{4,5})(?:v\d+)?", re.I)
+ARXIV_ID_RE = re.compile(
+    r"(?:arxiv\.org/(?:abs|pdf|html)/|alphaxiv\.org/(?:abs|overview)/|huggingface\.co/papers/)(\d{4}\.\d{4,5})(?:v\d+)?",
+    re.I,
+)
 PLAIN_ARXIV_RE = re.compile(r"^(\d{4}\.\d{4,5})(?:v\d+)?$")
 GH_REPO_RE = re.compile(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?(?:/|$|\?|#)", re.I)
-GH_SKIP_OWNERS = {"topics", "trending", "explore", "features", "marketplace", "orgs", "settings", "sponsors", "login", "signup", "pricing", "about", "collections", "events"}
+GH_SKIP_OWNERS = {
+    "topics", "trending", "explore", "features", "marketplace", "orgs",
+    "settings", "sponsors", "login", "signup", "pricing", "about", "collections", "events",
+}
+STOPWORDS = {
+    "the", "a", "an", "for", "of", "in", "on", "to", "with", "and", "or",
+    "is", "are", "from", "by", "at", "as", "into", "via", "using", "new", "introducing",
+}
+
+SOURCE_DISPLAY = {
+    "openai_blog": {"id": "openai", "abbr": "OA", "label": "OpenAI", "color": "#10a37f"},
+    "deepmind_blog": {"id": "deepmind", "abbr": "DM", "label": "DeepMind", "color": "#4285f4"},
+    "anthropic_blog": {"id": "anthropic", "abbr": "AN", "label": "Anthropic", "color": "#d97757"},
+    "hackernews": {"id": "hackernews", "abbr": "HN", "label": "Hacker News", "color": "#ff6600"},
+    "huggingface": {"id": "huggingface", "abbr": "HF", "label": "Hugging Face", "color": "#eab308"},
+    "alphaxiv": {"id": "alphaxiv", "abbr": "αX", "label": "alphaXiv", "color": "#6366f1"},
+    "github_trending": {"id": "github", "abbr": "GH", "label": "GitHub", "color": "#24292f"},
+}
+
+SOURCE_WEIGHT = {
+    "huggingface": 1.05,
+    "alphaxiv": 1.05,
+    "hackernews": 1.00,
+    "github_trending": 0.95,
+    "openai_blog": 0.90,
+    "deepmind_blog": 0.90,
+    "anthropic_blog": 0.90,
+}
+
+LAB_FEEDS = [
+    ("openai_blog", "https://openai.com/news/rss.xml"),
+    ("deepmind_blog", "https://deepmind.google/blog/rss.xml"),
+    ("anthropic_blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"),
+]
 
 
 def http_get(url: str, timeout: int = 15, retries: int = 3) -> bytes:
@@ -100,8 +142,7 @@ def extract_gh_repo(url: str | None) -> str | None:
     if not m:
         return None
     slug = m.group(1).strip("/")
-    owner = slug.split("/")[0].lower()
-    if owner in GH_SKIP_OWNERS:
+    if slug.split("/")[0].lower() in GH_SKIP_OWNERS:
         return None
     return slug.lower()
 
@@ -112,8 +153,33 @@ def normalize_url(url: str) -> str:
     if host.startswith("www."):
         host = host[4:]
     path = parsed.path.rstrip("/")
-    query = [(k, v) for k, v in parse_qsl(parsed.query) if not k.lower().startswith("utm_") and k.lower() not in {"ref", "source"}]
+    query = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query)
+        if not k.lower().startswith("utm_") and k.lower() not in {"ref", "source"}
+    ]
     return urlunparse(("https", host, path, "", urlencode(query), ""))
+
+
+def normalize_title_tokens(title: str) -> tuple[str, set[str]]:
+    clean = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", title.lower()).strip()
+    tokens = {tok for tok in clean.split() if len(tok) >= 2 and tok not in STOPWORDS}
+    return clean, tokens
+
+
+def titles_match(t1: str, t2: str) -> bool:
+    c1, tok1 = normalize_title_tokens(t1)
+    c2, tok2 = normalize_title_tokens(t2)
+    if len(c1) < 16 or len(c2) < 16:
+        return False
+    if c1 == c2:
+        return True
+    if tok1 and tok2:
+        union = tok1 | tok2
+        jaccard = len(tok1 & tok2) / len(union)
+        if jaccard >= 0.68 and len(tok1 & tok2) >= 3:
+            return True
+    return SequenceMatcher(None, c1, c2).ratio() >= 0.86
 
 
 def parse_dt(val: str | None) -> datetime | None:
@@ -274,13 +340,6 @@ def fetch_github_trending(limit: int = 20) -> list[dict[str, Any]]:
     return items
 
 
-LAB_FEEDS = [
-    ("openai_blog", "https://openai.com/news/rss.xml"),
-    ("deepmind_blog", "https://deepmind.google/blog/rss.xml"),
-    ("anthropic_blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"),
-]
-
-
 def fetch_lab_rss(source_name: str, feed_url: str, max_age_days: int = 7, limit: int = 8) -> list[dict[str, Any]]:
     raw = http_get(feed_url, timeout=15)
     root = ET.fromstring(raw)
@@ -290,7 +349,6 @@ def fetch_lab_rss(source_name: str, feed_url: str, max_age_days: int = 7, limit:
     def text_of(elem: ET.Element | None) -> str:
         return (elem.text or "").strip() if elem is not None else ""
 
-    # Support RSS <item> and Atom <entry>
     entries = root.findall(".//item")
     is_atom = False
     if not entries:
@@ -336,25 +394,36 @@ def fetch_lab_rss(source_name: str, feed_url: str, max_age_days: int = 7, limit:
     return items
 
 
-SOURCE_WEIGHT = {
-    "huggingface": 1.05,
-    "alphaxiv": 1.05,
-    "hackernews": 1.00,
-    "github_trending": 0.95,
-    "openai_blog": 0.90,
-    "deepmind_blog": 0.90,
-    "anthropic_blog": 0.90,
-}
+def merge_item_into_group(g: dict[str, Any], item: dict[str, Any]) -> None:
+    if len(item["title"]) > len(g["title"]) and g["title"].count("/") == 1:
+        g["title"] = item["title"]
+    if len(item.get("summary") or "") > len(g["summary"]):
+        g["summary"] = item["summary"]
+    if item.get("github_url") and not g["github_url"]:
+        g["github_url"] = item["github_url"]
+    if item.get("is_official_lab"):
+        g["is_official_lab"] = True
+
+    src = item["source"]
+    if src not in g["sources"]:
+        g["sources"].append(src)
+    g["signals"][src] = item["signal"]
+
+    existing_norm = {normalize_url(u) for u in g["links"]}
+    for link in (item.get("url"), item.get("discussion_url"), item.get("github_url")):
+        if link and normalize_url(link) not in existing_norm:
+            g["links"].append(link)
+            existing_norm.add(normalize_url(link))
 
 
 def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[dict[str, Any]]:
-    # Pass 1: build github_repo -> arxiv_id cross-link table from paper sources
+    # Pass 1: build github_repo -> arxiv_id cross-link table
     gh_to_arxiv: dict[str, str] = {}
     for item in raw_items:
         if item.get("arxiv_id") and item.get("github_repo"):
             gh_to_arxiv[item["github_repo"]] = item["arxiv_id"]
 
-    # Pass 2: group by canonical ID
+    # Pass 2: exact canonical-ID merge + fuzzy title merge across distinct sources
     groups: dict[str, dict[str, Any]] = {}
     for item in raw_items:
         arxiv_id = item.get("arxiv_id")
@@ -374,6 +443,13 @@ def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[
 
         g = groups.get(cid)
         if g is None:
+            # Fuzzy title clustering across different platforms (e.g. blog URL vs HN mirror)
+            for existing in groups.values():
+                if item["source"] not in existing["sources"] and titles_match(item["title"], existing["title"]):
+                    g = existing
+                    break
+
+        if g is None:
             g = {
                 "canonical_id": cid,
                 "title": item["title"],
@@ -390,26 +466,7 @@ def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[
             }
             groups[cid] = g
 
-        # Prefer richer title / summary / metadata when merging
-        if len(item["title"]) > len(g["title"]) and g["title"].count("/") == 1:
-            g["title"] = item["title"]
-        if len(item.get("summary") or "") > len(g["summary"]):
-            g["summary"] = item["summary"]
-        if item.get("github_url") and not g["github_url"]:
-            g["github_url"] = item["github_url"]
-        if item.get("is_official_lab"):
-            g["is_official_lab"] = True
-
-        src = item["source"]
-        if src not in g["sources"]:
-            g["sources"].append(src)
-        g["signals"][src] = item["signal"]
-
-        existing_norm = {normalize_url(u) for u in g["links"]}
-        for link in (item.get("url"), item.get("discussion_url"), item.get("github_url")):
-            if link and normalize_url(link) not in existing_norm:
-                g["links"].append(link)
-                existing_norm.add(normalize_url(link))
+        merge_item_into_group(g, item)
 
     # Pass 3: compute meta-aggregation score
     now = datetime.now(timezone.utc)
@@ -438,6 +495,147 @@ def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[
     return ranked
 
 
+def format_heat_label(c: dict[str, Any]) -> str:
+    sigs = c.get("signals") or {}
+    if "hackernews" in sigs and sigs["hackernews"].get("points"):
+        return f"{sigs['hackernews']['points']} pts"
+    if "alphaxiv" in sigs and sigs["alphaxiv"].get("votes"):
+        return f"{sigs['alphaxiv']['votes']} 票"
+    if "huggingface" in sigs:
+        stars = sigs["huggingface"].get("github_stars") or 0
+        up = sigs["huggingface"].get("upvotes") or 0
+        if stars >= 50:
+            return f"{stars} ★"
+        if up > 0:
+            return f"{up} 赞"
+    if "github_trending" in sigs and sigs["github_trending"].get("stars_today"):
+        return f"+{sigs['github_trending']['stars_today']} ★"
+    first_src = next(iter(sigs.values()), {})
+    return f"#{first_src.get('rank', 1)}"
+
+
+def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: dict[str, Any], top_n: int = 35) -> list[dict[str, Any]]:
+    """Track 4-hour lifecycle/velocity and export docs/data/live.json."""
+    now = datetime.now(timezone.utc)
+    now_iso = now.isoformat()
+
+    if LIVE_STATE_PATH.exists():
+        try:
+            state = json.loads(LIVE_STATE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            state = {"runs": 0, "items": {}}
+    else:
+        state = {"runs": 0, "items": {}}
+
+    prev_items: dict[str, Any] = state.get("items") or {}
+    run_number = int(state.get("runs") or 0) + 1
+    is_bootstrap = run_number == 1
+
+    # Assign preliminary rank, apply lifecycle tracking & velocity bonus
+    enriched: list[dict[str, Any]] = []
+    for idx, c in enumerate(ranked[:60], start=1):
+        cid = c["canonical_id"]
+        prev = prev_items.get(cid)
+        if prev is None:
+            first_seen_at = now_iso
+            seen_runs = 1
+            prev_rank = None
+            best_rank = idx
+            status = "steady" if is_bootstrap else "new"
+            rank_delta = 0
+        else:
+            first_seen_at = prev.get("first_seen_at") or now_iso
+            seen_runs = int(prev.get("seen_runs") or 1) + 1
+            prev_rank = prev.get("last_rank")
+            best_rank = min(int(prev.get("best_rank") or idx), idx)
+            rank_delta = (prev_rank - idx) if isinstance(prev_rank, int) else 0
+            status = "rising" if rank_delta >= 3 else "steady"
+
+        velocity_bonus = 0.25 if status == "new" else (0.15 if status == "rising" else 0.0)
+        c["lifecycle"] = {
+            "status": status,
+            "rank_delta": rank_delta,
+            "seen_runs": seen_runs,
+            "first_seen_at": first_seen_at,
+            "best_rank": best_rank,
+        }
+        c["live_score"] = round(c["meta_score"] + velocity_bonus, 3)
+        enriched.append(c)
+
+    enriched.sort(key=lambda x: (x["live_score"], x["source_count"]), reverse=True)
+
+    # Save updated state (prune entries older than 14 days)
+    cutoff = now - timedelta(days=14)
+    new_state_items: dict[str, Any] = {}
+    for cid, entry in prev_items.items():
+        last_dt = parse_dt(entry.get("last_seen_at"))
+        if not last_dt or last_dt >= cutoff:
+            new_state_items[cid] = entry
+
+    for final_rank, c in enumerate(enriched, start=1):
+        cid = c["canonical_id"]
+        lc = c["lifecycle"]
+        new_state_items[cid] = {
+            "first_seen_at": lc["first_seen_at"],
+            "last_seen_at": now_iso,
+            "seen_runs": lc["seen_runs"],
+            "last_rank": final_rank,
+            "best_rank": min(lc["best_rank"], final_rank),
+        }
+
+    LIVE_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    LIVE_STATE_PATH.write_text(
+        json.dumps({"runs": run_number, "updated_at": now_iso, "items": new_state_items}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    # Export slim, frontend-ready docs/data/live.json
+    live_items = []
+    for c in enriched[:top_n]:
+        src_badges = [SOURCE_DISPLAY[s] for s in c["sources"] if s in SOURCE_DISPLAY]
+        # Build quick action links (discussion / repo)
+        extra_links = []
+        for lk in c["links"]:
+            if normalize_url(lk) == normalize_url(c["primary_url"]):
+                continue
+            if "news.ycombinator.com" in lk:
+                extra_links.append({"label": "HN 讨论", "url": lk})
+            elif "huggingface.co/papers" in lk:
+                extra_links.append({"label": "HF", "url": lk})
+            elif "alphaxiv.org" in lk:
+                extra_links.append({"label": "alphaXiv", "url": lk})
+            elif "github.com/" in lk:
+                extra_links.append({"label": "GitHub", "url": lk})
+
+        live_items.append({
+            "id": c["canonical_id"],
+            "title": c["title"],
+            "url": c["primary_url"],
+            "summary": c["summary"][:220],
+            "sources": src_badges,
+            "source_count": c["source_count"],
+            "heat": format_heat_label(c),
+            "meta_score": c["live_score"],
+            "status": c["lifecycle"]["status"],
+            "rank_delta": c["lifecycle"]["rank_delta"],
+            "seen_runs": c["lifecycle"]["seen_runs"],
+            "first_seen_at": c["lifecycle"]["first_seen_at"],
+            "published_at": c["published_at"],
+            "extra_links": extra_links[:3],
+        })
+
+    LIVE_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
+    live_payload = {
+        "generated_at": now_iso,
+        "cadence_hours": 4,
+        "run_number": run_number,
+        "source_status": source_status,
+        "items": live_items,
+    }
+    LIVE_JSON_PATH.write_text(json.dumps(live_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return enriched
+
+
 def load_seen_ids() -> set[str]:
     if not SEEN_PATH.exists():
         return set()
@@ -450,7 +648,8 @@ def load_seen_ids() -> set[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch and meta-rank daily AI frontier candidates.")
-    parser.add_argument("--out", default="", help="Write JSON payload to this file path.")
+    parser.add_argument("--out", default="", help="Write full candidate JSON payload to this path.")
+    parser.add_argument("--live", action="store_true", help="Update data/live_state.json and docs/data/live.json (4h snapshot).")
     parser.add_argument("--top", type=int, default=40, help="Max candidates to keep in JSON output.")
     parser.add_argument("--include-seen", action="store_true", help="Do not filter out IDs in data/seen.json.")
     args = parser.parse_args()
@@ -478,31 +677,41 @@ def main() -> None:
             except Exception as exc:
                 source_status[name] = {"ok": False, "count": 0, "error": str(exc)}
 
-    seen_ids = set() if args.include_seen else load_seen_ids()
+    # For --live, include already-published items so the 4h live board reflects real-time reality
+    seen_ids = set() if (args.include_seen or args.live) else load_seen_ids()
     ranked = merge_and_rank(raw_items, seen_ids)
 
-    payload = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "total_raw": len(raw_items),
-        "total_merged": len(ranked),
-        "filtered_seen_count": len(seen_ids),
-        "source_status": source_status,
-        "candidates": ranked[: args.top],
-    }
+    if args.live:
+        ranked = update_live_state_and_export(ranked, source_status)
 
     if args.out:
-        out_path = Path(args.out)
-        out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        out_ranked = merge_and_rank(raw_items, set() if args.include_seen else load_seen_ids())
+        payload = {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "total_raw": len(raw_items),
+            "total_merged": len(out_ranked),
+            "filtered_seen_count": 0 if args.include_seen else len(load_seen_ids()),
+            "source_status": source_status,
+            "candidates": out_ranked[: args.top],
+        }
+        Path(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print(f"Fetched {len(raw_items)} raw items -> {len(ranked)} unique candidates (seen skipped: {len(seen_ids)}).")
+    print(f"Fetched {len(raw_items)} raw items -> {len(ranked)} unique candidates.")
     for name, st in sorted(source_status.items()):
         mark = "OK" if st["ok"] else f"ERR ({st.get('error', '')[:80]})"
         print(f"  - {name:16s}: {st['count']:2d} [{mark}]")
 
-    print("\nTop 15 Meta-Ranked Candidates:")
-    for idx, c in enumerate(ranked[:15], start=1):
+    print("\nTop 12 Meta-Ranked:")
+    for idx, c in enumerate(ranked[:12], start=1):
         srcs = ",".join(c["sources"])
-        print(f"{idx:2d}. [{c['meta_score']:.2f}] ({srcs}) {c['title']}  <{c['canonical_id']}>")
+        tag = ""
+        if c.get("lifecycle"):
+            st = c["lifecycle"]["status"]
+            if st == "new":
+                tag = " [NEW]"
+            elif st == "rising":
+                tag = f" [↑{c['lifecycle']['rank_delta']}]"
+        print(f"{idx:2d}. [{c.get('live_score', c['meta_score']):.2f}]{tag} ({srcs}) {c['title']}")
 
 
 if __name__ == "__main__":

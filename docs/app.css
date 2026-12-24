@@ -770,6 +770,58 @@ a:hover {
   text-align: center;
 }
 
+/* 4h Live Meta-Feed subtle indicators (aligned with Discourse minimalism) */
+.live-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--primary-medium);
+  margin: -4px 0 12px;
+  padding: 0 2px;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.badge-velocity {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.badge-velocity.is-new {
+  background: var(--tertiary-low);
+  color: var(--tertiary);
+}
+
+.badge-velocity.is-rising {
+  background: rgba(228, 87, 53, 0.12);
+  color: #e45735;
+}
+
+.live-ext-link {
+  color: var(--primary-medium);
+  font-size: 12px;
+}
+
+.live-ext-link:hover {
+  color: var(--tertiary);
+}
+
 @media (max-width: 980px) {
   .d-layout {
     grid-template-columns: minmax(0, 1fr);
