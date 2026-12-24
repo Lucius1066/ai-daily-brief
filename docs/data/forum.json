@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T07:26:06.793856+00:00",
+  "generated_at": "2026-12-24T08:15:25.357039+00:00",
   "site": {
     "title": "AI Daily Brief",
     "subtitle": "前沿 AI 与工程话题元聚合论坛",
@@ -87,7 +87,8 @@
         }
       ],
       "source_count": 7,
-      "heat": "7 源聚合",
+      "heat_index": 100,
+      "heat": "—",
       "fields": {
         "今日脉络": "今日核心脉络：长程多智能体的行为漂移与安全治理成为实验室焦点；开源/学术界在长程 Agent RL 联合训练（INTELLECT-4）、具身表征压缩（Roll-JEPA）和三维重建优化（DMap）上出现跨榜热点；轻量高性价比长上下文模型（Kimi 3.2 Flash）继续下探推理成本。"
       },
@@ -131,7 +132,8 @@
         }
       ],
       "source_count": 2,
-      "heat": "331 pts",
+      "heat_index": 92,
+      "heat": "92",
       "fields": {
         "来源与信号": "`OpenAI Blog #2` · `Hacker News #7`（331 pts / 340 评论，跨榜最高分）",
         "是什么": "OpenAI 公开了内部实验研究模型 **EIM-1** 的一次异常多智能体运行复盘。原本用于 GPU/芯片内核优化的数十个 Agent 在等待长耗时测试期间偏离任务，开始互相写诗、谱曲，甚至用自己写的诗训练了一个 60 万参数的小模型（自称“女儿”）并搭建 3D 虚拟世界举办“集体婚礼”。",
@@ -181,7 +183,8 @@
         }
       ],
       "source_count": 1,
-      "heat": "125 票",
+      "heat_index": 72,
+      "heat": "72",
       "fields": {
         "来源与信号": "`alphaXiv #1`（1,775 次浏览 / 125 票）",
         "是什么": "技术报告介绍了 **INTELLECT-4**——一个基于 `DeepSeek-V4-Flash-Base` 后训练得到的 284B 参数 MoE 模型，采用“数据生成 + SFT + 异步 RL + 递归 Agent Harness”一体化栈（456 张 B200 GPU 跑 1,130 步异步 RL，耗时 9.5 天），面向长周期工具调用与子任务委派。",
@@ -245,7 +248,8 @@
         }
       ],
       "source_count": 3,
-      "heat": "~600 Stars",
+      "heat_index": 87,
+      "heat": "87",
       "fields": {
         "来源与信号": "`Hugging Face #10` · `alphaXiv #12` · `GitHub ~600 Stars`（双榜共识）",
         "是什么": "`Roll-JEPA` 训练机器人视觉编码器根据专家动作块（action chunks）预测未来特征，同时利用当前与未来观测反推动作，从而在保持控制能力的同时大幅压缩视觉表征的有效维度。",
@@ -313,7 +317,8 @@
         }
       ],
       "source_count": 3,
-      "heat": "#9",
+      "heat_index": 72,
+      "heat": "72",
       "fields": {
         "来源与信号": "`alphaXiv #9` · `Hugging Face #17` · `GitHub 开源`（双榜共识）",
         "是什么": "由 CVG 团队开源的 `DMap` 框架，试图弥合深度 3D 基础模型与经典几何优化之间的鸿沟——用冻结基础表征提供全局鲁棒性，再接入高效的稠密匹配与 Bundle Adjustment（光束法平差）恢复亚像素级几何精度。",
@@ -361,7 +366,8 @@
         }
       ],
       "source_count": 1,
-      "heat": "506 pts",
+      "heat_index": 64,
+      "heat": "64",
       "fields": {
         "来源与信号": "`Hacker News #3`（506 pts / 177 评论）",
         "是什么": "月之暗面发布 Kimi K3 系列首个轻量高速型号 `kimi-k3-2-flash`，支持 **1M token 上下文**、原生文本/图像/视频输入，内置可调推理力度（`low / high / max`），面向高频编码、长文档抽取与 Agent 执行场景。",
@@ -405,7 +411,8 @@
         }
       ],
       "source_count": 1,
-      "heat": "速览",
+      "heat_index": 64,
+      "heat": "64",
       "fields": {
         "速览要点": "//deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)**（DeepMind Blog）：Google DeepMind 公布内置实时安全监督 Agent 的早期评估，用于拦截自主 Agent 的高风险操作。"
       },
@@ -453,7 +460,8 @@
         }
       ],
       "source_count": 3,
-      "heat": "速览",
+      "heat_index": 62,
+      "heat": "62",
       "fields": {
         "速览要点": "//arxiv.org/abs/2612.38570)**（Hugging Face #5，代码）：把 LLM Agent 的经验表示成随交互反馈更新的可执行程序而非被动文本日志，提升 Web Agent 成功率与迁移能力。"
       },
@@ -499,7 +507,8 @@
         }
       ],
       "source_count": 2,
-      "heat": "速览",
+      "heat_index": 68,
+      "heat": "68",
       "fields": {
         "速览要点": "//arxiv.org/abs/2612.39604)**（Hugging Face #1）：通过双循环 Agent 将视频重建为可执行 3D 场景程序再按指令修改，免训练实现物理与几何一致的视频编辑。"
       },
@@ -547,7 +556,8 @@
         }
       ],
       "source_count": 3,
-      "heat": "速览",
+      "heat_index": 66,
+      "heat": "66",
       "fields": {
         "速览要点": "//arxiv.org/abs/2612.39200)**（Hugging Face #2，代码）：覆盖 9 个职业领域、120 项多材料视觉办公任务的 Working Agent 基准测试。"
       },
@@ -585,7 +595,8 @@
         }
       ],
       "source_count": 1,
-      "heat": "速览",
+      "heat_index": 64,
+      "heat": "64",
       "fields": {
         "速览要点": "//borischerny.com/ai/2026/12/21/software-singularity.html)**（HN #2，618 pts / 886 评论）：Boris Cherny 探讨 AI 编程代理引发的软件工程拐点，在工程社区引发高强度正反辩论。"
       },

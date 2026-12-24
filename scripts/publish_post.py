@@ -83,19 +83,25 @@ def extract_tags(signal_line: str, body: str) -> list[str]:
     return cleaned[:5]
 
 
-def extract_metric_badge(signal_line: str) -> str:
-    patterns = [
-        r"(\d[\d,]*\s*pts)",
-        r"(\d[\d,]*\s*票)",
-        r"(~?\d[\d,]*\s*Stars)",
-        r"(\d[\d,]*\s*赞)",
-        r"(#\d+)",
-    ]
-    for pat in patterns:
-        m = re.search(pat, signal_line, re.I)
-        if m:
-            return m.group(1)
-    return "精选"
+def compute_topic_heat_index(kind: str, signal_line: str, source_count: int, rank: int) -> int:
+    """Produce a consistent 0-100 Heat Index for forum.json topics."""
+    if kind == "digest":
+        return 100
+    if kind == "quick_hit":
+        base = 64 - min(10, max(0, rank - 101) * 2)
+        if any(k in signal_line for k in ("#1", "#2", "618 pts")):
+            base += 8
+        return max(50, min(78, base))
+
+    # Deep dive: base by rank + consensus + concrete engagement hints
+    score = 62.0 - min(12.0, (rank - 1) * 2.5)
+    if source_count >= 2 or "跨榜" in signal_line or "双榜" in signal_line:
+        score += 18.0
+    if re.search(r"(\d{3,})\s*(pts|票|Stars)", signal_line, re.I):
+        score += 12.0
+    elif re.search(r"#1\b", signal_line):
+        score += 8.0
+    return max(55, min(98, round(score)))
 
 
 def parse_structured_fields(body: str) -> dict[str, str]:
@@ -152,7 +158,8 @@ def parse_post_file(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
             {"id": "openai", "abbr": "OA", "label": "AI Labs", "color": "#10a37f"},
         ],
         "source_count": 7,
-        "heat": "7 源聚合",
+        "heat_index": 100,
+        "heat": "—",
         "fields": {"今日脉络": lead},
         "bullets": overview_bullets,
         "links": [],
@@ -180,6 +187,7 @@ def parse_post_file(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         if "跨榜" in signal_line or "双榜" in signal_line:
             source_count = max(2, source_count)
 
+        heat_idx = compute_topic_heat_index("deep_dive", signal_line, source_count, idx)
         topics.append({
             "id": f"{date_str}-t{idx}",
             "date": date_str,
@@ -193,7 +201,8 @@ def parse_post_file(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "signal_text": signal_line,
             "sources": sources[:4],
             "source_count": source_count,
-            "heat": extract_metric_badge(signal_line),
+            "heat_index": heat_idx,
+            "heat": str(heat_idx),
             "fields": fields,
             "links": links,
             "raw_markdown": f"### {heading}\n\n{body}",
@@ -217,6 +226,7 @@ def parse_post_file(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         cat = infer_category(q_title, content, content)
         if cat == "consensus":
             cat = "papers"
+        q_heat = compute_topic_heat_index("quick_hit", content, len(sources), 100 + q_idx)
         topics.append({
             "id": f"{date_str}-q{q_idx}",
             "date": date_str,
@@ -230,7 +240,8 @@ def parse_post_file(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "signal_text": "",
             "sources": sources[:3],
             "source_count": len(sources),
-            "heat": "速览",
+            "heat_index": q_heat,
+            "heat": str(q_heat),
             "fields": {"速览要点": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", excerpt)},
             "links": links,
             "raw_markdown": content,

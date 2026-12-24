@@ -67,6 +67,65 @@
     return d.toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
   }
 
+  function formatCompactDateTime(isoStr) {
+    if (!isoStr) return "-";
+    const m = String(isoStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return `${Number(m[2])}月${Number(m[3])}日`;
+    const t = Date.parse(isoStr);
+    if (Number.isNaN(t)) return isoStr;
+    const diffHr = (Date.now() - t) / 3600000;
+    if (diffHr >= 0 && diffHr < 1) return "刚刚";
+    if (diffHr >= 1 && diffHr < 24) return `${Math.round(diffHr)}小时前`;
+    const d = new Date(t);
+    return `${d.getMonth() + 1}月${d.getDate()}日`;
+  }
+
+  function heatClass(score) {
+    const n = Number(score);
+    if (Number.isNaN(n)) return "heat-num-low";
+    if (n >= 72) return "heat-num-high";
+    if (n >= 60) return "heat-num-mid";
+    return "heat-num-low";
+  }
+
+  function domainFromUrl(url) {
+    try {
+      return new URL(url).hostname.replace(/^www\./, "");
+    } catch {
+      return "";
+    }
+  }
+
+  function oneboxBadgeForDomain(domain) {
+    const d = (domain || "").toLowerCase();
+    if (d.includes("arxiv.org")) return { abbr: "arX", color: "#b31b1b" };
+    if (d.includes("alphaxiv.org")) return { abbr: "αX", color: "#6366f1" };
+    if (d.includes("huggingface.co")) return { abbr: "HF", color: "#eab308" };
+    if (d.includes("github.com")) return { abbr: "GH", color: "#24292f" };
+    if (d.includes("ycombinator.com")) return { abbr: "HN", color: "#ff6600" };
+    if (d.includes("openai.com")) return { abbr: "OA", color: "#10a37f" };
+    if (d.includes("deepmind.google")) return { abbr: "DM", color: "#4285f4" };
+    if (d.includes("anthropic.com")) return { abbr: "AN", color: "#d97757" };
+    return { abbr: (d[0] || "W").toUpperCase(), color: "#64748b" };
+  }
+
+  function renderOneboxCard({ url, title, description = "", meta = "", domain = "" }) {
+    const dom = domain || domainFromUrl(url);
+    const badge = oneboxBadgeForDomain(dom);
+    return `
+      <aside class="onebox">
+        <header class="source">
+          <span class="onebox-site-icon" style="background:${esc(badge.color)}">${esc(badge.abbr)}</span>
+          <a href="${esc(url)}" target="_blank" rel="noopener">${esc(dom || url)}</a>
+        </header>
+        <article class="onebox-body">
+          <h3><a href="${esc(url)}" target="_blank" rel="noopener">${esc(title || dom || url)}</a></h3>
+          ${description ? `<p>${esc(description)}</p>` : ""}
+          ${meta ? `<div class="onebox-meta">${esc(meta)}</div>` : ""}
+        </article>
+      </aside>`;
+  }
+
   function getCategoryMap() {
     const map = {};
     for (const c of state.data.categories) map[c.id] = c;
@@ -117,7 +176,7 @@
 
     searchInput.addEventListener("input", (e) => {
       state.search = e.target.value;
-      if (location.hash.startsWith("#/topic/")) location.hash = "#/";
+      if (location.hash.startsWith("#/topic/") || location.hash.startsWith("#/live/")) location.hash = "#/";
       else renderList();
     });
 
@@ -237,7 +296,7 @@
     }
 
     if (state.sort === "top") {
-      list.sort((a, b) => (b.source_count || 0) - (a.source_count || 0) || (a.rank || 999) - (b.rank || 999));
+      list.sort((a, b) => (b.heat_index || 0) - (a.heat_index || 0) || (b.source_count || 0) - (a.source_count || 0));
     } else if (state.sort === "consensus") {
       list = list.filter((t) => t.category === "consensus" || (t.source_count >= 2 && !t.pinned));
       list.sort((a, b) => (b.source_count || 0) - (a.source_count || 0));
@@ -273,7 +332,9 @@
       .map((t) => {
         const cat = catMap[t.category] || { name: t.category, color: "#919191" };
         const visited = state.visited.includes(t.id) ? "visited" : "";
-        const hotClass = t.category === "consensus" || t.source_count >= 2 ? "num-hot" : "num-strong";
+        const heatDisplay = t.pinned ? "—" : String(t.heat_index != null ? t.heat_index : (t.heat || "—"));
+        const hClass = t.pinned ? "heat-num-low" : heatClass(t.heat_index);
+        const heatTip = t.signal_text ? t.signal_text.replace(/`/g, "") : `综合热度 ${heatDisplay}/100`;
         const avatars = (t.sources || [])
           .map((s) => `<span class="d-avatar" style="background:${esc(s.color)}" title="${esc(s.label)}">${esc(s.abbr)}</span>`)
           .join("");
@@ -299,7 +360,7 @@
               ${t.pinned && t.excerpt ? `<p class="pinned-excerpt">${esc(t.excerpt)}</p>` : ""}
             </td>
             <td class="posters"><div class="avatar-row">${avatars}</div></td>
-            <td class="num"><span class="${hotClass}">${esc(t.heat || "精选")}</span></td>
+            <td class="num" title="${esc(heatTip)}"><span class="${hClass}">${esc(heatDisplay)}</span></td>
             <td class="num col-sources">${t.source_count || 1}</td>
             <td class="num">${esc(shortDate(t.date))}</td>
           </tr>`;
@@ -337,6 +398,7 @@
 
       const liveRows = liveItems
         .map((it) => {
+          const visited = state.visited.includes(it.id) ? "visited" : "";
           const badge =
             it.status === "new"
               ? '<span class="badge-velocity is-new">NEW</span>'
@@ -347,26 +409,28 @@
             .map((s) => `<span class="d-avatar" style="background:${esc(s.color)}" title="${esc(s.label)}">${esc(s.abbr)}</span>`)
             .join("");
           const srcLabels = (it.sources || []).map((s) => `<span class="discourse-tag">${esc(s.label)}</span>`).join("");
-          const extras = (it.extra_links || [])
-            .map((lk) => `<a class="live-ext-link" href="${esc(lk.url)}" target="_blank" rel="noopener">${esc(lk.label)} ↗</a>`)
-            .join("");
-          const hotClass = it.source_count >= 2 ? "num-hot" : "num-strong";
+          const zhTag = it.zh_summary ? '<span class="discourse-tag">含中文分析</span>' : "";
+          const heatVal = it.heat_index != null ? it.heat_index : "—";
+          const hClass = heatClass(it.heat_index);
+          const breakdownTip = (it.signal_breakdown || []).join(" | ");
+          const pubDisplay = formatCompactDateTime(it.published_at || it.first_seen_at);
+          const timeTip = `最早发布: ${formatFullTime(it.published_at)} | 首次发现: ${formatFullTime(it.first_seen_at)}`;
 
           return `
             <tr class="topic-list-item">
               <td class="main-link">
                 <div class="link-top-line">
-                  ${badge}<a class="topic-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+                  ${badge}<a class="topic-title ${visited}" href="#/live/${encodeURIComponent(it.id)}">${esc(it.title)}</a>
                 </div>
                 <div class="link-bottom-line">
                   ${srcLabels}
-                  ${extras}
+                  ${zhTag}
                 </div>
               </td>
               <td class="posters"><div class="avatar-row">${avatars}</div></td>
-              <td class="num"><span class="${hotClass}">${esc(it.heat || "")}</span></td>
+              <td class="num" title="${esc(breakdownTip)}"><span class="${hClass}">${esc(heatVal)}</span></td>
               <td class="num col-sources">${it.source_count || 1}</td>
-              <td class="num">${esc(formatRelativeTime(it.first_seen_at))}</td>
+              <td class="num" title="${esc(timeTip)}">${esc(pubDisplay)}</td>
             </tr>`;
         })
         .join("");
@@ -375,18 +439,18 @@
         ${navHtml}
         <div class="live-meta-bar">
           <span><span class="live-dot"></span>每 ${liveData ? liveData.cadence_hours || 4 : 4} 小时自动刷新 · 上次更新 ${esc(formatFullTime(liveData && liveData.generated_at))}</span>
-          <span>信源健康 ${okSrc}/${totalSrc} · 共 ${liveItems.length} 条</span>
+          <span>信源健康 ${okSrc}/${totalSrc} · 热度已归一化 (0–100)</span>
         </div>
         ${
           liveItems.length
             ? `<table class="topic-list">
                 <thead>
                   <tr>
-                    <th>实时候选（点击直达原文）</th>
+                    <th>实时候选（点进看分析与引用卡片）</th>
                     <th class="posters"></th>
-                    <th class="num">热度</th>
+                    <th class="num" title="统一 0–100 跨榜归一化热度指数">热度</th>
                     <th class="num col-sources">榜数</th>
-                    <th class="num">首次发现</th>
+                    <th class="num" title="追溯到的最早真实发布时间，悬停可见首次发现时间">发布时间</th>
                   </tr>
                 </thead>
                 <tbody>${liveRows}</tbody>
@@ -424,7 +488,7 @@
                     <span class="cat-box" style="background:${esc(cat.color)}"></span>
                     ${esc(cat.name)}
                   </span>
-                  <span class="discourse-tag">${esc(t.heat || "精选")}</span>
+                  <span class="discourse-tag">热度 ${esc(t.pinned ? "总览" : (t.heat_index != null ? t.heat_index : (t.heat || "—")))}</span>
                 </div>
               </div>
             </div>`;
@@ -545,8 +609,15 @@
         .join("");
     }
 
-    const linkBar = (topic.links || [])
-      .map((lk) => `<a href="${esc(lk.url)}" target="_blank" rel="noopener">${esc(lk.label)} ↗</a>`)
+    const oneboxesHtml = (topic.links || [])
+      .map((lk, idx) =>
+        renderOneboxCard({
+          url: lk.url,
+          title: idx === 0 ? `${lk.label} · ${topic.title}` : lk.label,
+          description: idx === 0 ? topic.excerpt : "",
+          meta: idx === 0 && topic.signal_text ? topic.signal_text.replace(/`/g, "") : "",
+        })
+      )
       .join("");
 
     const notePosts = notes
@@ -604,7 +675,7 @@
                 ${proseHtml}
               </div>
 
-              ${linkBar ? `<div class="source-links-inline">${linkBar}</div>` : ""}
+              ${oneboxesHtml ? `<div class="onebox-compact-grid">${oneboxesHtml}</div>` : ""}
 
               <div class="post-controls">
                 <button class="d-btn-flat ${bookmarked ? "active" : ""}" id="bm-btn">${bookmarked ? "★ 已收藏" : "☆ 收藏"}</button>
@@ -668,12 +739,197 @@
     });
   }
 
+  function renderLiveDetail(liveId) {
+    const liveItems = (state.live && state.live.items) || [];
+    const item = liveItems.find((it) => it.id === liveId);
+    const outlet = document.getElementById("main-outlet");
+    if (!item) {
+      outlet.innerHTML = `<div class="empty-msg">该实时条目已滑出最新榜单 · <a href="#/">返回列表</a></div>`;
+      return;
+    }
+
+    markVisited(item.id);
+    const mainSrc = (item.sources && item.sources[0]) || { abbr: "AI", label: "Feed", color: "#0088cc" };
+    const bookmarked = state.bookmarks.includes(item.id);
+    const notes = state.notes[item.id] || [];
+    const zh = item.zh_summary;
+
+    let zhBlock = "";
+    if (zh) {
+      zhBlock = `
+        <h4>AI 中文摘要分析</h4>
+        ${zh.tldr ? `<p>${renderInline(zh.tldr)}</p>` : ""}
+        ${zh.why ? `<h4>为什么值得关注</h4><p>${renderInline(zh.why)}</p>` : ""}
+        ${zh.caveats ? `<h4>关键事实与局限</h4><p>${renderInline(zh.caveats)}</p>` : ""}
+      `;
+    } else {
+      zhBlock = `
+        <h4>AI 中文摘要分析</h4>
+        <div class="llm-pending-note">中文深度摘要暂为空（方案 2：预留给 Dot 定时巡检或后续 LLM 流程按 <code>${esc(item.id)}</code> 回填至 <code>data/summaries.json</code>）。</div>
+        ${item.summary ? `<h4>原始摘要</h4><p>${esc(item.summary)}</p>` : ""}
+      `;
+    }
+
+    const breakdownHtml = (item.signal_breakdown || [])
+      .map((line) => `<li>${esc(line)}</li>`)
+      .join("");
+
+    const links = item.links || [{ label: "原文链接", domain: item.domain, url: item.url, kind: "primary" }];
+    const oneboxesHtml = links
+      .map((lk, idx) =>
+        renderOneboxCard({
+          url: lk.url,
+          domain: lk.domain,
+          title: idx === 0 ? item.title : lk.label,
+          description: idx === 0 ? item.summary : "",
+          meta: idx === 0 ? (item.signal_breakdown || []).join(" · ") : lk.url,
+        })
+      )
+      .join("");
+
+    const notePosts = notes
+      .map(
+        (n, idx) => `
+        <article class="note-post">
+          <div class="post-avatar" style="background:#64748b">我</div>
+          <div>
+            <div class="post-meta">
+              <div><span class="post-author">我的笔记</span></div>
+              <span>${esc(n.time)} · #${idx + 2}</span>
+            </div>
+            <div class="cooked"><p>${renderInline(n.text)}</p></div>
+            <div class="post-controls">
+              <button class="d-btn-flat" data-del-note="${idx}">删除</button>
+            </div>
+          </div>
+        </article>`
+      )
+      .join("");
+
+    const neighbors = liveItems
+      .slice(0, 12)
+      .map(
+        (it) =>
+          `<a class="timeline-item ${it.id === item.id ? "current" : ""}" href="#/live/${encodeURIComponent(it.id)}">[${esc(it.heat_index)}] ${esc(it.title)}</a>`
+      )
+      .join("");
+
+    outlet.innerHTML = `
+      <div class="topic-header">
+        <h1>${esc(item.title)}</h1>
+        <div class="link-bottom-line">
+          <span class="badge-category">
+            <span class="cat-box" style="background:${esc(mainSrc.color)}"></span>
+            实时热榜
+          </span>
+          ${(item.sources || []).map((s) => `<span class="discourse-tag">${esc(s.label)}</span>`).join("")}
+          <span class="discourse-tag">热度指数 ${esc(item.heat_index)} / 100</span>
+        </div>
+      </div>
+
+      <div class="topic-wrap">
+        <div>
+          <article class="topic-post">
+            <div class="post-avatar" style="background:${esc(mainSrc.color)}" title="${esc(mainSrc.label)}">${esc(mainSrc.abbr)}</div>
+            <div>
+              <div class="post-meta">
+                <div>
+                  <span class="post-author">${esc(mainSrc.label)}</span>
+                  <span>${(item.sources || []).map((s) => esc(s.label)).join(" · ")}</span>
+                </div>
+                <span>热度 <strong class="${heatClass(item.heat_index)}">${esc(item.heat_index)}</strong> / 100</span>
+              </div>
+
+              <div class="signal-kv-list">
+                <span><strong>最早发布：</strong>${esc(formatFullTime(item.published_at))}</span>
+                <span><strong>首次发现：</strong>${esc(formatFullTime(item.first_seen_at))}（持续 ${item.seen_runs || 1} 轮）</span>
+                <span><strong>覆盖：</strong>${item.source_count || 1} 榜</span>
+              </div>
+
+              <div class="cooked">
+                ${zhBlock}
+                ${breakdownHtml ? `<h4>各榜单原始信号</h4><ul>${breakdownHtml}</ul>` : ""}
+              </div>
+
+              <div class="onebox-compact-grid">
+                ${oneboxesHtml}
+              </div>
+
+              <div class="post-controls">
+                <button class="d-btn-flat ${bookmarked ? "active" : ""}" id="bm-btn">${bookmarked ? "★ 已收藏" : "☆ 收藏"}</button>
+                <a class="d-btn-flat" href="${esc(item.url)}" target="_blank" rel="noopener">直达原文 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          ${notePosts}
+
+          <div class="reply-box">
+            <textarea id="note-input" placeholder="记录阅读笔记或想让 Dot 深挖的问题（保存在本地浏览器）..."></textarea>
+            <div class="reply-bar">
+              <button class="d-btn-primary" id="add-note-btn">回复笔记</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="timeline-container">
+          <div class="timeline-scrollarea">
+            <div class="timeline-label">热度指数 ${esc(item.heat_index)} / 100</div>
+            <div class="timeline-counter">1 / ${notes.length + 1}</div>
+            <a class="timeline-back" href="#/" id="back-to-live">← 返回实时热榜</a>
+          </div>
+          <div class="timeline-label">实时热榜 Top 12</div>
+          <div class="timeline-list">${neighbors}</div>
+        </aside>
+      </div>
+    `;
+
+    document.getElementById("back-to-live").onclick = () => {
+      state.sort = "live";
+    };
+
+    document.getElementById("bm-btn").onclick = () => {
+      toggleBookmark(item.id);
+      renderLiveDetail(item.id);
+    };
+
+    document.getElementById("add-note-btn").onclick = () => {
+      const ta = document.getElementById("note-input");
+      const text = ta.value.trim();
+      if (!text) return;
+      if (!state.notes[item.id]) state.notes[item.id] = [];
+      state.notes[item.id].push({
+        text,
+        time: new Date().toLocaleString("zh-CN", { hour12: false }),
+      });
+      saveJSON("adb_notes", state.notes);
+      renderLiveDetail(item.id);
+    };
+
+    outlet.querySelectorAll("[data-del-note]").forEach((btn) => {
+      btn.onclick = () => {
+        state.notes[item.id].splice(Number(btn.dataset.delNote), 1);
+        saveJSON("adb_notes", state.notes);
+        renderLiveDetail(item.id);
+      };
+    });
+  }
+
   function render() {
     if (!state.data) return;
     renderSidebar();
-    const m = (location.hash || "#/").match(/^#\/topic\/(.+)$/);
-    if (m) renderDetail(decodeURIComponent(m[1]));
-    else renderList();
+    const hash = location.hash || "#/";
+    const mTopic = hash.match(/^#\/topic\/(.+)$/);
+    if (mTopic) {
+      renderDetail(decodeURIComponent(mTopic[1]));
+      return;
+    }
+    const mLive = hash.match(/^#\/live\/(.+)$/);
+    if (mLive) {
+      renderLiveDetail(decodeURIComponent(mLive[1]));
+      return;
+    }
+    renderList();
   }
 
   async function boot() {

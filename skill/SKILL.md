@@ -95,6 +95,8 @@ This automatically updates:
 - `docs/README.md`
 - `data/seen.json`
 
+Optionally, to backfill Chinese analyses on the 4-hour **Live** feed detail pages (`#/live/<id>`), add structured entries into `data/summaries.json` under `"summaries"` keyed by `canonical_id` (`{"tldr": "...", "why": "...", "caveats": "..."}`) and re-run `python scripts/fetch_candidates.py --live`.
+
 ### Step 6: Publish to GitHub Discussions (Forum View) & Commit
 1. Publish today's brief as structured forum threads (1 overview in `Announcements` + individual topic threads with tags so the user can upvote, filter, and comment):
 

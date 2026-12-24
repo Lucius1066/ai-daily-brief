@@ -22,6 +22,7 @@ import argparse
 import gzip
 import html
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -39,6 +40,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 ROOT = Path(__file__).resolve().parent.parent
 SEEN_PATH = ROOT / "data" / "seen.json"
 LIVE_STATE_PATH = ROOT / "data" / "live_state.json"
+SUMMARIES_PATH = ROOT / "data" / "summaries.json"
 LIVE_JSON_PATH = ROOT / "docs" / "data" / "live.json"
 USER_AGENT = "ai-daily-brief/0.4 (+https://github.com/Lucius1066/ai-daily-brief)"
 
@@ -394,6 +396,18 @@ def fetch_lab_rss(source_name: str, feed_url: str, max_age_days: int = 7, limit:
     return items
 
 
+def pick_earliest_iso(a: str | None, b: str | None) -> str:
+    da = parse_dt(a)
+    db = parse_dt(b)
+    if da and db:
+        return (da if da <= db else db).isoformat()
+    if da:
+        return da.isoformat()
+    if db:
+        return db.isoformat()
+    return a or b or ""
+
+
 def merge_item_into_group(g: dict[str, Any], item: dict[str, Any]) -> None:
     if len(item["title"]) > len(g["title"]) and g["title"].count("/") == 1:
         g["title"] = item["title"]
@@ -403,6 +417,12 @@ def merge_item_into_group(g: dict[str, Any], item: dict[str, Any]) -> None:
         g["github_url"] = item["github_url"]
     if item.get("is_official_lab"):
         g["is_official_lab"] = True
+
+    # Keep the earliest verified publication timestamp across all merged sources
+    # (Skip date-only GitHub Trending fallback when a precise timestamp exists)
+    item_pub = item.get("published_at") or ""
+    if item.get("source") != "github_trending" or not g["published_at"]:
+        g["published_at"] = pick_earliest_iso(g["published_at"], item_pub)
 
     src = item["source"]
     if src not in g["sources"]:
@@ -495,23 +515,95 @@ def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[
     return ranked
 
 
-def format_heat_label(c: dict[str, Any]) -> str:
+def compute_single_board_score(src: str, sig: dict[str, Any]) -> float:
+    """Normalize a single source's rank + log engagement to a 0-65 scale."""
+    rank = max(1, int(sig.get("rank") or 25))
+    max_rank = 30.0 if src == "hackernews" else (8.0 if src.endswith("_blog") else 25.0)
+    rank_pct = max(0.05, 1.0 - (rank - 1) / max_rank)
+
+    eng_norm = rank_pct
+    if src == "hackernews":
+        pts = max(0, int(sig.get("points") or 0))
+        eng_norm = min(1.0, math.log1p(pts) / math.log1p(600))
+    elif src == "alphaxiv":
+        votes = max(0, int(sig.get("votes") or 0))
+        eng_norm = min(1.0, math.log1p(votes) / math.log1p(120))
+    elif src == "huggingface":
+        up = max(0, int(sig.get("upvotes") or 0))
+        stars = max(0, int(sig.get("github_stars") or 0))
+        eng_norm = min(1.0, max(math.log1p(up) / math.log1p(40), math.log1p(stars) / math.log1p(500)))
+    elif src == "github_trending":
+        st = max(0, int(sig.get("stars_today") or 0))
+        eng_norm = min(1.0, math.log1p(st) / math.log1p(300))
+
+    weight = SOURCE_WEIGHT.get(src, 1.0)
+    blended = 0.58 * rank_pct + 0.42 * eng_norm
+    return min(65.0, 65.0 * blended * min(1.05, weight))
+
+
+def compute_heat_index(c: dict[str, Any], status: str = "steady", rank_delta: int = 0) -> int:
+    """Unified 0-100 cross-platform Heat Index.
+
+    - Single-board normalized score: 0-65
+    - Multi-board consensus bonus:   0-25 (+18 for 2 boards, +25 for 3+)
+    - Freshness & velocity bonus:    0-10
+    """
     sigs = c.get("signals") or {}
-    if "hackernews" in sigs and sigs["hackernews"].get("points"):
-        return f"{sigs['hackernews']['points']} pts"
-    if "alphaxiv" in sigs and sigs["alphaxiv"].get("votes"):
-        return f"{sigs['alphaxiv']['votes']} 票"
-    if "huggingface" in sigs:
-        stars = sigs["huggingface"].get("github_stars") or 0
-        up = sigs["huggingface"].get("upvotes") or 0
-        if stars >= 50:
-            return f"{stars} ★"
-        if up > 0:
-            return f"{up} 赞"
-    if "github_trending" in sigs and sigs["github_trending"].get("stars_today"):
-        return f"+{sigs['github_trending']['stars_today']} ★"
-    first_src = next(iter(sigs.values()), {})
-    return f"#{first_src.get('rank', 1)}"
+    board_scores = [compute_single_board_score(src, sig) for src, sig in sigs.items()]
+    single_best = max(board_scores) if board_scores else 20.0
+
+    src_count = len(c.get("sources") or [])
+    consensus = 0.0 if src_count <= 1 else (18.0 if src_count == 2 else 25.0)
+
+    momentum = 0.0
+    if status == "new":
+        momentum += 6.0
+    elif status == "rising" and rank_delta >= 3:
+        momentum += 5.0
+
+    dt = parse_dt(c.get("published_at"))
+    if dt:
+        age_hours = (datetime.now(timezone.utc) - dt).total_seconds() / 3600.0
+        if age_hours <= 24:
+            momentum += 4.0
+        elif age_hours <= 48:
+            momentum += 2.0
+    momentum = min(10.0, momentum)
+
+    return max(10, min(100, round(single_best + consensus + momentum)))
+
+
+def build_signal_breakdown(c: dict[str, Any]) -> list[str]:
+    lines: list[str] = []
+    for src, sig in (c.get("signals") or {}).items():
+        label = SOURCE_DISPLAY.get(src, {}).get("label", src)
+        rank = sig.get("rank")
+        parts = [f"{label} #{rank}" if rank else label]
+        if src == "hackernews":
+            parts.append(f"{sig.get('points', 0)} pts / {sig.get('comments', 0)} 评论")
+        elif src == "alphaxiv":
+            votes = sig.get("votes", 0)
+            parts.append(f"{votes} 票")
+        elif src == "huggingface":
+            up = sig.get("upvotes", 0)
+            stars = sig.get("github_stars", 0)
+            extra = f"{up} 赞"
+            if stars:
+                extra += f" · GitHub {stars} ★"
+            parts.append(extra)
+        elif src == "github_trending":
+            parts.append(f"今日 +{sig.get('stars_today', 0)} ★")
+        lines.append(" · ".join(parts))
+    return lines
+
+
+def load_summaries() -> dict[str, Any]:
+    if not SUMMARIES_PATH.exists():
+        return {}
+    try:
+        return (json.loads(SUMMARIES_PATH.read_text(encoding="utf-8")).get("summaries") or {})
+    except Exception:
+        return {}
 
 
 def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: dict[str, Any], top_n: int = 35) -> list[dict[str, Any]]:
@@ -530,8 +622,8 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
     prev_items: dict[str, Any] = state.get("items") or {}
     run_number = int(state.get("runs") or 0) + 1
     is_bootstrap = run_number == 1
+    summaries_map = load_summaries()
 
-    # Assign preliminary rank, apply lifecycle tracking & velocity bonus
     enriched: list[dict[str, Any]] = []
     for idx, c in enumerate(ranked[:60], start=1):
         cid = c["canonical_id"]
@@ -539,7 +631,6 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
         if prev is None:
             first_seen_at = now_iso
             seen_runs = 1
-            prev_rank = None
             best_rank = idx
             status = "steady" if is_bootstrap else "new"
             rank_delta = 0
@@ -551,7 +642,7 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
             rank_delta = (prev_rank - idx) if isinstance(prev_rank, int) else 0
             status = "rising" if rank_delta >= 3 else "steady"
 
-        velocity_bonus = 0.25 if status == "new" else (0.15 if status == "rising" else 0.0)
+        heat_index = compute_heat_index(c, status=status, rank_delta=rank_delta)
         c["lifecycle"] = {
             "status": status,
             "rank_delta": rank_delta,
@@ -559,10 +650,11 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
             "first_seen_at": first_seen_at,
             "best_rank": best_rank,
         }
-        c["live_score"] = round(c["meta_score"] + velocity_bonus, 3)
+        c["heat_index"] = heat_index
+        c["live_score"] = heat_index
         enriched.append(c)
 
-    enriched.sort(key=lambda x: (x["live_score"], x["source_count"]), reverse=True)
+    enriched.sort(key=lambda x: (x["heat_index"], x["source_count"], x["meta_score"]), reverse=True)
 
     # Save updated state (prune entries older than 14 days)
     cutoff = now - timedelta(days=14)
@@ -589,39 +681,46 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
         encoding="utf-8",
     )
 
-    # Export slim, frontend-ready docs/data/live.json
+    # Export frontend-ready docs/data/live.json
     live_items = []
     for c in enriched[:top_n]:
         src_badges = [SOURCE_DISPLAY[s] for s in c["sources"] if s in SOURCE_DISPLAY]
-        # Build quick action links (discussion / repo)
-        extra_links = []
+        primary_domain = urlparse(c["primary_url"]).netloc.lower().removeprefix("www.")
+
+        all_links = [{"label": "原文链接", "domain": primary_domain, "url": c["primary_url"], "kind": "primary"}]
         for lk in c["links"]:
             if normalize_url(lk) == normalize_url(c["primary_url"]):
                 continue
+            dom = urlparse(lk).netloc.lower().removeprefix("www.")
             if "news.ycombinator.com" in lk:
-                extra_links.append({"label": "HN 讨论", "url": lk})
+                all_links.append({"label": "Hacker News 社区讨论", "domain": dom, "url": lk, "kind": "discussion"})
             elif "huggingface.co/papers" in lk:
-                extra_links.append({"label": "HF", "url": lk})
+                all_links.append({"label": "Hugging Face Papers 页面", "domain": dom, "url": lk, "kind": "paper"})
             elif "alphaxiv.org" in lk:
-                extra_links.append({"label": "alphaXiv", "url": lk})
+                all_links.append({"label": "alphaXiv 论文讨论页", "domain": dom, "url": lk, "kind": "paper"})
             elif "github.com/" in lk:
-                extra_links.append({"label": "GitHub", "url": lk})
+                all_links.append({"label": f"GitHub 仓库 ({c.get('github_repo') or dom})", "domain": dom, "url": lk, "kind": "repo"})
+            else:
+                all_links.append({"label": dom, "domain": dom, "url": lk, "kind": "other"})
 
+        zh = summaries_map.get(c["canonical_id"])
         live_items.append({
             "id": c["canonical_id"],
             "title": c["title"],
             "url": c["primary_url"],
-            "summary": c["summary"][:220],
+            "domain": primary_domain,
+            "summary": c["summary"][:420],
+            "zh_summary": zh if isinstance(zh, dict) else ({"tldr": zh} if isinstance(zh, str) and zh.strip() else None),
             "sources": src_badges,
             "source_count": c["source_count"],
-            "heat": format_heat_label(c),
-            "meta_score": c["live_score"],
+            "heat_index": c["heat_index"],
+            "signal_breakdown": build_signal_breakdown(c),
             "status": c["lifecycle"]["status"],
             "rank_delta": c["lifecycle"]["rank_delta"],
             "seen_runs": c["lifecycle"]["seen_runs"],
             "first_seen_at": c["lifecycle"]["first_seen_at"],
             "published_at": c["published_at"],
-            "extra_links": extra_links[:3],
+            "links": all_links[:4],
         })
 
     LIVE_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
