@@ -8,8 +8,23 @@
     "url": "https://news.ycombinator.com/",
     "order": "官方 Top Stories"
   },
-  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "generated_at": "2026-12-24T11:31:53.888291+00:00",
   "items": [
+    {
+      "title": "New technology can diagnose four deadly diseases in an hour with little blood",
+      "url": "https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
+      "rank": 4,
+      "published_at": "2026-12-24T10:20:46+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51035653",
+      "signal": "24 分 · 14 评论",
+      "github_url": "",
+      "id": "url:https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour",
+      "first_collected_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "Samsung moves SmartThings API access behind paywall",
       "url": "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
@@ -17,11 +32,11 @@
       "published_at": "2026-12-24T08:12:25+00:00",
       "summary": "",
       "discussion_url": "https://news.ycombinator.com/item?id=51034783",
-      "signal": "53 分 · 15 评论",
+      "signal": "66 分 · 19 评论",
       "github_url": "",
       "id": "url:https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -32,11 +47,11 @@
       "published_at": "2026-12-24T06:01:58+00:00",
       "summary": "",
       "discussion_url": "https://news.ycombinator.com/item?id=51033885",
-      "signal": "380 分 · 174 评论",
+      "signal": "396 分 · 187 评论",
       "github_url": "",
       "id": "url:https://fermionresearch.com/research/neutrino-2",
       "first_collected_at": "2026-12-24T08:27:00.150895+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -200,11 +215,11 @@
       "published_at": "2026-12-23T17:13:48+00:00",
       "summary": "",
       "discussion_url": "https://news.ycombinator.com/item?id=51025885",
-      "signal": "1153 分 · 153 评论",
+      "signal": "1161 分 · 153 评论",
       "github_url": "",
       "id": "url:https://eieio.games/shellvetica",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -295,15 +310,15 @@
     {
       "title": "We are entering the software singularity",
       "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
-      "rank": 4,
+      "rank": 5,
       "published_at": "2026-12-22T00:22:44+00:00",
       "summary": "",
       "discussion_url": "https://news.ycombinator.com/item?id=50999769",
-      "signal": "739 分 · 1063 评论",
+      "signal": "746 分 · 1068 评论",
       "github_url": "",
       "id": "url:https://borischerny.com/ai/2026/12/21/software-singularity.html",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     }

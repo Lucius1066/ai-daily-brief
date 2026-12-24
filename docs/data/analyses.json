@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "generated_at": "2026-12-24T11:31:53.888291+00:00",
   "items": [
     {
       "id": "arxiv:2612.35428",
@@ -22,7 +22,7 @@
           "label": "alphaXiv",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:14:03.304641+00:00",
+          "observed_at": "2026-12-24T11:31:53.888291+00:00",
           "signal": "128 票",
           "published_at": "2026-12-22T18:56:49.000Z",
           "title": "INTELLECT-4: Technical Report"
@@ -270,7 +270,7 @@
           "label": "OpenAI",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-24T11:14:03.304641+00:00",
+          "observed_at": "2026-12-24T11:31:53.888291+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "A Sonnet for Another Machine"

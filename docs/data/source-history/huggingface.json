@@ -6,9 +6,9 @@
     "abbr": "HF",
     "color": "#d6a10a",
     "url": "https://huggingface.co/papers",
-    "order": "Daily Papers 原始顺序"
+    "order": "Daily Papers 当日原生热榜"
   },
-  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "generated_at": "2026-12-24T11:31:53.888291+00:00",
   "items": [
     {
       "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
@@ -22,6 +22,22 @@
       "id": "arxiv:2612.39004",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
       "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2612.39625",
+      "rank": 4,
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "summary": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-",
+      "discussion_url": "https://huggingface.co/papers/2612.39625",
+      "signal": "51 赞",
+      "github_url": "https://github.com/inclusionAI/Agent-Venus",
+      "source_date": "2026-12-24",
+      "id": "arxiv:2612.39625",
+      "first_collected_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -402,30 +418,34 @@
       "legacy": true
     },
     {
-      "title": "Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer",
-      "url": "https://arxiv.org/abs/2612.37769",
-      "rank": 1,
+      "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+      "url": "https://arxiv.org/abs/2612.37032",
+      "rank": 5,
       "published_at": "2026-12-22T00:00:00.000Z",
-      "summary": "Most models that forecast what a soccer player will do with the ball treat the players as interchangeable: two players in the same spot get the same forecast, whoever they are. Most of the few that take identity into account do it through a player ID. An ID adds one dimension per player, so it needs a lot of data for every one of them and overfits when a season or two is all there is; it also says nothing about a pla",
-      "discussion_url": "https://huggingface.co/papers/2612.37769",
-      "signal": "0 赞",
-      "github_url": "https://github.com/andreyshelopugin/WhoIsOnThePitch",
-      "id": "arxiv:2612.37769",
-      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "summary": "FeelFormer jointly predicts hand pose, surface interaction, contact, and tactile response from egocentric RGB video, improving accuracy and generalizing to novel objects.",
+      "discussion_url": "https://huggingface.co/papers/2612.37032",
+      "signal": "31 赞",
+      "github_url": "https://github.com/ant-research/Touch-AoE",
+      "source_date": "2026-12-24",
+      "id": "arxiv:2612.37032",
+      "first_collected_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },
     {
-      "id": "arxiv:2612.37079",
       "title": "Parallelizing Flows for One-Pass Action Generation",
       "url": "https://arxiv.org/abs/2612.37079",
-      "discussion_url": "",
-      "github_url": "",
+      "rank": 2,
+      "published_at": "2026-12-22T00:00:00.000Z",
       "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising",
-      "signal": "",
-      "rank": null,
-      "published_at": "2026-12-21T19:00:00+00:00",
+      "discussion_url": "https://huggingface.co/papers/2612.37079",
+      "signal": "77 赞",
+      "github_url": "https://github.com/ky-ji/OneFlow",
+      "source_date": "2026-12-24",
+      "id": "arxiv:2612.37079",
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -446,9 +466,38 @@
           "kind": "repo"
         }
       ],
-      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
-      "legacy": true
+      "legacy": false
+    },
+    {
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "url": "https://arxiv.org/abs/2612.37536",
+      "rank": 1,
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "summary": "MemoraX W1 memory-writing models use two-stage supervised and reinforcement learning with quality and length rewards to produce structured memories, while an Efficient Writer reduces serialized memory tokens and offline distillation enables mode switching.",
+      "discussion_url": "https://huggingface.co/papers/2612.37536",
+      "signal": "122 赞",
+      "github_url": "",
+      "source_date": "2026-12-24",
+      "id": "arxiv:2612.37536",
+      "first_collected_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer",
+      "url": "https://arxiv.org/abs/2612.37769",
+      "rank": 1,
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "summary": "Most models that forecast what a soccer player will do with the ball treat the players as interchangeable: two players in the same spot get the same forecast, whoever they are. Most of the few that take identity into account do it through a player ID. An ID adds one dimension per player, so it needs a lot of data for every one of them and overfits when a season or two is all there is; it also says nothing about a pla",
+      "discussion_url": "https://huggingface.co/papers/2612.37769",
+      "signal": "0 赞",
+      "github_url": "https://github.com/andreyshelopugin/WhoIsOnThePitch",
+      "id": "arxiv:2612.37769",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
     },
     {
       "title": "The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian",
@@ -538,6 +587,22 @@
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
       "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
       "legacy": true
+    },
+    {
+      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+      "url": "https://arxiv.org/abs/2612.32044",
+      "rank": 3,
+      "published_at": "2026-12-19T00:00:00.000Z",
+      "summary": "A gradient-projection method for LoRA-based multimodal continual instruction tuning reduces catastrophic forgetting by attenuating update components aligned with dominant recent gradient directions.",
+      "discussion_url": "https://huggingface.co/papers/2612.32044",
+      "signal": "58 赞",
+      "github_url": "https://github.com/AMAP-ML/DiGPro",
+      "source_date": "2026-12-24",
+      "id": "arxiv:2612.32044",
+      "first_collected_at": "2026-12-24T11:31:53.888291+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
+      "original_links": [],
+      "legacy": false
     }
   ]
 }

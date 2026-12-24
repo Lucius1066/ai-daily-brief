@@ -8,7 +8,7 @@
     "url": "https://github.com/trending?since=daily",
     "order": "Daily Trending"
   },
-  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "generated_at": "2026-12-24T11:31:53.888291+00:00",
   "items": [
     {
       "title": "earendil-works/pi",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "gh:earendil-works/pi",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -36,7 +36,7 @@
       "github_url": "",
       "id": "gh:google-gemini/demolab",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -51,7 +51,7 @@
       "github_url": "",
       "id": "gh:google/skills",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -66,7 +66,7 @@
       "github_url": "",
       "id": "gh:nextlevelbuilder/ui-ux-pro-max-skill",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -81,7 +81,7 @@
       "github_url": "",
       "id": "gh:nvidia/noca",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },

@@ -8,7 +8,7 @@
     "url": "https://www.alphaxiv.org/",
     "order": "Hot · 近 3 天"
   },
-  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "generated_at": "2026-12-24T11:31:53.888291+00:00",
   "items": [
     {
       "title": "KDA: Kernel Design Agents",
@@ -21,7 +21,7 @@
       "github_url": "https://github.com/NVlabs/kda",
       "id": "arxiv:2612.38337",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -175,7 +175,7 @@
       "github_url": "",
       "id": "arxiv:2612.35428",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -203,7 +203,7 @@
       "github_url": "",
       "id": "arxiv:2612.37604",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -218,7 +218,7 @@
       "github_url": "https://github.com/shash42/decision-assistants",
       "id": "url:https://alphaxiv.org/abs/2612.decision-assistants",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -247,7 +247,7 @@
       "github_url": "",
       "id": "arxiv:2612.35454",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:31:53.888291+00:00",
       "original_links": [
         {
           "label": "原文链接",
