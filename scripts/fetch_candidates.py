@@ -1,919 +1,637 @@
 #!/usr/bin/env python3
-"""Multi-source frontier AI & engineering meta-aggregator (zero third-party deps).
+"""Source-native AI/engineering boards. Fetch, retain observations, and export.
 
-Collects candidates from:
-- Hacker News Front Page (Algolia API)
-- Hugging Face Daily Papers (JSON API with curl fallback)
-- alphaXiv Hot Feed (v3 JSON API)
-- GitHub Trending Daily (HTML parser)
-- Major AI Lab RSS Feeds (OpenAI, DeepMind, Anthropic)
-
-Features:
-- Canonical-ID cross-source merging (arXiv ID + GitHub repo cross-linking)
-- Fuzzy title-similarity clustering across heterogeneous sources
-- 4-hour lifecycle & rank-velocity tracking via data/live_state.json
-- Live frontend snapshot export to docs/data/live.json (--live)
-- Historical deduplication via data/seen.json
+Each source gets up to five entries in its own native order. No common heat
+scale, title-similarity ranking, preference weights, or cross-source promotion.
+Exact article identities are shared only for caching analyses and detail pages.
 """
-
 from __future__ import annotations
 
 import argparse
 import gzip
 import html
 import json
-import math
 import re
 import shutil
 import subprocess
-import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 
 ROOT = Path(__file__).resolve().parent.parent
 SEEN_PATH = ROOT / "data" / "seen.json"
-LIVE_STATE_PATH = ROOT / "data" / "live_state.json"
+QUEUE_PATH = ROOT / "data" / "candidate_queue.json"
 SUMMARIES_PATH = ROOT / "data" / "summaries.json"
-PREFS_PATH = ROOT / "data" / "preferences.json"
 LIVE_JSON_PATH = ROOT / "docs" / "data" / "live.json"
-USER_AGENT = "ai-daily-brief/0.4 (+https://github.com/Lucius1066/ai-daily-brief)"
+ANALYSES_PATH = ROOT / "docs" / "data" / "analyses.json"
+HISTORY_DIR = ROOT / "docs" / "data" / "source-history"
+LEGACY_SEED_PATH = ROOT / "data" / "source_history_seed.json"
+USER_AGENT = "ai-daily-brief/0.5 (+https://github.com/Lucius1066/ai-daily-brief)"
+LIMIT = 5
+QUEUE_HOURS = 48
+STALE_HOURS = 24
+RSS_DAYS = 14
 
-ARXIV_ID_RE = re.compile(
-    r"(?:arxiv\.org/(?:abs|pdf|html)/|alphaxiv\.org/(?:abs|overview)/|huggingface\.co/papers/)(\d{4}\.\d{4,5})(?:v\d+)?",
-    re.I,
-)
-PLAIN_ARXIV_RE = re.compile(r"^(\d{4}\.\d{4,5})(?:v\d+)?$")
-GH_REPO_RE = re.compile(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?(?:/|$|\?|#)", re.I)
-GH_SKIP_OWNERS = {
-    "topics", "trending", "explore", "features", "marketplace", "orgs",
-    "settings", "sponsors", "login", "signup", "pricing", "about", "collections", "events",
-}
-STOPWORDS = {
-    "the", "a", "an", "for", "of", "in", "on", "to", "with", "and", "or",
-    "is", "are", "from", "by", "at", "as", "into", "via", "using", "new", "introducing",
-}
+# Order is presentation order, not a ranking of sources.
+def spec(id, group, label, abbr, color, url, order, endpoint=None):
+    return dict(id=id, group=group, label=label, abbr=abbr, color=color,
+                url=url, order=order, endpoint=endpoint)
 
-SOURCE_DISPLAY = {
-    "openai_blog": {"id": "openai", "abbr": "OA", "label": "OpenAI", "color": "#10a37f"},
-    "deepmind_blog": {"id": "deepmind", "abbr": "DM", "label": "DeepMind", "color": "#4285f4"},
-    "anthropic_blog": {"id": "anthropic", "abbr": "AN", "label": "Anthropic", "color": "#d97757"},
-    "hackernews": {"id": "hackernews", "abbr": "HN", "label": "Hacker News", "color": "#ff6600"},
-    "huggingface": {"id": "huggingface", "abbr": "HF", "label": "Hugging Face", "color": "#eab308"},
-    "alphaxiv": {"id": "alphaxiv", "abbr": "αX", "label": "alphaXiv", "color": "#6366f1"},
-    "github_trending": {"id": "github", "abbr": "GH", "label": "GitHub", "color": "#24292f"},
-}
 
-SOURCE_WEIGHT = {
-    "huggingface": 1.05,
-    "alphaxiv": 1.05,
-    "hackernews": 1.00,
-    "github_trending": 0.95,
-    "openai_blog": 0.90,
-    "deepmind_blog": 0.90,
-    "anthropic_blog": 0.90,
-}
-
-# Natural half-life (hours) per channel: fast news vs slower academic paper fermentation
-SOURCE_HALF_LIFE_HOURS = {
-    "hackernews": 20.0,
-    "github_trending": 24.0,
-    "openai_blog": 30.0,
-    "deepmind_blog": 30.0,
-    "anthropic_blog": 30.0,
-    "huggingface": 60.0,
-    "alphaxiv": 60.0,
-}
-
-LAB_FEEDS = [
-    ("openai_blog", "https://openai.com/news/rss.xml"),
-    ("deepmind_blog", "https://deepmind.google/blog/rss.xml"),
-    ("anthropic_blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"),
+SOURCES = [
+    spec("hackernews", "primary", "Hacker News", "HN", "#ff6600",
+         "https://news.ycombinator.com/", "官方 Top Stories", "https://hacker-news.firebaseio.com/v0/topstories.json"),
+    spec("alphaxiv", "primary", "alphaXiv", "αX", "#6366f1",
+         "https://www.alphaxiv.org/", "Hot · 近 3 天",
+         "https://api.alphaxiv.org/papers/v3/feed?sort=Hot&pageNum=0&pageSize=5&interval=3%20Days"),
+    spec("huggingface", "primary", "Hugging Face Papers", "HF", "#d6a10a",
+         "https://huggingface.co/papers", "Daily Papers 原始顺序", "https://huggingface.co/api/daily_papers?limit=5"),
+    spec("lesswrong", "safety", "LessWrong", "LW", "#57785a",
+         "https://www.lesswrong.com/", "Frontpage RSS · 近 14 天", "https://www.lesswrong.com/feed.xml?view=frontpage"),
+    spec("alignmentforum", "safety", "AI Alignment Forum", "AF", "#527c77",
+         "https://www.alignmentforum.org/", "RSS · 近 14 天", "https://www.alignmentforum.org/feed.xml"),
+    spec("localllama", "models", "r/LocalLLaMA", "RL", "#ff4500",
+         "https://www.reddit.com/r/LocalLLaMA/", "Reddit 社区（暂不可自动采集）"),
+    spec("machinelearning", "models", "r/MachineLearning", "RM", "#ff4500",
+         "https://www.reddit.com/r/MachineLearning/", "Reddit 社区（暂不可自动采集）"),
+    spec("lobsters", "engineering", "Lobsters", "LB", "#ac130d",
+         "https://lobste.rs/", "Hottest", "https://lobste.rs/hottest.json"),
+    spec("github_trending", "engineering", "GitHub Trending", "GH", "#64748b",
+         "https://github.com/trending?since=daily", "Daily Trending", "https://github.com/trending?since=daily"),
+    spec("openai_blog", "official", "OpenAI", "OA", "#10a37f",
+         "https://openai.com/news/", "RSS · 近 14 天", "https://openai.com/news/rss.xml"),
+    spec("anthropic_blog", "official", "Anthropic", "AN", "#d97757",
+         "https://www.anthropic.com/news", "第三方 RSS 镜像 · 近 14 天",
+         "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"),
+    spec("deepmind_blog", "official", "Google DeepMind", "DM", "#4285f4",
+         "https://deepmind.google/blog/", "RSS · 近 14 天", "https://deepmind.google/blog/rss.xml"),
+    spec("transluce", "official", "Transluce Research", "TR", "#456a8a",
+         "https://transluce.org/research", "研究页 · 近 14 天", "https://transluce.org/research"),
+    spec("metr", "official", "METR", "ME", "#58736b",
+         "https://metr.org/blog/", "官方 RSS · 近 14 天", "https://metr.org/feed.xml"),
 ]
+SOURCE_BY_ID = {s["id"]: s for s in SOURCES}
+REDDIT_DISABLED = "Reddit 已于 2026-11-13 停止 RSS；未配置获授权的 Data API。"
+REDDIT_NOTICE = "https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026"
+
+ARXIV_RE = re.compile(r"(?:arxiv\.org/(?:abs|pdf|html)/|alphaxiv\.org/(?:abs|overview)/|huggingface\.co/papers/)(\d{4}\.\d{4,5})(?:v\d+)?", re.I)
+ARXIV_PLAIN = re.compile(r"^(\d{4}\.\d{4,5})(?:v\d+)?$")
+DATE_RE = re.compile(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, \d{4}\b")
 
 
-def http_get(url: str, timeout: int = 15, retries: int = 3) -> bytes:
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "application/json, application/xml, text/html;q=0.9, */*;q=0.8",
-                "Accept-Encoding": "gzip",
-                "Connection": "close",
-            },
-        )
+def http_get(url: str, timeout: int = 18) -> bytes:
+    request = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json,application/rss+xml,application/atom+xml,text/html",
+        "Accept-Encoding": "gzip",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            content = response.read()
+            return gzip.decompress(content) if response.headers.get("Content-Encoding", "").lower() == "gzip" else content
+    except urllib.error.HTTPError:
+        # A refusal or rate limit is final. Never use another transport to bypass it.
+        raise
+    except (urllib.error.URLError, TimeoutError):
+        curl = shutil.which("curl")
+        if not curl:
+            raise
+        # Transport errors (not access denials) only; same public endpoint and identity.
+        return subprocess.check_output([curl, "-fsSL", "--compressed", "--max-time", str(timeout),
+                                        "-A", USER_AGENT, url], stderr=subprocess.PIPE)
+
+
+def fetch_json(url: str) -> Any:
+    return json.loads(http_get(url))
+
+
+def parse_dt(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (ValueError, TypeError):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                raw = resp.read()
-                if resp.headers.get("Content-Encoding", "").lower() == "gzip":
-                    raw = gzip.decompress(raw)
-                return raw
-        except Exception as exc:
-            last_err = exc
-            if attempt < retries - 1:
-                time.sleep(0.8 * (attempt + 1))
-
-    curl_bin = shutil.which("curl.exe") or shutil.which("curl")
-    if curl_bin:
-        try:
-            return subprocess.check_output(
-                [curl_bin, "-fsSL", "--compressed", "--max-time", str(timeout), "-A", USER_AGENT, url],
-                stderr=subprocess.PIPE,
-            )
-        except Exception as curl_exc:
-            last_err = RuntimeError(f"urllib={last_err}; curl={curl_exc}")
-
-    raise RuntimeError(f"Failed GET {url}: {last_err}")
+            dt = parsedate_to_datetime(value)
+        except (ValueError, TypeError):
+            return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-def fetch_json(url: str, timeout: int = 15) -> Any:
-    return json.loads(http_get(url, timeout=timeout).decode("utf-8", errors="replace"))
-
-
-def extract_arxiv_id(text: str | None) -> str | None:
-    if not text:
-        return None
-    s = text.strip()
-    m = PLAIN_ARXIV_RE.match(s)
-    if m:
-        return m.group(1)
-    m = ARXIV_ID_RE.search(s)
-    return m.group(1) if m else None
-
-
-def extract_gh_repo(url: str | None) -> str | None:
-    if not url:
-        return None
-    m = GH_REPO_RE.search(url)
-    if not m:
-        return None
-    slug = m.group(1).strip("/")
-    if slug.split("/")[0].lower() in GH_SKIP_OWNERS:
-        return None
-    return slug.lower()
+def clean_text(text: Any) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(text or "")))).strip()
 
 
 def normalize_url(url: str) -> str:
     parsed = urlparse(url.strip())
-    host = parsed.netloc.lower()
-    if host.startswith("www."):
-        host = host[4:]
-    path = parsed.path.rstrip("/")
-    query = [
-        (k, v)
-        for k, v in parse_qsl(parsed.query)
-        if not k.lower().startswith("utm_") and k.lower() not in {"ref", "source"}
-    ]
-    return urlunparse(("https", host, path, "", urlencode(query), ""))
+    host = parsed.netloc.lower().removeprefix("www.")
+    query = sorted((k, v) for k, v in parse_qsl(parsed.query)
+                   if not k.lower().startswith("utm_") and k.lower() not in {"ref", "source"})
+    return urlunparse(("https", host, parsed.path.rstrip("/"), "", urlencode(query), ""))
 
 
-def normalize_title_tokens(title: str) -> tuple[str, set[str]]:
-    clean = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", title.lower()).strip()
-    tokens = {tok for tok in clean.split() if len(tok) >= 2 and tok not in STOPWORDS}
-    return clean, tokens
+def paper_id(value: Any) -> str | None:
+    text = str(value or "").strip()
+    match = ARXIV_PLAIN.match(text) or ARXIV_RE.search(text)
+    return match.group(1) if match else None
 
 
-def titles_match(t1: str, t2: str) -> bool:
-    c1, tok1 = normalize_title_tokens(t1)
-    c2, tok2 = normalize_title_tokens(t2)
-    if len(c1) < 16 or len(c2) < 16:
-        return False
-    if c1 == c2:
-        return True
-    if tok1 and tok2:
-        union = tok1 | tok2
-        jaccard = len(tok1 & tok2) / len(union)
-        if jaccard >= 0.68 and len(tok1 & tok2) >= 3:
-            return True
-    return SequenceMatcher(None, c1, c2).ratio() >= 0.86
+def canonical_id(url: str) -> str:
+    # Match only the actual linked resource, never a reference in an abstract.
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    aid = paper_id(url) if host in {"arxiv.org", "alphaxiv.org", "huggingface.co"} else None
+    if aid:
+        return f"arxiv:{aid}"
+    parts = parsed.path.strip("/").split("/")
+    if host in {"lesswrong.com", "alignmentforum.org"} and len(parts) >= 2 and parts[0] == "posts":
+        return f"lw:{parts[1]}"
+    if host == "github.com" and len(parts) == 2 and all(parts):
+        return "gh:" + "/".join(parts).removesuffix(".git").lower()
+    return f"url:{normalize_url(url)}"
 
 
-def parse_dt(val: str | None) -> datetime | None:
-    if not val:
-        return None
-    s = val.strip()
-    try:
-        if s.endswith("Z"):
-            s = s[:-1] + "+00:00"
-        dt = datetime.fromisoformat(s)
-        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-    except ValueError:
-        pass
-    try:
-        dt = parsedate_to_datetime(s)
-        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-    except Exception:
-        return None
+def row(title, url, rank=None, *, published_at="", summary="", discussion_url="", signal="", github_url=""):
+    if not title or urlparse(str(url)).scheme not in {"http", "https"}:
+        raise ValueError("Missing title or public HTTP(S) URL")
+    return dict(title=clean_text(title), url=str(url), rank=rank, published_at=published_at or "",
+                summary=clean_text(summary)[:420], discussion_url=discussion_url or "", signal=signal,
+                github_url=github_url or "")
 
 
-def fetch_hacker_news(limit: int = 30) -> list[dict[str, Any]]:
-    data = fetch_json(f"https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage={limit}")
-    items = []
-    for idx, hit in enumerate(data.get("hits", []), start=1):
-        oid = str(hit.get("objectID", ""))
-        title = (hit.get("title") or "").strip()
-        if not title:
+def require_list(data, name):
+    if not isinstance(data, list):
+        raise ValueError(f"Unexpected {name} response format")
+    return data
+
+
+def fetch_hn(source):
+    ids = require_list(fetch_json(source["endpoint"]), "HN topstories")
+    if not ids:
+        raise ValueError("HN topstories is empty")
+    # The official API's list order is the authoritative front-page rank.
+    result = []
+    for rank, oid in enumerate(ids[:LIMIT], 1):
+        item = fetch_json(f"https://hacker-news.firebaseio.com/v0/item/{int(oid)}.json")
+        if not isinstance(item, dict):
+            raise ValueError("HN item unavailable")
+        if item.get("deleted") or item.get("dead"):
             continue
-        hn_url = f"https://news.ycombinator.com/item?id={oid}"
-        url = (hit.get("url") or hn_url).strip()
-        items.append({
-            "source": "hackernews",
-            "rank": idx,
-            "title": title,
-            "url": url,
-            "discussion_url": hn_url,
-            "arxiv_id": extract_arxiv_id(url),
-            "github_repo": extract_gh_repo(url),
-            "published_at": hit.get("created_at") or "",
-            "summary": "",
-            "signal": {
-                "rank": idx,
-                "points": hit.get("points") or 0,
-                "comments": hit.get("num_comments") or 0,
-            },
-        })
-    return items
+        discussion = f"https://news.ycombinator.com/item?id={oid}"
+        date = datetime.fromtimestamp(item["time"], timezone.utc).isoformat() if item.get("time") else ""
+        result.append(row(item.get("title"), item.get("url") or discussion, rank,
+                          published_at=date, discussion_url=discussion,
+                          signal=f"{item.get('score', 0)} 分 · {item.get('descendants', 0)} 评论"))
+    return result
 
 
-def fetch_hf_daily_papers(limit: int = 25) -> list[dict[str, Any]]:
-    data = fetch_json(f"https://huggingface.co/api/daily_papers?limit={limit}")
-    items = []
-    for idx, entry in enumerate(data[:limit], start=1):
-        paper = entry.get("paper") or {}
-        arxiv_id = extract_arxiv_id(str(paper.get("id") or ""))
-        title = (entry.get("title") or paper.get("title") or "").strip()
-        if not title:
-            continue
-        gh_url = paper.get("githubRepo") or ""
-        hf_url = f"https://huggingface.co/papers/{arxiv_id}" if arxiv_id else "https://huggingface.co/papers"
-        primary_url = f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else hf_url
-        summary = (paper.get("ai_summary") or entry.get("summary") or paper.get("summary") or "").strip()
-        items.append({
-            "source": "huggingface",
-            "rank": idx,
-            "title": title,
-            "url": primary_url,
-            "discussion_url": hf_url,
-            "arxiv_id": arxiv_id,
-            "github_repo": extract_gh_repo(gh_url),
-            "github_url": gh_url or None,
-            "published_at": entry.get("publishedAt") or paper.get("publishedAt") or "",
-            "summary": summary[:450],
-            "signal": {
-                "rank": idx,
-                "upvotes": paper.get("upvotes") or 0,
-                "comments": entry.get("numComments") or 0,
-                "github_stars": paper.get("githubStars") or 0,
-            },
-        })
-    return items
+def fetch_hf(source):
+    data = require_list(fetch_json(source["endpoint"]), "HF Daily Papers")
+    result = []
+    for rank, item in enumerate(data[:LIMIT], 1):
+        paper = item.get("paper") or {}
+        aid = paper_id(paper.get("id"))
+        if not aid:
+            raise ValueError("HF paper identifier missing")
+        result.append(row(item.get("title") or paper.get("title"), f"https://arxiv.org/abs/{aid}", rank,
+                          published_at=paper.get("publishedAt") or item.get("publishedAt") or "",
+                          summary=paper.get("ai_summary") or item.get("summary") or paper.get("summary"),
+                          discussion_url=f"https://huggingface.co/papers/{aid}",
+                          github_url=paper.get("githubRepo"), signal=f"{paper.get('upvotes', 0)} 赞"))
+    return result
 
 
-def fetch_alphaxiv(limit: int = 25) -> list[dict[str, Any]]:
-    url = f"https://api.alphaxiv.org/papers/v3/feed?sort=Hot&pageNum=0&pageSize={limit}&interval=3%20Days"
-    data = fetch_json(url)
-    papers = data.get("papers", []) if isinstance(data, dict) else []
-    items = []
-    for idx, p in enumerate(papers[:limit], start=1):
-        title = (p.get("title") or "").strip()
-        if not title:
-            continue
-        arxiv_id = extract_arxiv_id(str(p.get("universal_paper_id") or p.get("canonical_id") or ""))
-        gh_url = p.get("github_url") or ""
-        ax_url = f"https://www.alphaxiv.org/abs/{arxiv_id}" if arxiv_id else "https://www.alphaxiv.org/explore"
-        primary_url = f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else (p.get("external_link") or ax_url)
+def fetch_alphaxiv(source):
+    data = fetch_json(source["endpoint"])
+    if not isinstance(data, dict):
+        raise ValueError("Unexpected alphaXiv response format")
+    papers = require_list(data.get("papers"), "alphaXiv papers")
+    result = []
+    for rank, p in enumerate(papers[:LIMIT], 1):
+        universal = str(p.get("universal_paper_id") or "")
+        aid = paper_id(universal or p.get("canonical_id"))
+        if aid:
+            paper_page = f"https://www.alphaxiv.org/abs/{aid}"
+            primary = f"https://arxiv.org/abs/{aid}"
+        elif re.fullmatch(r"[A-Za-z0-9._-]+", universal):
+            # alphaXiv-exclusive papers have real stable slugs, not arXiv IDs.
+            # Do not substitute an unrelated repository or the generic explore page.
+            paper_page = f"https://www.alphaxiv.org/abs/{universal}"
+            primary = paper_page
+        else:
+            raise ValueError("alphaXiv paper identifier missing")
         metrics = p.get("metrics") or {}
-        summary_obj = p.get("paper_summary")
-        if isinstance(summary_obj, dict):
-            summary = str(summary_obj.get("summary") or p.get("abstract") or "").strip()
-        else:
-            summary = str(p.get("feed_description") or p.get("abstract") or "").strip()
-        items.append({
-            "source": "alphaxiv",
-            "rank": idx,
-            "title": title,
-            "url": primary_url,
-            "discussion_url": ax_url,
-            "arxiv_id": arxiv_id,
-            "github_repo": extract_gh_repo(gh_url),
-            "github_url": gh_url or None,
-            "published_at": p.get("publication_date") or p.get("first_publication_date") or "",
-            "summary": summary[:450],
-            "topics": (p.get("topics") or [])[:5],
-            "signal": {
-                "rank": idx,
-                "visits": metrics.get("visits_count") or metrics.get("views") or 0,
-                "votes": metrics.get("public_total_votes") or metrics.get("likes") or 0,
-                "github_stars": p.get("github_stars") or 0,
-            },
-        })
-    return items
+        result.append(row(p.get("title"), primary, rank,
+                          published_at=p.get("publication_date") or p.get("first_publication_date") or "",
+                          summary=p.get("abstract"), discussion_url=paper_page,
+                          github_url=p.get("github_url"),
+                          signal=f"{metrics.get('public_total_votes') or metrics.get('likes') or 0} 票"))
+    return result
 
 
-def fetch_github_trending(limit: int = 20) -> list[dict[str, Any]]:
-    raw_html = http_get("https://github.com/trending?since=daily", timeout=15).decode("utf-8", errors="replace")
-    articles = re.findall(r"<article[^>]*class=\"Box-row\"[^>]*>(.*?)</article>", raw_html, re.S)
-    items = []
-    for idx, block in enumerate(articles[:limit], start=1):
-        m_repo = re.search(r"<h2[^>]*>.*?href=\"/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)\"", block, re.S)
-        if not m_repo:
-            continue
-        slug = m_repo.group(1).strip()
-        m_desc = re.search(r"<p[^>]*class=\"col-9[^\"]*\"[^>]*>(.*?)</p>", block, re.S)
-        desc = html.unescape(re.sub(r"<[^>]+>", "", m_desc.group(1))).strip() if m_desc else ""
-        m_today = re.search(r"([\d,]+)\s+stars\s+today", block, re.I)
-        stars_today = int(m_today.group(1).replace(",", "")) if m_today else 0
-        m_lang = re.search(r"itemprop=\"programmingLanguage\">([^<]+)<", block)
-        lang = m_lang.group(1).strip() if m_lang else ""
-        repo_url = f"https://github.com/{slug}"
-        items.append({
-            "source": "github_trending",
-            "rank": idx,
-            "title": slug,
-            "url": repo_url,
-            "discussion_url": repo_url,
-            "arxiv_id": extract_arxiv_id(desc),
-            "github_repo": slug.lower(),
-            "github_url": repo_url,
-            "published_at": datetime.now(timezone.utc).date().isoformat(),
-            "summary": desc[:400],
-            "language": lang,
-            "signal": {
-                "rank": idx,
-                "stars_today": stars_today,
-            },
-        })
-    return items
+def fetch_lobsters(source):
+    stories = require_list(fetch_json(source["endpoint"]), "Lobsters hottest")
+    return [row(st.get("title"), st.get("url") or st.get("comments_url"), rank,
+                published_at=st.get("created_at"), discussion_url=st.get("comments_url"),
+                summary=st.get("description_plain"),
+                signal=f"{st.get('score', 0)} 分 · {st.get('comment_count', 0)} 评论")
+            for rank, st in enumerate(stories[:LIMIT], 1)]
 
 
-def fetch_lab_rss(source_name: str, feed_url: str, max_age_days: int = 7, limit: int = 8) -> list[dict[str, Any]]:
-    raw = http_get(feed_url, timeout=15)
+def parse_github(raw: str) -> list:
+    articles = re.findall(r'<article[^>]*class="Box-row"[^>]*>(.*?)</article>', raw, re.S)
+    if not articles:
+        raise ValueError("GitHub Trending list not found")
+    result = []
+    for rank, block in enumerate(articles[:LIMIT], 1):
+        repo = re.search(r'<h2[^>]*>.*?href="/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)"', block, re.S)
+        if not repo:
+            raise ValueError("GitHub Trending repository link missing")
+        desc = re.search(r'<p[^>]*class="col-9[^"]*"[^>]*>(.*?)</p>', block, re.S)
+        stars = re.search(r"([\d,]+)\s+stars\s+today", block, re.I)
+        url = "https://github.com/" + repo.group(1)
+        result.append(row(repo.group(1), url, rank, summary=desc.group(1) if desc else "",
+                          signal=f"今日 +{stars.group(1)} ★" if stars else "今日趋势"))
+    return result
+
+
+def parse_feed(raw: bytes, now: datetime) -> list:
     root = ET.fromstring(raw)
-    cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_days)
-    items = []
-
-    def text_of(elem: ET.Element | None) -> str:
-        return (elem.text or "").strip() if elem is not None else ""
-
-    entries = root.findall(".//item")
-    is_atom = False
-    if not entries:
-        entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
-        is_atom = True
-
-    rank = 0
+    if root.tag == "rss" and root.find("channel") is not None:
+        entries, atom = root.findall("./channel/item"), False
+    elif root.tag == "{http://www.w3.org/2005/Atom}feed":
+        entries, atom = root.findall("{http://www.w3.org/2005/Atom}entry"), True
+    else:
+        raise ValueError("Expected RSS or Atom feed")
+    result = []
+    dated = 0
     for node in entries:
-        if is_atom:
-            ns = "{http://www.w3.org/2005/Atom}"
-            title = html.unescape(text_of(node.find(f"{ns}title")))
-            link_el = node.find(f"{ns}link")
-            link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
-            pub_raw = text_of(node.find(f"{ns}published")) or text_of(node.find(f"{ns}updated"))
-            desc = html.unescape(re.sub(r"<[^>]+>", " ", text_of(node.find(f"{ns}summary")))).strip()
-        else:
-            title = html.unescape(text_of(node.find("title")))
-            link = text_of(node.find("link"))
-            pub_raw = text_of(node.find("pubDate")) or text_of(node.find("{http://purl.org/dc/elements/1.1/}date"))
-            desc = html.unescape(re.sub(r"<[^>]+>", " ", text_of(node.find("description")))).strip()
+        def field(name):
+            key = "{http://www.w3.org/2005/Atom}" + name if atom else name
+            return node.findtext(key) or ""
+        link = field("link")
+        if atom:
+            links = node.findall("{http://www.w3.org/2005/Atom}link")
+            link = next((n.get("href", "") for n in links if n.get("rel", "alternate") == "alternate"), "")
+        date = parse_dt((field("published") or field("updated")) if atom else
+                        (field("pubDate") or node.findtext("{http://purl.org/dc/elements/1.1/}date")))
+        dated += bool(date)
+        # No date means we cannot promise this is new; do not backfill with old articles.
+        if not date or not now - timedelta(days=RSS_DAYS) <= date <= now + timedelta(hours=1):
+            continue
+        result.append(row(field("title"), link, published_at=date.isoformat(),
+                          summary=field("summary") if atom else field("description")))
+    if entries and not dated:
+        raise ValueError("RSS/Atom entries lack readable dates")
+    # A latest-articles feed is ordered by its actual timestamp, with original
+    # order retained among equal timestamps.
+    result.sort(key=lambda r: parse_dt(r["published_at"]), reverse=True)
+    for rank, item in enumerate(result[:LIMIT], 1):
+        item["rank"] = rank
+    return result[:LIMIT]
 
-        if not title or not link:
+
+def parse_transluce(raw: str, now: datetime) -> list:
+    # The official research listing has semantic article/h3/a cards with dates.
+    # No CSS class or private Next.js API dependency; fail closed on changed HTML.
+    articles = re.findall(r"<article\b[^>]*>(.*?)</article>", raw, re.S | re.I)
+    result, parsed = [], 0
+    for article in articles:
+        heading = re.search(r"<h3\b[^>]*>\s*<a\b[^>]*href=['\"]([^'\"]+)['\"][^>]*>(.*?)</a>\s*</h3>", article, re.S | re.I)
+        date = DATE_RE.search(clean_text(article))
+        if not heading or not date:
             continue
-        dt = parse_dt(pub_raw)
-        if dt and dt < cutoff:
+        parsed += 1
+        dt = datetime.strptime(date.group(), "%b %d, %Y").replace(tzinfo=timezone.utc)
+        if not now - timedelta(days=RSS_DAYS) <= dt <= now + timedelta(hours=24):
             continue
-        rank += 1
-        items.append({
-            "source": source_name,
-            "is_official_lab": True,
-            "rank": rank,
-            "title": title,
-            "url": link,
-            "discussion_url": link,
-            "arxiv_id": extract_arxiv_id(link) or extract_arxiv_id(desc),
-            "github_repo": extract_gh_repo(link) or extract_gh_repo(desc),
-            "published_at": dt.isoformat() if dt else pub_raw,
-            "summary": re.sub(r"\s+", " ", desc)[:400],
-            "signal": {"rank": rank},
-        })
-        if rank >= limit:
-            break
+        result.append(row(heading.group(2), urljoin("https://transluce.org/research", html.unescape(heading.group(1))),
+                          published_at=dt.date().isoformat()))
+    if not parsed:
+        raise ValueError("Transluce dated research cards not found")
+    result.sort(key=lambda r: r["published_at"], reverse=True)
+    for rank, item in enumerate(result[:LIMIT], 1):
+        item["rank"] = rank
+    return result[:LIMIT]
+
+
+def fetch_source(source, now):
+    sid = source["id"]
+    if sid == "hackernews":
+        return fetch_hn(source)
+    if sid == "huggingface":
+        return fetch_hf(source)
+    if sid == "alphaxiv":
+        return fetch_alphaxiv(source)
+    if sid == "lobsters":
+        return fetch_lobsters(source)
+    if sid == "github_trending":
+        return parse_github(http_get(source["endpoint"]).decode("utf-8"))
+    if sid == "transluce":
+        return parse_transluce(http_get(source["endpoint"]).decode("utf-8"), now)
+    return parse_feed(http_get(source["endpoint"]), now)
+
+
+def read_json(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def write_json(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def error_message(exc):
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTP {exc.code}"
+    if isinstance(exc, subprocess.CalledProcessError):
+        return "公开端点传输失败"
+    return str(exc)[:180]
+
+
+def collect_boards(previous, now):
+    prior = {b["id"]: b for b in previous.get("boards", [])}
+    def collect(source):
+        base = {k: v for k, v in source.items() if k != "endpoint"}
+        sid = source["id"]
+        if not source["endpoint"]:
+            return {**base, "state": "disabled", "observed_at": None, "items": [],
+                    "error": REDDIT_DISABLED, "notice_url": REDDIT_NOTICE}
+        try:
+            items, observed_ids = [], set()
+            for item in fetch_source(source, now)[:LIMIT]:
+                cid = canonical_id(item["url"])
+                if cid in observed_ids:
+                    continue
+                observed_ids.add(cid)
+                items.append({**item, "id": cid, "observed_at": now.isoformat()})
+            return {**base, "state": "fresh", "observed_at": now.isoformat(), "items": items}
+        except Exception as exc:
+            old = prior.get(sid, {})
+            at = parse_dt(old.get("observed_at"))
+            # Keep only the same source's last successful snapshot briefly,
+            # clearly marked stale; never reuse other sources or fill a fresh empty list.
+            stale = bool(at and now - timedelta(hours=STALE_HOURS) <= at <= now)
+            return {**base, "state": "stale" if stale else "unavailable",
+                    "observed_at": old.get("observed_at"), "items": old.get("items", [])[:LIMIT] if stale else [],
+                    "error": error_message(exc)}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        # map preserves the declared source order regardless of completion order.
+        return list(pool.map(collect, SOURCES))
+
+
+def summary_projection(entry):
+    if isinstance(entry, dict):
+        return {k: v for k, v in entry.items() if k != "item"}
+    return {"tldr": entry} if isinstance(entry, str) and entry.strip() else None
+
+
+def canonical_items(boards, summaries):
+    items = {}
+    # Primary and discussion links from a *fresh* source are preferred for the detail,
+    # but board order/title/rank always remain the native values.
+    for board in sorted(boards, key=lambda b: b["state"] != "fresh"):
+        for r in board["items"]:
+            cid = r["id"]
+            if cid not in items:
+                url = f"https://arxiv.org/abs/{cid[6:]}" if cid.startswith("arxiv:") else r["url"]
+                items[cid] = {"id": cid, "title": r["title"], "url": url,
+                              "domain": urlparse(url).netloc.lower().removeprefix("www."),
+                              "published_at": r["published_at"], "summary": r["summary"],
+                              "sources": [], "placements": [], "links": [],
+                              "zh_summary": summary_projection(summaries.get(cid))}
+            item = items[cid]
+            if not item["summary"] and r["summary"]:
+                item["summary"] = r["summary"]
+            if not any(s["id"] == board["id"] for s in item["sources"]):
+                item["sources"].append({k: board[k] for k in ("id", "label", "abbr", "color")})
+            item["placements"].append({"source_id": board["id"], "label": board["label"],
+                                       "rank": r["rank"], "state": board["state"],
+                                       "observed_at": r["observed_at"], "signal": r["signal"],
+                                       "published_at": r["published_at"], "title": r["title"]})
+            for link, label, kind in (
+                (item["url"], "原文", "primary"), (r["url"], board["label"], "source"),
+                (r["discussion_url"], board["label"] + " 讨论/论文页", "discussion"),
+                (r["github_url"], "GitHub 仓库", "repo"),
+            ):
+                if link and urlparse(link).scheme in {"http", "https"} and not any(
+                        normalize_url(x["url"]) == normalize_url(link) for x in item["links"]):
+                    item["links"].append({"label": label, "kind": kind, "url": link,
+                                          "domain": urlparse(link).netloc})
     return items
 
 
-def pick_earliest_iso(a: str | None, b: str | None) -> str:
-    da = parse_dt(a)
-    db = parse_dt(b)
-    if da and db:
-        return (da if da <= db else db).isoformat()
-    if da:
-        return da.isoformat()
-    if db:
-        return db.isoformat()
-    return a or b or ""
-
-
-def merge_item_into_group(g: dict[str, Any], item: dict[str, Any]) -> None:
-    if len(item["title"]) > len(g["title"]) and g["title"].count("/") == 1:
-        g["title"] = item["title"]
-    if len(item.get("summary") or "") > len(g["summary"]):
-        g["summary"] = item["summary"]
-    if item.get("github_url") and not g["github_url"]:
-        g["github_url"] = item["github_url"]
-    if item.get("is_official_lab"):
-        g["is_official_lab"] = True
-
-    # Keep the earliest verified publication timestamp across all merged sources
-    # (Skip date-only GitHub Trending fallback when a precise timestamp exists)
-    item_pub = item.get("published_at") or ""
-    if item.get("source") != "github_trending" or not g["published_at"]:
-        g["published_at"] = pick_earliest_iso(g["published_at"], item_pub)
-
-    src = item["source"]
-    if src not in g["sources"]:
-        g["sources"].append(src)
-    g["signals"][src] = item["signal"]
-
-    existing_norm = {normalize_url(u) for u in g["links"]}
-    for link in (item.get("url"), item.get("discussion_url"), item.get("github_url")):
-        if link and normalize_url(link) not in existing_norm:
-            g["links"].append(link)
-            existing_norm.add(normalize_url(link))
-
-
-def merge_and_rank(raw_items: list[dict[str, Any]], seen_ids: set[str]) -> list[dict[str, Any]]:
-    # Pass 1: build github_repo -> arxiv_id cross-link table
-    gh_to_arxiv: dict[str, str] = {}
-    for item in raw_items:
-        if item.get("arxiv_id") and item.get("github_repo"):
-            gh_to_arxiv[item["github_repo"]] = item["arxiv_id"]
-
-    # Pass 2: exact canonical-ID merge + fuzzy title merge across distinct sources
-    groups: dict[str, dict[str, Any]] = {}
-    for item in raw_items:
-        arxiv_id = item.get("arxiv_id")
-        gh_repo = item.get("github_repo")
-        if not arxiv_id and gh_repo and gh_repo in gh_to_arxiv:
-            arxiv_id = gh_to_arxiv[gh_repo]
-
-        if arxiv_id:
-            cid = f"arxiv:{arxiv_id}"
-        elif gh_repo:
-            cid = f"gh:{gh_repo}"
-        else:
-            cid = f"url:{normalize_url(item['url'])}"
-
-        if cid in seen_ids:
+def update_queue(previous, boards, items, now):
+    cutoff = now - timedelta(hours=QUEUE_HOURS)
+    entries = {}
+    for cid, entry in previous.get("items", {}).items():
+        # Old pre-migration observations are aggregate ranks, not source ranks.
+        obs = [o for o in entry["observations"] if o.get("source_id") in SOURCE_BY_ID
+               and cutoff <= (parse_dt(o["at"]) or cutoff - timedelta(seconds=1)) <= now]
+        if obs:
+            entries[cid] = {"item": entry["item"], "observations": obs}
+    for board in boards:
+        if board["state"] != "fresh":
             continue
-
-        g = groups.get(cid)
-        if g is None:
-            # Fuzzy title clustering across different platforms (e.g. blog URL vs HN mirror)
-            for existing in groups.values():
-                if item["source"] not in existing["sources"] and titles_match(item["title"], existing["title"]):
-                    g = existing
-                    break
-
-        if g is None:
-            g = {
-                "canonical_id": cid,
-                "title": item["title"],
-                "primary_url": item["url"],
-                "arxiv_id": arxiv_id,
-                "github_repo": gh_repo,
-                "github_url": item.get("github_url") or (f"https://github.com/{gh_repo}" if gh_repo else None),
-                "published_at": item.get("published_at") or "",
-                "summary": item.get("summary") or "",
-                "sources": [],
-                "signals": {},
-                "links": [],
-                "is_official_lab": bool(item.get("is_official_lab")),
-            }
-            groups[cid] = g
-
-        merge_item_into_group(g, item)
-
-    # Pass 3: compute meta-aggregation score
-    now = datetime.now(timezone.utc)
-    ranked = []
-    for g in groups.values():
-        base_score = 0.0
-        for src, sig in g["signals"].items():
-            rank = max(1, int(sig.get("rank") or 20))
-            norm_rank = max(0.05, 1.0 - (rank - 1) / 30.0)
-            base_score += SOURCE_WEIGHT.get(src, 1.0) * norm_rank
-
-        source_count = len(g["sources"])
-        consensus_bonus = 0.95 * (source_count - 1)
-
-        lab_bonus = 0.0
-        if g["is_official_lab"]:
-            dt = parse_dt(g["published_at"])
-            if dt and (now - dt) <= timedelta(hours=48):
-                lab_bonus = 0.25
-
-        g["source_count"] = source_count
-        g["meta_score"] = round(base_score + consensus_bonus + lab_bonus, 3)
-        ranked.append(g)
-
-    ranked.sort(key=lambda x: (x["meta_score"], x["source_count"]), reverse=True)
-    return ranked
+        for r in board["items"]:
+            cid = r["id"]
+            entry = entries.setdefault(cid, {"item": {}, "observations": []})
+            entry["item"] = {k: v for k, v in items[cid].items() if k != "zh_summary"}
+            observation = {"source_id": board["id"], "at": now.isoformat(), "rank": r["rank"]}
+            if observation not in entry["observations"]:
+                entry["observations"].append(observation)
+    return {"generated_at": now.isoformat(), "retention_hours": QUEUE_HOURS, "items": entries}
 
 
-def compute_single_board_score(src: str, sig: dict[str, Any]) -> float:
-    """Normalize a single source's rank + log engagement to a 0-65 scale."""
-    rank = max(1, int(sig.get("rank") or 25))
-    max_rank = 30.0 if src == "hackernews" else (8.0 if src.endswith("_blog") else 25.0)
-    rank_pct = max(0.05, 1.0 - (rank - 1) / max_rank)
-
-    eng_norm = rank_pct
-    if src == "hackernews":
-        pts = max(0, int(sig.get("points") or 0))
-        eng_norm = min(1.0, math.log1p(pts) / math.log1p(600))
-    elif src == "alphaxiv":
-        votes = max(0, int(sig.get("votes") or 0))
-        eng_norm = min(1.0, math.log1p(votes) / math.log1p(120))
-    elif src == "huggingface":
-        up = max(0, int(sig.get("upvotes") or 0))
-        stars = max(0, int(sig.get("github_stars") or 0))
-        eng_norm = min(1.0, max(math.log1p(up) / math.log1p(40), math.log1p(stars) / math.log1p(500)))
-    elif src == "github_trending":
-        st = max(0, int(sig.get("stars_today") or 0))
-        eng_norm = min(1.0, math.log1p(st) / math.log1p(300))
-
-    weight = SOURCE_WEIGHT.get(src, 1.0)
-    blended = 0.58 * rank_pct + 0.42 * eng_norm
-    return min(65.0, 65.0 * blended * min(1.05, weight))
+def history_sort_key(record):
+    return (parse_dt(record.get("published_at")) or parse_dt(record.get("first_collected_at"))
+            or datetime.min.replace(tzinfo=timezone.utc))
 
 
-def load_preferences() -> dict[str, Any]:
-    if not PREFS_PATH.exists():
-        return {"keywords": {}, "sources": {}}
-    try:
-        data = json.loads(PREFS_PATH.read_text(encoding="utf-8"))
-        return {
-            "keywords": data.get("keywords") or {},
-            "sources": data.get("sources") or {},
-        }
-    except Exception:
-        return {"keywords": {}, "sources": {}}
+LEGACY_SOURCE_IDS = {"openai": "openai_blog", "anthropic": "anthropic_blog",
+                     "deepmind": "deepmind_blog", "github": "github_trending"}
 
 
-def compute_preference_delta(c: dict[str, Any], prefs: dict[str, Any]) -> tuple[float, list[str]]:
-    """Compute user-defined boost/demote adjustment from data/preferences.json."""
-    delta = 0.0
-    matched: list[str] = []
-    hay = f"{c.get('title', '')} {c.get('summary', '')}".lower()
-
-    for kw, raw_w in (prefs.get("keywords") or {}).items():
-        w = float(raw_w.get("weight", 0) if isinstance(raw_w, dict) else raw_w)
-        if w and kw.strip().lower() in hay:
-            delta += w
-            matched.append(f"{kw}({w:+.0f})")
-
-    for src in c.get("sources") or []:
-        raw_w = (prefs.get("sources") or {}).get(src)
-        if raw_w is not None:
-            w = float(raw_w.get("weight", 0) if isinstance(raw_w, dict) else raw_w)
-            if w:
-                delta += w
-                matched.append(f"{src}({w:+.0f})")
-
-    return max(-25.0, min(25.0, delta)), matched
-
-
-def compute_heat_with_decay(
-    c: dict[str, Any],
-    status: str = "steady",
-    rank_delta: int = 0,
-    first_seen_at: str | None = None,
-    seen_runs: int = 1,
-    prefs: dict[str, Any] | None = None,
-) -> tuple[int, dict[str, Any]]:
-    """Unified 0-100 cross-platform Heat Index with channel-hybrid half-life decay.
-
-    Base (0-100):
-      - Single-board normalized score: 0-65
-      - Multi-board consensus bonus:   0-25 (+18 for 2 boards, +25 for 3+)
-      - Velocity & freshness bonus:    0-10
-
-    Time Decay:
-      - H_mix = mean natural half-life across the channels where this item appeared
-        (fast news ~20-30h, papers ~60h, breakout paper+HN ~40h)
-      - Re-ignition anchor blends true publication age with board first-seen age
-      - D(t) = 0.25 + 0.75 * 2^(-t_eff / H_mix)
-      - Fatigue penalty after 6+ stagnant runs (24h+) prevents stale items camping on top
-    """
-    now = datetime.now(timezone.utc)
-    sigs = c.get("signals") or {}
-    board_scores = [compute_single_board_score(src, sig) for src, sig in sigs.items()]
-    single_best = max(board_scores) if board_scores else 20.0
-
-    sources = c.get("sources") or []
-    src_count = len(sources)
-    consensus = 0.0 if src_count <= 1 else (18.0 if src_count == 2 else 25.0)
-
-    momentum = 0.0
-    if status == "new":
-        momentum += 6.0
-    elif status == "rising" and rank_delta >= 3:
-        momentum += 5.0
-
-    pub_dt = parse_dt(c.get("published_at"))
-    seen_dt = parse_dt(first_seen_at) or now
-    t_seen_h = max(0.0, (now - seen_dt).total_seconds() / 3600.0)
-    t_pub_h = max(0.0, (now - pub_dt).total_seconds() / 3600.0) if pub_dt else t_seen_h
-
-    if t_pub_h <= 24.0:
-        momentum += 4.0
-    elif t_pub_h <= 48.0:
-        momentum += 2.0
-    momentum = min(10.0, momentum)
-
-    base = min(100.0, single_best + consensus + momentum)
-
-    # Channel-weighted hybrid half-life
-    hl_values = [SOURCE_HALF_LIFE_HOURS.get(s, 30.0) for s in sources] or [30.0]
-    half_life_h = sum(hl_values) / len(hl_values)
-
-    has_paper_channel = any(s in {"huggingface", "alphaxiv"} for s in sources)
-    if has_paper_channel:
-        t_eff_h = 0.40 * t_pub_h + 0.60 * t_seen_h
-    else:
-        t_eff_h = 0.75 * t_pub_h + 0.25 * t_seen_h
-
-    decay_factor = 0.25 + 0.75 * (2.0 ** (-t_eff_h / max(1.0, half_life_h)))
-    fatigue = min(12.0, max(0, seen_runs - 6) * 1.5) if status != "rising" else 0.0
-    pref_delta, pref_matched = compute_preference_delta(c, prefs or {})
-
-    final_score = max(10, min(100, round(base * decay_factor - fatigue + pref_delta)))
-    detail = {
-        "base": round(base),
-        "half_life_h": round(half_life_h, 1),
-        "effective_age_h": round(t_eff_h, 1),
-        "decay_factor": round(decay_factor, 2),
-        "fatigue": round(fatigue, 1),
-        "pref_delta": round(pref_delta, 1),
-        "pref_matched": pref_matched,
-    }
-    return final_score, detail
-
-
-def build_signal_breakdown(c: dict[str, Any]) -> list[str]:
-    lines: list[str] = []
-    for src, sig in (c.get("signals") or {}).items():
-        label = SOURCE_DISPLAY.get(src, {}).get("label", src)
-        rank = sig.get("rank")
-        parts = [f"{label} #{rank}" if rank else label]
-        if src == "hackernews":
-            parts.append(f"{sig.get('points', 0)} pts / {sig.get('comments', 0)} 评论")
-        elif src == "alphaxiv":
-            votes = sig.get("votes", 0)
-            parts.append(f"{votes} 票")
-        elif src == "huggingface":
-            up = sig.get("upvotes", 0)
-            stars = sig.get("github_stars", 0)
-            extra = f"{up} 赞"
-            if stars:
-                extra += f" · GitHub {stars} ★"
-            parts.append(extra)
-        elif src == "github_trending":
-            parts.append(f"今日 +{sig.get('stars_today', 0)} ★")
-        lines.append(" · ".join(parts))
-    return lines
-
-
-def load_summaries() -> dict[str, Any]:
-    if not SUMMARIES_PATH.exists():
-        return {}
-    try:
-        return (json.loads(SUMMARIES_PATH.read_text(encoding="utf-8")).get("summaries") or {})
-    except Exception:
-        return {}
-
-
-def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: dict[str, Any], top_n: int = 35) -> list[dict[str, Any]]:
-    """Track 4-hour lifecycle/velocity and export docs/data/live.json."""
-    now = datetime.now(timezone.utc)
-    now_iso = now.isoformat()
-
-    if LIVE_STATE_PATH.exists():
-        try:
-            state = json.loads(LIVE_STATE_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            state = {"runs": 0, "items": {}}
-    else:
-        state = {"runs": 0, "items": {}}
-
-    prev_items: dict[str, Any] = state.get("items") or {}
-    run_number = int(state.get("runs") or 0) + 1
-    is_bootstrap = run_number == 1
-    summaries_map = load_summaries()
-    prefs = load_preferences()
-
-    enriched: list[dict[str, Any]] = []
-    for idx, c in enumerate(ranked[:60], start=1):
-        cid = c["canonical_id"]
-        prev = prev_items.get(cid)
-        if prev is None:
-            first_seen_at = now_iso
-            seen_runs = 1
-            best_rank = idx
-            status = "steady" if is_bootstrap else "new"
-            rank_delta = 0
-        else:
-            first_seen_at = prev.get("first_seen_at") or now_iso
-            seen_runs = int(prev.get("seen_runs") or 1) + 1
-            prev_rank = prev.get("last_rank")
-            best_rank = min(int(prev.get("best_rank") or idx), idx)
-            rank_delta = (prev_rank - idx) if isinstance(prev_rank, int) else 0
-            status = "rising" if rank_delta >= 3 else "steady"
-
-        heat_index, heat_detail = compute_heat_with_decay(
-            c,
-            status=status,
-            rank_delta=rank_delta,
-            first_seen_at=first_seen_at,
-            seen_runs=seen_runs,
-            prefs=prefs,
-        )
-        c["lifecycle"] = {
-            "status": status,
-            "rank_delta": rank_delta,
-            "seen_runs": seen_runs,
-            "first_seen_at": first_seen_at,
-            "best_rank": best_rank,
-        }
-        c["heat_index"] = heat_index
-        c["heat_detail"] = heat_detail
-        c["live_score"] = heat_index
-        enriched.append(c)
-
-    enriched.sort(key=lambda x: (x["heat_index"], x["source_count"], x["meta_score"]), reverse=True)
-
-    # Save updated state (prune entries older than 14 days)
-    cutoff = now - timedelta(days=14)
-    new_state_items: dict[str, Any] = {}
-    for cid, entry in prev_items.items():
-        last_dt = parse_dt(entry.get("last_seen_at"))
-        if not last_dt or last_dt >= cutoff:
-            new_state_items[cid] = entry
-
-    for final_rank, c in enumerate(enriched, start=1):
-        cid = c["canonical_id"]
-        lc = c["lifecycle"]
-        new_state_items[cid] = {
-            "first_seen_at": lc["first_seen_at"],
-            "last_seen_at": now_iso,
-            "seen_runs": lc["seen_runs"],
-            "last_rank": final_rank,
-            "best_rank": min(lc["best_rank"], final_rank),
-        }
-
-    LIVE_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    LIVE_STATE_PATH.write_text(
-        json.dumps({"runs": run_number, "updated_at": now_iso, "items": new_state_items}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-    # Export frontend-ready docs/data/live.json
-    live_items = []
-    for c in enriched[:top_n]:
-        src_badges = [SOURCE_DISPLAY[s] for s in c["sources"] if s in SOURCE_DISPLAY]
-        primary_domain = urlparse(c["primary_url"]).netloc.lower().removeprefix("www.")
-
-        all_links = [{"label": "原文链接", "domain": primary_domain, "url": c["primary_url"], "kind": "primary"}]
-        for lk in c["links"]:
-            if normalize_url(lk) == normalize_url(c["primary_url"]):
+def update_source_history(boards, previous, old_queue, old_analyses, summaries, now):
+    """Append/update only actually collected items. Never prune per-source history."""
+    legacy = {}
+    # Preserve all available old metadata, not imaginary entries from an old
+    # aggregate board's rank or lifecycle-only ID collection.
+    seed = read_json(LEGACY_SEED_PATH, {"items": []})
+    seeded_items = [{**it, "first_seen_at": it.get("first_seen_at") or seed.get("generated_at")}
+                    for it in seed.get("items", [])]
+    old_items = (previous.get("items", []) + seeded_items + old_analyses.get("items", [])
+                 + [e["item"] for e in old_queue.get("items", {}).values()]
+                 + [v["item"] for v in summaries.values() if isinstance(v, dict) and v.get("item")])
+    for it in old_items:
+        for src in it.get("sources", []):
+            sid = LEGACY_SOURCE_IDS.get(src["id"], src["id"])
+            if sid not in SOURCE_BY_ID:
                 continue
-            dom = urlparse(lk).netloc.lower().removeprefix("www.")
-            if "news.ycombinator.com" in lk:
-                all_links.append({"label": "Hacker News 社区讨论", "domain": dom, "url": lk, "kind": "discussion"})
-            elif "huggingface.co/papers" in lk:
-                all_links.append({"label": "Hugging Face Papers 页面", "domain": dom, "url": lk, "kind": "paper"})
-            elif "alphaxiv.org" in lk:
-                all_links.append({"label": "alphaXiv 论文讨论页", "domain": dom, "url": lk, "kind": "paper"})
-            elif "github.com/" in lk:
-                all_links.append({"label": f"GitHub 仓库 ({c.get('github_repo') or dom})", "domain": dom, "url": lk, "kind": "repo"})
-            else:
-                all_links.append({"label": dom, "domain": dom, "url": lk, "kind": "other"})
+            key = (sid, it["id"])
+            at = it.get("first_seen_at") or previous.get("generated_at") or now.isoformat()
+            if key in legacy:
+                if parse_dt(at) and parse_dt(at) < parse_dt(legacy[key]["first_collected_at"]):
+                    legacy[key]["first_collected_at"] = at
+                continue
+            # Earlier versions fabricated publication dates for GitHub Trending.
+            published = "" if sid == "github_trending" else it.get("published_at", "")
+            legacy[key] = {
+                "id": it["id"], "title": it["title"], "url": it["url"],
+                "discussion_url": "", "github_url": "", "summary": it.get("summary", ""),
+                "signal": "", "rank": None, "published_at": published,
+                "original_links": it.get("links", []),
+                "first_collected_at": at, "last_observed_at": at,
+                "legacy": True,
+            }
 
-        zh = summaries_map.get(c["canonical_id"])
-        live_items.append({
-            "id": c["canonical_id"],
-            "title": c["title"],
-            "url": c["primary_url"],
-            "domain": primary_domain,
-            "summary": c["summary"][:420],
-            "zh_summary": zh if isinstance(zh, dict) else ({"tldr": zh} if isinstance(zh, str) and zh.strip() else None),
-            "sources": src_badges,
-            "source_count": c["source_count"],
-            "heat_index": c["heat_index"],
-            "heat_detail": c["heat_detail"],
-            "signal_breakdown": build_signal_breakdown(c),
-            "status": c["lifecycle"]["status"],
-            "rank_delta": c["lifecycle"]["rank_delta"],
-            "seen_runs": c["lifecycle"]["seen_runs"],
-            "first_seen_at": c["lifecycle"]["first_seen_at"],
-            "published_at": c["published_at"],
-            "links": all_links[:4],
-        })
+    histories = {}
+    for board in boards:
+        sid = board["id"]
+        path = HISTORY_DIR / f"{sid}.json"
+        records = {r["id"]: r for r in read_json(path, {"items": []}).get("items", [])}
+        if not path.exists():
+            # A one-time migration; old items have no reliable native rank.
+            records.update({cid: r for (src, cid), r in legacy.items() if src == sid})
+        if board["state"] == "fresh":
+            for r in board["items"]:
+                old = records.get(r["id"], {})
+                # One specific legacy pattern: alphaXiv exclusive paper used a
+                # generic Explore URL and a repo ID. Upgrade to the verified paper
+                # URL only when the exact linked repo and title both agree.
+                if not old and sid == "alphaxiv" and r.get("github_url"):
+                    old_id = canonical_id(r["github_url"])
+                    possible = records.get(old_id, {})
+                    if (possible.get("legacy") and possible.get("title") == r["title"]
+                            and normalize_url(possible.get("url", "")) == "https://alphaxiv.org/explore"):
+                        old = records.pop(old_id)
+                        old["legacy_id"] = old_id
+                records[r["id"]] = {
+                    **{k: v for k, v in r.items() if k != "observed_at"},
+                    "first_collected_at": old.get("first_collected_at") or r["observed_at"],
+                    # Missing publication time in a later scrape must not erase a known date.
+                    "published_at": ((r.get("published_at") or old.get("published_at")) if old.get("legacy")
+                                     else (old.get("published_at") or r.get("published_at"))) or "",
+                    "last_observed_at": r["observed_at"],
+                    "original_links": old.get("original_links", []),
+                    **({"legacy_id": old["legacy_id"]} if old.get("legacy_id") else {}),
+                    "legacy": False,
+                }
+        ordered = sorted(records.values(), key=lambda r: r["id"])
+        ordered.sort(key=history_sort_key, reverse=True)
+        data = {"source": {k: board[k] for k in ("id", "group", "label", "abbr", "color", "url", "order")},
+                "generated_at": now.isoformat(), "items": ordered}
+        histories[sid] = data
+        board["history_count"] = len(ordered)
+        # Secondary cards preview recent historical entries by date. Never pad with
+        # old posts. Primary cards always show the live native order, not history.
+        if board["group"] != "primary":
+            board["preview_items"] = [r for r in ordered
+                                      if history_sort_key(r) >= now - timedelta(days=RSS_DAYS)][:LIMIT]
+    return histories
 
-    LIVE_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
-    live_payload = {
-        "generated_at": now_iso,
-        "cadence_hours": 4,
-        "run_number": run_number,
-        "source_status": source_status,
-        "items": live_items,
+
+def history_detail(source, record):
+    cid = record["id"]
+    url = f"https://arxiv.org/abs/{cid[6:]}" if cid.startswith("arxiv:") else record["url"]
+    links = [{"url": url, "label": "原文", "kind": "primary", "domain": urlparse(url).netloc}]
+    for key, label in (("discussion_url", "来源讨论"), ("github_url", "GitHub 仓库")):
+        link = record.get(key)
+        if link and not any(x["url"] == link for x in links):
+            links.append({"url": link, "label": label, "kind": "other", "domain": urlparse(link).netloc})
+    for link in record.get("original_links", []):
+        if link.get("url") and not any(x["url"] == link["url"] for x in links):
+            links.append(link)
+    return {"id": cid, "title": record["title"], "url": url, "summary": record.get("summary", ""),
+            "published_at": record.get("published_at", ""), "first_collected_at": record["first_collected_at"],
+            "sources": [{k: source[k] for k in ("id", "label", "abbr", "color")}],
+            "links": links, "placements": [{"source_id": source["id"], "label": source["label"],
+                                            "rank": record.get("rank"), "state": "history",
+                                            "observed_at": record["last_observed_at"],
+                                            "signal": record.get("signal", "")}]}
+
+
+def export_live(boards, previous, now):
+    summaries = read_json(SUMMARIES_PATH, {"summaries": {}}).get("summaries") or {}
+    items = canonical_items(boards, summaries)
+    old_queue = read_json(QUEUE_PATH, {"items": {}})
+    queue = update_queue(old_queue, boards, items, now)
+    previous_analyses = read_json(ANALYSES_PATH, {"items": []})
+    histories = update_source_history(boards, previous, old_queue, previous_analyses, summaries, now)
+    available = {it["id"]: it for it in previous_analyses.get("items", [])}
+    available.update({it["id"]: it for it in previous.get("items", [])})
+    available.update({cid: entry["item"] for cid, entry in old_queue.get("items", {}).items()})
+    available.update({cid: entry["item"] for cid, entry in queue["items"].items()})
+    available.update(items)
+    for data in histories.values():
+        for record in data["items"]:
+            if record["id"] in summaries and record["id"] not in available:
+                available[record["id"]] = history_detail(data["source"], record)
+    analyses = []
+    for cid, entry in sorted(summaries.items()):
+        item = available.get(cid) or (entry.get("item") if isinstance(entry, dict) else None)
+        if item:
+            analyses.append({**item, "zh_summary": summary_projection(entry)})
+    payload = {
+        "schema_version": 2, "generated_at": now.isoformat(), "cadence_hours": 4,
+        "run_number": int(previous.get("run_number") or 0) + 1,
+        "source_status": {b["id"]: {"ok": b["state"] == "fresh", "state": b["state"],
+                                   "count": len(b["items"]), "observed_at": b["observed_at"],
+                                   **({"error": b["error"]} if "error" in b else {})} for b in boards},
+        "boards": boards, "items": list(items.values()),
     }
-    LIVE_JSON_PATH.write_text(json.dumps(live_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return enriched
+    # Separate generated files belong solely to the refresh job.
+    write_json(QUEUE_PATH, queue)
+    for sid, data in histories.items():
+        write_json(HISTORY_DIR / f"{sid}.json", data)
+    write_json(ANALYSES_PATH, {"generated_at": now.isoformat(), "items": analyses})
+    write_json(LIVE_JSON_PATH, payload)
+    return payload
 
 
-def load_seen_ids() -> set[str]:
-    if not SEEN_PATH.exists():
-        return set()
-    try:
-        data = json.loads(SEEN_PATH.read_text(encoding="utf-8"))
-        return set((data.get("seen") or {}).keys())
-    except Exception:
-        return set()
+def load_seen_ids():
+    return set((read_json(SEEN_PATH, {"seen": {}}).get("seen") or {}).keys())
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch and meta-rank daily AI frontier candidates.")
-    parser.add_argument("--out", default="", help="Write full candidate JSON payload to this path.")
-    parser.add_argument("--live", action="store_true", help="Update data/live_state.json and docs/data/live.json (4h snapshot).")
-    parser.add_argument("--top", type=int, default=40, help="Max candidates to keep in JSON output.")
-    parser.add_argument("--include-seen", action="store_true", help="Do not filter out IDs in data/seen.json.")
+def main():
+    parser = argparse.ArgumentParser(description="Fetch independent AI/engineering source boards.")
+    parser.add_argument("--out", default="", help="Write a unique candidate list for the historical daily brief.")
+    parser.add_argument("--live", action="store_true", help="Update live boards, 48h queue and analysis archive.")
+    parser.add_argument("--top", type=int, default=60, help="Maximum unique candidates in --out (presentation order).")
+    parser.add_argument("--include-seen", action="store_true", help="Include IDs already covered by the daily brief.")
     args = parser.parse_args()
-
-    tasks = {
-        "hackernews": lambda: fetch_hacker_news(30),
-        "huggingface": lambda: fetch_hf_daily_papers(25),
-        "alphaxiv": lambda: fetch_alphaxiv(25),
-        "github_trending": lambda: fetch_github_trending(20),
-    }
-    for lab_name, rss_url in LAB_FEEDS:
-        tasks[lab_name] = lambda n=lab_name, u=rss_url: fetch_lab_rss(n, u)
-
-    raw_items: list[dict[str, Any]] = []
-    source_status: dict[str, dict[str, Any]] = {}
-
-    with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
-        future_map = {pool.submit(fn): name for name, fn in tasks.items()}
-        for fut in as_completed(future_map):
-            name = future_map[fut]
-            try:
-                res = fut.result()
-                raw_items.extend(res)
-                source_status[name] = {"ok": True, "count": len(res)}
-            except Exception as exc:
-                source_status[name] = {"ok": False, "count": 0, "error": str(exc)}
-
-    # For --live, include already-published items so the 4h live board reflects real-time reality
-    seen_ids = set() if (args.include_seen or args.live) else load_seen_ids()
-    ranked = merge_and_rank(raw_items, seen_ids)
-
+    now = datetime.now(timezone.utc)
+    previous = read_json(LIVE_JSON_PATH, {"items": []})
+    boards = collect_boards(previous, now)
     if args.live:
-        ranked = update_live_state_and_export(ranked, source_status)
-
+        if "boards" not in previous and not any(b["state"] == "fresh" for b in boards):
+            raise RuntimeError("All sources failed during initial migration; previous snapshot retained")
+        payload = export_live(boards, previous, now)
+    else:
+        payload = {"items": list(canonical_items(boards, {}).values())}
     if args.out:
-        out_ranked = merge_and_rank(raw_items, set() if args.include_seen else load_seen_ids())
-        payload = {
-            "generated_at": datetime.now(timezone.utc).isoformat(),
-            "total_raw": len(raw_items),
-            "total_merged": len(out_ranked),
-            "filtered_seen_count": 0 if args.include_seen else len(load_seen_ids()),
-            "source_status": source_status,
-            "candidates": out_ranked[: args.top],
-        }
-        Path(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    print(f"Fetched {len(raw_items)} raw items -> {len(ranked)} unique candidates.")
-    for name, st in sorted(source_status.items()):
-        mark = "OK" if st["ok"] else f"ERR ({st.get('error', '')[:80]})"
-        print(f"  - {name:16s}: {st['count']:2d} [{mark}]")
-
-    print("\nTop 12 Meta-Ranked:")
-    for idx, c in enumerate(ranked[:12], start=1):
-        srcs = ",".join(c["sources"])
-        tag = ""
-        if c.get("lifecycle"):
-            st = c["lifecycle"]["status"]
-            if st == "new":
-                tag = " [NEW]"
-            elif st == "rising":
-                tag = f" [↑{c['lifecycle']['rank_delta']}]"
-        print(f"{idx:2d}. [{c.get('live_score', c['meta_score']):.2f}]{tag} ({srcs}) {c['title']}")
+        # Preserve fields used by legacy daily-post tooling; no global score.
+        seen = set() if args.include_seen else load_seen_ids()
+        candidates = [{"canonical_id": it["id"], "primary_url": it["url"], "title": it["title"],
+                       "summary": it["summary"], "published_at": it["published_at"],
+                       "sources": [s["id"] for s in it["sources"]], "placements": it["placements"],
+                       "links": [x["url"] for x in it["links"]]}
+                      for it in payload["items"] if it["id"] not in seen
+                      and any(p["state"] == "fresh" for p in it["placements"])]
+        write_json(Path(args.out), {"generated_at": now.isoformat(), "total_merged": len(candidates),
+                                   "source_status": {b["id"]: b["state"] for b in boards},
+                                   "candidates": candidates[:args.top]})
+    for b in boards:
+        print(f"{b['label']}: {b['state']} ({len(b['items'])} entries)"
+              + (f" — {b['error']}" if b.get("error") else ""))
 
 
 if __name__ == "__main__":

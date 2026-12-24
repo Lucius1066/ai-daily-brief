@@ -1,0 +1,1127 @@
+{
+  "generated_at": "2026-12-24T08:41:58.215190+00:00",
+  "items": [
+    {
+      "id": "arxiv:2612.37438",
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "url": "https://arxiv.org/abs/2612.37438",
+      "summary": "Roll-JEPA trains robot visual representations to predict future features from expert action chunks while also predicting actions from current and future observations. In a from-scratch ViT study on LIBERO, mean success rises from 88.78% to 92.95%, while effective rank falls from 234.28 to 49.85. The comparison covers 40 tasks and one run per variant; the token remains 384-dimensional.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        },
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.37438",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.37438",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (teee000/roll-jepa)",
+          "domain": "github.com",
+          "url": "https://github.com/teee000/Roll-JEPA",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.37438",
+          "kind": "paper"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.35428",
+      "title": "INTELLECT-4: Technical Report",
+      "url": "https://arxiv.org/abs/2612.35428",
+      "summary": "INTELLECT-4 is a 284-billion-parameter model trained for long-running tool use within a co-designed agent system. Its recursive-language-model harness uses persistent Python state, tools, and delegated subtasks, while asynchronous reinforcement learning supports long rollouts. Across 14 normalized benchmark suites, it averages 54.3%, versus 48.0% for DeepSeek-V4-Flash-0731; this is a whole-system comparison across di",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.35428",
+          "kind": "primary"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.35428",
+          "kind": "paper"
+        }
+      ],
+      "published_at": "2026-12-22T18:56:49+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.38982",
+      "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+      "url": "https://arxiv.org/abs/2612.38982",
+      "summary": "Visual world models still believe in Platonic Forms. A latent state is treated as an Idea, an essence of its own (svabhāva), prior to and apart from the actions it serves. Yet we uncover a Rank--Control Paradox, where states with higher effective rank or linear probe R^2 can yield worse control, because control depends on how a state relates to action. The paradox points to Nāgārjuna, for whom nothing has an intrinsi",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        },
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38982",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38982",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (thrillcrazyer/sunyawm)",
+          "domain": "github.com",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.38982",
+          "kind": "paper"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://micjm.com/blog/opus-5.6-most-condescending",
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "micjm.com",
+          "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51030873",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-23T23:53:32+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "sources": [
+        {
+          "id": "openai",
+          "abbr": "OA",
+          "label": "OpenAI",
+          "color": "#10a37f"
+        },
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "openai.com",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51032133",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.39740",
+      "title": "ALBUM: Asset Localization By Unified Matching",
+      "url": "https://arxiv.org/abs/2612.39740",
+      "summary": "ALBUM turns image-based room reconstructions into reusable object assets by matching a point-selected object across multiple views to a supplied asset library, then predicting the selected asset’s placement. Its shared representation supports both candidate matching and placement in a single forward pass. On 824 unseen-asset targets, exact-asset Top-1 reaches 72.21%, within the tested benchmark domains and candidate ",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        },
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39740",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39740",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (inception3d/album)",
+          "domain": "github.com",
+          "url": "https://github.com/Inception3D/ALBUM",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.39740",
+          "kind": "paper"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://eieio.games/shellvetica",
+      "title": "Shellvetica",
+      "url": "https://eieio.games/shellvetica/",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "eieio.games",
+          "url": "https://eieio.games/shellvetica/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51025885",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-23T17:13:48+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://fermionresearch.com/research/neutrino-2",
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "fermionresearch.com",
+          "url": "https://www.fermionresearch.com/research/neutrino-2/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51033885",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-24T06:01:58+00:00",
+      "first_seen_at": "2026-12-24T08:27:00.150895+00:00"
+    },
+    {
+      "id": "arxiv:2612.35454",
+      "title": "Martel: A Persistent 3D World Generator",
+      "url": "https://arxiv.org/abs/2612.35454",
+      "summary": "Martel generates a shared 3D scene from an image, rather than generating separate views. It builds an 80 m layout and refines it with overlapping 10 m blocks, representing geometry and appearance as Gaussian splats or a textured mesh. Its examples show plausible larger worlds and map-conditioned edits, but unseen content is not verified against ground truth.",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.35454",
+          "kind": "primary"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.35454",
+          "kind": "paper"
+        }
+      ],
+      "published_at": "2026-12-21T18:45:22+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.38632",
+      "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+      "url": "https://arxiv.org/abs/2612.38632",
+      "summary": "A single pose-and-geometry-pretrained latent scene memory, Memor, can be queried by task-specific decoders to perform 3D reconstruction, tracking, language grounding, navigation, and view synthesis, improving with scale.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38632",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38632",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (facebookresearch/memor)",
+          "domain": "github.com",
+          "url": "https://github.com/facebookresearch/memor",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "gh:shash42/decision-assistants",
+      "title": "Decision Assistants",
+      "url": "https://www.alphaxiv.org/explore",
+      "summary": "The authors train a decision assistant to forecast possible consequences in natural language, then use Reader Outcome Rewards to score forecasts by whether a separate reader can answer hidden questions about observed outcomes. On held-out cases, post-trained Inkling 2 Small matches or beats named frontier models at about 50× lower per-query cost; this measures predictions, not improved human decisions.",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/explore",
+          "kind": "primary"
+        },
+        {
+          "label": "GitHub 仓库 (shash42/decision-assistants)",
+          "domain": "github.com",
+          "url": "https://github.com/shash42/decision-assistants",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.39200",
+      "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+      "url": "https://arxiv.org/abs/2612.39200",
+      "summary": "AGI holds the promise of freeing people from the burden of work. Working agents offer a path toward that goal, but real work demands more than interpreting a single input or generating a fluent response. Agents must reconcile multiple materials, carry decisions across stages, and produce structured deliverables that satisfy professional requirements. We introduce See2Work, a benchmark of 120 visual working tasks acro",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39200",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39200",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (costaliya/see2work)",
+          "domain": "github.com",
+          "url": "https://github.com/CostaliyA/See2Work",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://devin.ai/blog/neon-vs-opus",
+      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "devin.ai",
+          "url": "https://devin.ai/blog/neon-vs-opus",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51030851",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-23T23:51:07+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://adriankrebs.ch/hn-lab-sentiment",
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "adriankrebs.ch",
+          "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51026332",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-23T17:46:50+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "gh:pydantic/pydantic",
+      "title": "pydantic/pydantic",
+      "url": "https://github.com/pydantic/pydantic",
+      "summary": "Data validation using Python type hints",
+      "sources": [
+        {
+          "id": "github",
+          "abbr": "GH",
+          "label": "GitHub",
+          "color": "#24292f"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "github.com",
+          "url": "https://github.com/pydantic/pydantic",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-24",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.38446",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "url": "https://arxiv.org/abs/2612.38446",
+      "summary": "A robot-use agent achieves fast, text-free control by having a decision model answer eight multiple-choice questions about the next arm keyframe in one forward pass, with training via supervised learning and robot-use reinforcement learning.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38446",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38446",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (aigeeksgroup/jevbot)",
+          "domain": "github.com",
+          "url": "https://github.com/AIGeeksGroup/JevBot",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.39604",
+      "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+      "url": "https://arxiv.org/abs/2612.39604",
+      "summary": "A two-loop agent workflow edits videos by reconstructing them as executable 3D scene code, enabling instruction-guided changes with geometric and physical consistency and no video-editing training.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39604",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39604",
+          "kind": "paper"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.34004",
+      "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+      "url": "https://arxiv.org/abs/2612.34004",
+      "summary": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). Emb",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.34004",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.34004",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (meituan-longcat/embodigrade)",
+          "domain": "github.com",
+          "url": "https://github.com/meituan-longcat/EmbodiGrade",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:41:58.215190+00:00"
+    },
+    {
+      "id": "gh:mlflow/mlflow",
+      "title": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "summary": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "sources": [
+        {
+          "id": "github",
+          "abbr": "GH",
+          "label": "GitHub",
+          "color": "#24292f"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "github.com",
+          "url": "https://github.com/mlflow/mlflow",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-24",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://vectorware.com/blog/beating-cuda-with-ordinary-rust",
+      "title": "Beating optimized CUDA with ordinary Rust",
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "vectorware.com",
+          "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51025260",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-23T16:29:20+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://pagedout.institute/download/PagedOut_010.pdf",
+      "title": "Paged Out Issue #10 [pdf]",
+      "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "pagedout.institute",
+          "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51028780",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-23T20:57:30+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://openai.com/index/animating-worlds",
+      "title": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds",
+      "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "sources": [
+        {
+          "id": "openai",
+          "abbr": "OA",
+          "label": "OpenAI",
+          "color": "#10a37f"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "openai.com",
+          "url": "https://openai.com/index/animating-worlds",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.38337",
+      "title": "KDA: Kernel Design Agents",
+      "url": "https://arxiv.org/abs/2612.38337",
+      "summary": "KDA turns serving workloads into bounded tasks for coding agents, then independently evaluates candidate GPU kernels before integration. Its workflow combines task contracts, shared infrastructure, automated handoffs, and reusable hardware and profiling skills. On NVIDIA B300, GLM-5.3 mean time per output token fell from 7.57 ms to 5.33 ms, a reported 1.42× speedup in the stated AgentX request replay setup.",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38337",
+          "kind": "primary"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.38337",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (nvlabs/kda)",
+          "domain": "github.com",
+          "url": "https://github.com/NVlabs/kda",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-23T05:03:04+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "gh:apache/kafka",
+      "title": "apache/kafka",
+      "url": "https://github.com/apache/kafka",
+      "summary": "Apache Kafka - A distributed event streaming platform",
+      "sources": [
+        {
+          "id": "github",
+          "abbr": "GH",
+          "label": "GitHub",
+          "color": "#24292f"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "github.com",
+          "url": "https://github.com/apache/kafka",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-24",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.38570",
+      "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+      "url": "https://arxiv.org/abs/2612.38570",
+      "summary": "MemAP represents an LLM agent's control policy as executable programs whose state is updated by interaction feedback, allowing memory to compute action values, enforce admissibility, and guide exploration for improved web-agent success and transfer.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38570",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38570",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (memoryasprogram/memap-code)",
+          "domain": "github.com",
+          "url": "https://github.com/MemoryAsProgram/MemAP-code",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.37079",
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "url": "https://arxiv.org/abs/2612.37079",
+      "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.37079",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.37079",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (ky-ji/oneflow)",
+          "domain": "github.com",
+          "url": "https://github.com/ky-ji/OneFlow",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-21T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "gh:n8n-io/n8n",
+      "title": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "summary": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "sources": [
+        {
+          "id": "github",
+          "abbr": "GH",
+          "label": "GitHub",
+          "color": "#24292f"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "github.com",
+          "url": "https://github.com/n8n-io/n8n",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-24",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "gh:golang/go",
+      "title": "golang/go",
+      "url": "https://github.com/golang/go",
+      "summary": "The Go programming language",
+      "sources": [
+        {
+          "id": "github",
+          "abbr": "GH",
+          "label": "GitHub",
+          "color": "#24292f"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "github.com",
+          "url": "https://github.com/golang/go",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-24",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+      "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "jamanetwork.com",
+          "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51029028",
+          "kind": "discussion"
+        }
+      ],
+      "published_at": "2026-12-23T21:18:15+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.39322",
+      "title": "What Attention Attends to in Hyperbolic PDE Operator Learning with PITT",
+      "url": "https://arxiv.org/abs/2612.39322",
+      "summary": "Intervening on attention in a lightweight grid-token Physics-Informed Token Transformer reveals characteristic-line backtracking on Burgers and variable-coefficient advection, but the effect is bounded, scenario-dependent, and does not improve accuracy over a parameter-matched convolution.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39322",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39322",
+          "kind": "paper"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:41:58.215190+00:00"
+    },
+    {
+      "id": "gh:sveltejs/svelte",
+      "title": "sveltejs/svelte",
+      "url": "https://github.com/sveltejs/svelte",
+      "summary": "web development for the rest of us",
+      "sources": [
+        {
+          "id": "github",
+          "abbr": "GH",
+          "label": "GitHub",
+          "color": "#24292f"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "github.com",
+          "url": "https://github.com/sveltejs/svelte",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-24",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "gh:vllm-project/vllm",
+      "title": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "summary": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "sources": [
+        {
+          "id": "github",
+          "abbr": "GH",
+          "label": "GitHub",
+          "color": "#24292f"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "github.com",
+          "url": "https://github.com/vllm-project/vllm",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-24",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.38455",
+      "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+      "url": "https://arxiv.org/abs/2612.38455",
+      "summary": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel primitives that amplify minor cross-view depth errors into double surfaces, floaters, and out-of-memory failures, whereas dense self-attention in la",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38455",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38455",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (ziplab/zpressor)",
+          "domain": "github.com",
+          "url": "https://github.com/ziplab/ZPressor",
+          "kind": "repo"
+        }
+      ],
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "arxiv:2612.35478",
+      "title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+      "url": "https://arxiv.org/abs/2612.35478",
+      "summary": "Deep 3D models provide remarkable global robustness, but direct regression acts as an information bottleneck that discards sub-pixel geometric constraints. Conversely, classical optimization achieves sub-pixel precision but fails to scale to dense correspondences and relies on heuristic, discrete track building. We present DMap, a framework that bridges frozen foundation representations with efficient dense optimizat",
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        },
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.35478",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.35478",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (cvg/dmap)",
+          "domain": "github.com",
+          "url": "https://github.com/cvg/dmap",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.35478",
+          "kind": "paper"
+        }
+      ],
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    },
+    {
+      "id": "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "sources": [
+        {
+          "id": "deepmind",
+          "abbr": "DM",
+          "label": "DeepMind",
+          "color": "#4285f4"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "deepmind.google",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "kind": "primary"
+        }
+      ],
+      "published_at": "2026-12-22T14:02:46+00:00",
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00"
+    }
+  ]
+}
