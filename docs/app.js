@@ -3,12 +3,14 @@
     data: null,
     live: null,
     analyses: [],
+    historyRecord: null,
+    historyBack: "",
     savedLive: loadJSON("adb_saved_live", {}),
     nav: "all",
     category: "",
     source: "",
     date: "",
-    sort: "latest",
+    sort: "live",
     search: "",
     bookmarks: loadJSON("adb_bookmarks", []),
     notes: loadJSON("adb_notes", {}),
@@ -64,6 +66,7 @@
 
   function formatFullTime(isoStr) {
     if (!isoStr) return "-";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr;
     const d = new Date(isoStr);
     if (Number.isNaN(d.getTime())) return isoStr;
     return d.toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -80,14 +83,6 @@
     if (diffHr >= 1 && diffHr < 24) return `${Math.round(diffHr)}小时前`;
     const d = new Date(t);
     return `${d.getMonth() + 1}月${d.getDate()}日`;
-  }
-
-  function heatClass(score) {
-    const n = Number(score);
-    if (Number.isNaN(n)) return "heat-num-low";
-    if (n >= 72) return "heat-num-high";
-    if (n >= 60) return "heat-num-mid";
-    return "heat-num-low";
   }
 
   function domainFromUrl(url) {
@@ -136,6 +131,7 @@
 
   function allLiveItems() {
     const items = new Map(Object.values(state.savedLive).map((it) => [it.id, it]));
+    if (state.historyRecord) items.set(state.historyRecord.id, state.historyRecord);
     for (const it of state.analyses) items.set(it.id, it);
     for (const it of (state.live && state.live.items) || []) items.set(it.id, it);
     return [...items.values()];
@@ -176,6 +172,12 @@
   }
 
   function initHeaderControls() {
+    const homeLink = document.querySelector(".site-title");
+    if (homeLink) homeLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.sort = "live"; state.nav = "all"; state.category = ""; state.date = ""; state.source = "";
+      goHome();
+    });
     const layout = document.getElementById("d-layout");
     document.getElementById("sidebar-toggle").addEventListener("click", () => {
       if (window.innerWidth <= 980) {
@@ -194,7 +196,8 @@
 
     searchInput.addEventListener("input", (e) => {
       state.search = e.target.value;
-      if (location.hash.startsWith("#/topic/") || location.hash.startsWith("#/live/")) location.hash = "#/";
+      if (location.hash.startsWith("#/source/")) render();
+      else if (location.hash.startsWith("#/topic/") || location.hash.startsWith("#/live/") || location.hash.startsWith("#/entry/")) location.hash = "#/";
       else renderList();
     });
 
@@ -317,19 +320,159 @@
       list = list.filter((t) => `${t.title} ${t.excerpt} ${(t.tags || []).join(" ")} ${t.raw_markdown || ""}`.toLowerCase().includes(q));
     }
 
-    if (state.sort === "top") {
-      list.sort((a, b) => (b.heat_index || 0) - (a.heat_index || 0) || (b.source_count || 0) - (a.source_count || 0));
-    } else if (state.sort === "consensus") {
-      list = list.filter((t) => t.category === "consensus" || (t.source_count >= 2 && !t.pinned));
-      list.sort((a, b) => (b.source_count || 0) - (a.source_count || 0));
-    } else {
-      list.sort((a, b) => {
-        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-        if (a.date !== b.date) return b.date.localeCompare(a.date);
-        return (a.rank || 0) - (b.rank || 0);
-      });
-    }
+    list.sort((a, b) => {
+      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+      if (a.date !== b.date) return b.date.localeCompare(a.date);
+      return (a.rank || 0) - (b.rank || 0);
+    });
     return list;
+  }
+
+  function renderSourceBoards() {
+    const live = state.live;
+    if (!live || !Array.isArray(live.boards)) {
+      return '<div class="empty-msg">等待新版来源榜首次成功刷新（每 4 小时）。旧综合排名不会被当作各来源榜位；已分析与历史日刊仍可查看。</div>';
+    }
+    const details = new Map(allLiveItems().map((it) => [it.id, it]));
+    const q = state.search.trim().toLowerCase();
+    const groups = [
+      ["primary", "主榜"],
+      ["safety", "AI 安全"],
+      ["models", "开源模型与研究社区"],
+      ["engineering", "工程"],
+      ["official", "官方与研究机构"],
+    ];
+    const card = (board) => {
+      const stale = board.state === "stale";
+      const fresh = board.state === "fresh";
+      const label = fresh ? "已更新" : stale ? "旧数据" : board.state === "disabled" ? "暂未接入" : "不可用";
+      const primary = board.group === "primary";
+      const shown = primary ? (fresh ? board.items : []) : (board.preview_items || board.items);
+      const rows = shown.slice(0, 5).filter((r) => {
+        const item = details.get(r.id) || {};
+        return !q || [r.title, item.summary, JSON.stringify(item.zh_summary || {})].join(" ").toLowerCase().includes(q);
+      }).map((r) => {
+        const item = details.get(r.id) || {};
+        const date = r.published_at || r.first_collected_at;
+        const meta = [primary ? r.signal : "", date ? (r.published_at ? "" : "收录 ") + formatCompactDateTime(date) : ""].filter(Boolean).join(" · ");
+        return `<li class="source-board-row">
+          <span class="source-rank">${primary ? esc(r.rank) : "·"}</span>
+          <div class="source-row-body">
+            <a class="source-row-title ${state.visited.includes(r.id) ? "visited" : ""}" href="#/entry/${encodeURIComponent(board.id)}/${encodeURIComponent(r.id)}">${esc(r.title)}</a>
+            ${item.zh_summary ? '<span class="source-zh" title="含中文分析">中</span>' : ""}
+            ${meta ? `<span class="source-row-meta">${esc(meta)}</span>` : ""}
+          </div>
+          <a class="source-direct" href="${esc(r.discussion_url || r.url)}" target="_blank" rel="noopener" title="打开来源">↗</a>
+        </li>`;
+      }).join("");
+      return `<article class="source-board ${board.group === "primary" ? "primary-board" : ""}">
+        <header class="source-board-header">
+          <a class="source-board-name" href="#/source/${encodeURIComponent(board.id)}">${esc(board.label)} <span class="source-history-count">${board.history_count == null ? "" : board.history_count + " 条"}</span></a>
+          <span class="source-status source-status-${esc(board.state)}">${label}</span>
+        </header>
+        <p class="source-board-subtitle">${primary ? esc(board.order) : "最近收录"}${board.observed_at ? " · " + esc(formatFullTime(board.observed_at)) : ""} <a href="${esc(board.url)}" target="_blank" rel="noopener">源站 ↗</a></p>
+        ${board.error ? `<p class="source-board-error">${esc(board.error)}${board.notice_url ? ` <a href="${esc(board.notice_url)}" target="_blank" rel="noopener">说明</a>` : ""}</p>` : ""}
+        ${rows ? `<ol class="source-board-list">${rows}</ol>` : `<p class="source-board-empty">${fresh ? (q ? "没有匹配条目" : "暂无新条目") : "暂无当前数据"}</p>`}
+        <a class="source-history-link" href="#/source/${encodeURIComponent(board.id)}">查看全部收录历史 →</a>
+      </article>`;
+    };
+    return `<div class="source-home-meta">每 4 小时更新 · 最近检查 ${esc(formatFullTime(live.generated_at))} · 主榜各自 Top 5 · 次榜最近收录 · 点击来源查看完整历史</div>
+      ${groups.map(([group, label]) => {
+        const boards = live.boards.filter((b) => b.group === group);
+        if (!boards.length) return "";
+        return `<section class="source-group ${group === "primary" ? "source-group-primary" : ""}">
+          <h2>${label}</h2><div class="source-board-grid">${boards.map(card).join("")}</div>
+        </section>`;
+      }).join("")}`;
+  }
+
+  const sourceHistoryCache = new Map();
+
+  async function loadSourceHistory(sid) {
+    if (!/^[a-z_]+$/.test(sid)) throw new Error("无效来源");
+    if (!sourceHistoryCache.has(sid)) {
+      const response = await fetch("data/source-history/" + sid + ".json?t=" + Date.now());
+      if (!response.ok) throw new Error("该来源历史尚未生成");
+      const data = await response.json();
+      if (!data.source || data.source.id !== sid || !Array.isArray(data.items)) throw new Error("历史数据格式有误");
+      sourceHistoryCache.set(sid, data);
+    }
+    return sourceHistoryCache.get(sid);
+  }
+
+  function sourceHistoryHtml(data, requestedPage) {
+    const q = state.search.trim().toLowerCase();
+    const details = new Map(allLiveItems().map((it) => [it.id, it]));
+    const items = data.items.filter((r) => !q || [r.title, r.summary,
+      JSON.stringify(details.get(r.id)?.zh_summary || {})].join(" ").toLowerCase().includes(q));
+    const pageSize = 25;
+    const pages = Math.max(1, Math.ceil(items.length / pageSize));
+    const page = Math.min(Math.max(1, requestedPage || 1), pages);
+    const root = "#/source/" + encodeURIComponent(data.source.id);
+    const rows = items.slice((page - 1) * pageSize, page * pageSize).map((r) => {
+      const date = r.published_at || r.first_collected_at;
+      const item = details.get(r.id);
+      return `<article class="source-history-row">
+        <a class="source-row-title" href="#/entry/${encodeURIComponent(data.source.id)}/${encodeURIComponent(r.id)}">${esc(r.title)}</a>
+        <div class="source-row-meta">${r.published_at ? "原始发布时间" : "首次收录"} ${esc(formatFullTime(date))}
+          ${r.legacy ? " · 旧快照迁入" : ""}${item?.zh_summary ? " · 含中文分析" : ""}</div>
+      </article>`;
+    }).join("");
+    return `<div class="source-history-heading">
+      <a href="#/">← 来源榜</a>
+      <h1>${esc(data.source.label)}</h1>
+      <a href="${esc(data.source.url)}" target="_blank" rel="noopener">打开源站 ↗</a>
+      <p class="source-home-meta">共 ${data.items.length} 条收录记录${q ? " · 匹配 " + items.length + " 条" : ""} · 按原始发布时间倒序，缺失时使用首次收录；非实时排名</p>
+      </div><div class="source-history-list">${rows || '<div class="empty-msg">暂无匹配历史</div>'}</div>
+      <div class="source-history-pagination">${page > 1 ? `<a href="${root}/${page - 1}">上一页</a>` : "<span></span>"}
+        <span>第 ${page} / ${pages} 页</span>
+        ${page < pages ? `<a href="${root}/${page + 1}">下一页</a>` : "<span></span>"}</div>`;
+  }
+
+  function historyRecordDetail(source, row) {
+    const url = row.id.startsWith("arxiv:") ? "https://arxiv.org/abs/" + row.id.slice(6) : row.url;
+    const links = [
+      {url, label: "原文"},
+      {url: row.discussion_url, label: "来源讨论"},
+      {url: row.github_url, label: "GitHub 仓库"},
+      ...(row.original_links || []),
+    ].filter((l, i, all) => l.url && all.findIndex((x) => x.url === l.url) === i);
+    return {
+      ...row, url, sources: [source], links,
+      placements: [{label: source.label, rank: row.rank, state: "history",
+        observed_at: row.last_observed_at, signal: row.signal}],
+    };
+  }
+
+  async function renderSourceHistory(sid, page, hash) {
+    const outlet = document.getElementById("main-outlet");
+    outlet.innerHTML = '<div class="empty-msg">加载来源历史…</div>';
+    try {
+      const data = await loadSourceHistory(sid);
+      if (hash !== location.hash) return;
+      state.historyBack = hash;
+      outlet.innerHTML = sourceHistoryHtml(data, page);
+    } catch (error) {
+      if (hash === location.hash) outlet.innerHTML = `<div class="empty-msg">${esc(error.message)} · <a href="#/">返回来源榜</a></div>`;
+    }
+  }
+
+  async function renderSourceEntry(sid, cid, hash) {
+    if (!state.historyBack.startsWith("#/source/" + sid + "/")) state.historyBack = "#/source/" + sid;
+    const existing = allLiveItems().find((it) => it.id === cid);
+    if (existing) { renderLiveDetail(cid); return; }
+    const outlet = document.getElementById("main-outlet");
+    outlet.innerHTML = '<div class="empty-msg">读取历史条目…</div>';
+    try {
+      const data = await loadSourceHistory(sid);
+      if (hash !== location.hash) return;
+      const record = data.items.find((r) => r.id === cid);
+      if (!record) throw new Error("本来源未收录该条目");
+      state.historyRecord = historyRecordDetail(data.source, record);
+      renderLiveDetail(cid);
+    } catch (error) {
+      if (hash === location.hash) outlet.innerHTML = `<div class="empty-msg">${esc(error.message)} · <a href="#/source/${encodeURIComponent(sid)}">返回来源历史</a></div>`;
+    }
   }
 
   function renderList() {
@@ -354,9 +497,6 @@
       .map((t) => {
         const cat = catMap[t.category] || { name: t.category, color: "#919191" };
         const visited = state.visited.includes(t.id) ? "visited" : "";
-        const heatDisplay = t.pinned ? "—" : String(t.heat_index != null ? t.heat_index : (t.heat || "—"));
-        const hClass = t.pinned ? "heat-num-low" : heatClass(t.heat_index);
-        const heatTip = t.signal_text ? t.signal_text.replace(/`/g, "") : `综合热度 ${heatDisplay}/100`;
         const avatars = (t.sources || [])
           .map((s) => `<span class="d-avatar" style="background:${esc(s.color)}" title="${esc(s.label)}">${esc(s.abbr)}</span>`)
           .join("");
@@ -382,8 +522,6 @@
               ${t.pinned && t.excerpt ? `<p class="pinned-excerpt">${esc(t.excerpt)}</p>` : ""}
             </td>
             <td class="posters"><div class="avatar-row">${avatars}</div></td>
-            <td class="num" title="${esc(heatTip)}"><span class="${hClass}">${esc(heatDisplay)}</span></td>
-            <td class="num col-sources">${t.source_count || 1}</td>
             <td class="num">${esc(shortDate(t.date))}</td>
           </tr>`;
       })
@@ -393,102 +531,28 @@
     const navHtml = `
       <div class="navigation-container">
         ${showFilters && state.sort !== "live" && state.sort !== "archive" ? `<select id="cat-select" class="d-select" aria-label="板块筛选">${catOptions}</select>` : ""}
-        ${showFilters ? `<select id="src-select" class="d-select" aria-label="来源筛选">${srcOptions}</select>` : ""}
+        ${showFilters && state.sort !== "live" ? `<select id="src-select" class="d-select" aria-label="来源筛选">${srcOptions}</select>` : ""}
         <div class="nav-tabs">
-          <button class="nav-tab ${state.sort === "latest" ? "active" : ""}" data-sort="latest">最新</button>
-          <button class="nav-tab ${state.sort === "live" ? "active" : ""}" data-sort="live">实时</button>
+          <button class="nav-tab ${state.sort === "live" ? "active" : ""}" data-sort="live">来源榜</button>
+          <button class="nav-tab ${state.sort === "latest" ? "active" : ""}" data-sort="latest">历史日刊</button>
           <button class="nav-tab ${state.sort === "archive" ? "active" : ""}" data-sort="archive">已分析</button>
-          <button class="nav-tab ${state.sort === "top" ? "active" : ""}" data-sort="top">热门</button>
-          <button class="nav-tab ${state.sort === "consensus" ? "active" : ""}" data-sort="consensus">跨榜</button>
           <button class="nav-tab ${state.sort === "categories" ? "active" : ""}" data-sort="categories">板块</button>
         </div>
       </div>`;
 
-    if (state.sort === "live" || state.sort === "archive") {
-      const isArchive = state.sort === "archive";
-      const liveData = state.live;
-      let liveItems = isArchive
-        ? allLiveItems().filter((it) => it.zh_summary).sort((a, b) =>
-            String(b.zh_summary.updated_at || "").localeCompare(String(a.zh_summary.updated_at || "")))
-        : liveData && Array.isArray(liveData.items) ? [...liveData.items] : [];
-      if (state.source) {
-        liveItems = liveItems.filter((it) => (it.sources || []).some((s) => s.id === state.source));
-      }
-      if (state.search.trim()) {
-        const q = state.search.trim().toLowerCase();
-        liveItems = liveItems.filter((it) => [it.title, it.summary, JSON.stringify(it.zh_summary || {})].join(" ").toLowerCase().includes(q));
-      }
-
-      const statuses = (liveData && liveData.source_status) || {};
-      const totalSrc = Object.keys(statuses).length;
-      const okSrc = Object.values(statuses).filter((x) => x && x.ok).length;
-
-      const liveRows = liveItems
-        .map((it) => {
-          const visited = state.visited.includes(it.id) ? "visited" : "";
-          const badge =
-            !isArchive && it.status === "new"
-              ? '<span class="badge-velocity is-new">NEW</span>'
-              : !isArchive && it.status === "rising" && it.rank_delta > 0
-                ? `<span class="badge-velocity is-rising">↑${it.rank_delta}</span>`
-                : "";
-          const avatars = (it.sources || [])
-            .map((s) => `<span class="d-avatar" style="background:${esc(s.color)}" title="${esc(s.label)}">${esc(s.abbr)}</span>`)
-            .join("");
-          const srcLabels = (it.sources || []).map((s) => `<span class="discourse-tag">${esc(s.label)}</span>`).join("");
-          const zhTag = it.zh_summary ? '<span class="discourse-tag">含中文分析</span>' : "";
-          const seenTag = it.first_seen_at ? `<span class="discourse-tag">发现 ${esc(formatFullTime(it.first_seen_at))}</span>` : "";
-          const heatVal = it.heat_index != null ? it.heat_index : "—";
-          const hClass = heatClass(it.heat_index);
-          const hd = it.heat_detail || {};
-          const decayHint = hd.decay_factor != null ? `基础 ${hd.base} × 衰减 ${hd.decay_factor} (半衰期 ${hd.half_life_h}h)` : "";
-          const breakdownTip = [decayHint, ...(it.signal_breakdown || [])].filter(Boolean).join(" | ");
-          const pubDisplay = formatCompactDateTime(it.published_at || it.first_seen_at);
-          const timeTip = `最早发布: ${formatFullTime(it.published_at)} | 首次发现: ${formatFullTime(it.first_seen_at)}`;
-
-          return `
-            <tr class="topic-list-item">
-              <td class="main-link">
-                <div class="link-top-line">
-                  ${badge}<a class="topic-title ${visited}" href="#/live/${encodeURIComponent(it.id)}">${esc(it.title)}</a>
-                </div>
-                <div class="link-bottom-line">
-                  ${srcLabels}
-                  ${seenTag}
-                  ${zhTag}
-                </div>
-              </td>
-              <td class="posters"><div class="avatar-row">${avatars}</div></td>
-              <td class="num" title="${esc(breakdownTip)}"><span class="${hClass}">${esc(heatVal)}</span></td>
-              <td class="num col-sources">${it.source_count || 1}</td>
-              <td class="num" title="${esc(timeTip)}">${esc(pubDisplay)}</td>
-            </tr>`;
-        })
-        .join("");
-
-      outlet.innerHTML = `
-        ${navHtml}
-        ${isArchive ? '<div class="live-meta-bar">已核实中文分析归档 · 所列热度为最近一次观测值</div>' : `        <div class="live-meta-bar">
-          <span><span class="live-dot"></span>每 ${liveData ? liveData.cadence_hours || 4 : 4} 小时自动刷新 · 上次更新 ${esc(formatFullTime(liveData && liveData.generated_at))}</span>
-          <span>信源健康 ${okSrc}/${totalSrc} · 热度已归一化 (0–100)</span>
-        </div>`}
-        ${
-          liveItems.length
-            ? `<table class="topic-list">
-                <thead>
-                  <tr>
-                    <th>${isArchive ? "已分析条目（点进看原文和局限）" : "实时候选（点进看分析与引用卡片）"}</th>
-                    <th class="posters"></th>
-                    <th class="num" title="统一 0–100 跨榜归一化热度指数">热度</th>
-                    <th class="num col-sources">榜数</th>
-                    <th class="num" title="追溯到的最早真实发布时间，悬停可见首次发现时间">发布时间</th>
-                  </tr>
-                </thead>
-                <tbody>${liveRows}</tbody>
-              </table>`
-            : `<div class="empty-msg">暂无实时数据</div>`
-        }
-      `;
+    if (state.sort === "live") {
+      outlet.innerHTML = navHtml + renderSourceBoards();
+    } else if (state.sort === "archive") {
+      const q = state.search.trim().toLowerCase();
+      const archived = allLiveItems().filter((it) => it.zh_summary
+        && (!state.source || (it.sources || []).some((src) => src.id === state.source))
+        && (!q || [it.title, it.summary, JSON.stringify(it.zh_summary)].join(" ").toLowerCase().includes(q)))
+        .sort((a, b) => String(b.zh_summary.updated_at || "").localeCompare(String(a.zh_summary.updated_at || "")));
+      outlet.innerHTML = navHtml + '<div class="source-home-meta">已核实中文分析 · 滑出来源榜后仍保留</div>'
+        + (archived.length ? `<div class="source-archive">${archived.map((it) =>
+          `<article class="archive-row"><a class="topic-title" href="#/live/${encodeURIComponent(it.id)}">${esc(it.title)}</a>
+            <p>${esc(it.zh_summary.tldr || "")}</p></article>`).join("")}</div>`
+          : '<div class="empty-msg">暂无匹配的已分析条目</div>');
     } else if (state.sort === "categories") {
       const catRows = state.data.categories
         .map((c) => {
@@ -519,7 +583,6 @@
                     <span class="cat-box" style="background:${esc(cat.color)}"></span>
                     ${esc(cat.name)}
                   </span>
-                  <span class="discourse-tag">热度 ${esc(t.pinned ? "总览" : (t.heat_index != null ? t.heat_index : (t.heat || "—")))}</span>
                 </div>
               </div>
             </div>`;
@@ -553,8 +616,6 @@
                   <tr>
                     <th>话题</th>
                     <th class="posters"></th>
-                    <th class="num">热度</th>
-                    <th class="num col-sources">榜数</th>
                     <th class="num">动态</th>
                   </tr>
                 </thead>
@@ -583,7 +644,10 @@
     outlet.querySelectorAll("[data-sort]").forEach((btn) => {
       btn.onclick = () => {
         state.sort = btn.dataset.sort;
-        if (state.sort === "live" || state.sort === "archive") state.nav = "all";
+        state.nav = "all";
+        state.category = "";
+        state.date = "";
+        state.source = "";
         renderSidebar();
         renderList();
       };
@@ -741,6 +805,7 @@
 
     outlet.querySelector("[data-cat-jump]").onclick = () => {
       state.category = topic.category;
+      state.sort = "latest";
       goHome();
     };
 
@@ -798,19 +863,16 @@
     } else {
       zhBlock = `
         <h4>AI 中文摘要分析</h4>
-        <div class="llm-pending-note">中文深度摘要暂为空（方案 2：预留给 Dot 定时巡检或后续 LLM 流程按 <code>${esc(item.id)}</code> 回填至 <code>data/summaries.json</code>）。</div>
+        <div class="llm-pending-note">中文分析待核实。可先阅读原文。</div>
         ${item.summary ? `<h4>原始摘要</h4><p>${esc(item.summary)}</p>` : ""}
       `;
     }
 
-    const hd = item.heat_detail || {};
-    const decayLine =
-      hd.decay_factor != null
-        ? `<li>热度计算：基础分 <strong>${esc(hd.base)}</strong> × 时间衰减 <strong>${esc(hd.decay_factor)}</strong>（渠道混合半衰期 ${esc(hd.half_life_h)}h，有效经过 ${esc(hd.effective_age_h)}h${hd.fatigue ? `，霸屏疲劳 -${esc(hd.fatigue)}` : ""}）= <strong>${esc(item.heat_index)}</strong></li>`
-        : "";
-    const breakdownHtml =
-      (item.signal_breakdown || []).map((line) => `<li>${esc(line)}</li>`).join("") + decayLine;
-
+    const breakdownHtml = (item.placements || []).map((p) =>
+      `<li>${esc(p.label)}${p.rank == null ? "" : " #" + esc(p.rank)} ${esc(p.signal || "")} · ${esc(formatFullTime(p.observed_at))}${p.state === "stale" ? "（旧数据）" : ""}</li>`
+    ).join("") || (item.signal_breakdown || []).map((line) => `<li>${esc(line)}</li>`).join("");
+    const sharedAlignment = (item.sources || []).some((s) => s.id === "lesswrong")
+      && (item.sources || []).some((s) => s.id === "alignmentforum");
     const links = item.links || [{ label: "原文链接", domain: item.domain, url: item.url, kind: "primary" }];
     const oneboxesHtml = links
       .map((lk, idx) =>
@@ -819,7 +881,7 @@
           domain: lk.domain,
           title: idx === 0 ? item.title : lk.label,
           description: idx === 0 ? item.summary : "",
-          meta: idx === 0 ? (item.signal_breakdown || []).join(" · ") : lk.url,
+          meta: idx === 0 ? "" : lk.url,
         })
       )
       .join("");
@@ -843,24 +905,15 @@
       )
       .join("");
 
-    const neighbors = liveItems
-      .slice(0, 12)
-      .map(
-        (it) =>
-          `<a class="timeline-item ${it.id === item.id ? "current" : ""}" href="#/live/${encodeURIComponent(it.id)}">[${esc(it.heat_index)}] ${esc(it.title)}</a>`
-      )
-      .join("");
-
     outlet.innerHTML = `
       <div class="topic-header">
         <h1>${esc(item.title)}</h1>
         <div class="link-bottom-line">
           <span class="badge-category">
             <span class="cat-box" style="background:${esc(mainSrc.color)}"></span>
-            ${isCurrent ? "实时热榜" : "历史条目（非实时排名）"}
+            ${isCurrent ? "来源榜条目" : "历史条目"}
           </span>
           ${(item.sources || []).map((s) => `<span class="discourse-tag">${esc(s.label)}</span>`).join("")}
-          <span class="discourse-tag">热度指数 ${esc(item.heat_index)} / 100</span>
         </div>
       </div>
 
@@ -874,18 +927,17 @@
                   <span class="post-author">${esc(mainSrc.label)}</span>
                   <span>${(item.sources || []).map((s) => esc(s.label)).join(" · ")}</span>
                 </div>
-                <span>热度 <strong class="${heatClass(item.heat_index)}">${esc(item.heat_index)}</strong> / 100</span>
               </div>
 
               <div class="signal-kv-list">
-                <span><strong>最早发布：</strong>${esc(formatFullTime(item.published_at))}</span>
-                <span><strong>首次发现：</strong>${esc(formatFullTime(item.first_seen_at))}（持续 ${item.consecutive_runs || item.seen_runs || 1} 轮）</span>
-                <span><strong>覆盖：</strong>${item.source_count || 1} 榜</span>
+                <span><strong>原始时间：</strong>${esc(item.published_at ? formatFullTime(item.published_at) : "来源未提供")}</span>
+                ${item.first_collected_at ? `<span><strong>首次收录：</strong>${esc(formatFullTime(item.first_collected_at))}</span>` : ""}
               </div>
 
               <div class="cooked">
                 ${zhBlock}
-                ${breakdownHtml ? `<h4>各榜单原始信号</h4><ul>${breakdownHtml}</ul>` : ""}
+                ${breakdownHtml ? `<h4>${isCurrent ? "各来源原始信号" : "历史来源观测"}</h4><ul>${breakdownHtml}</ul>` : ""}
+                ${sharedAlignment ? "<p>LessWrong 与 Alignment Forum 的同一文章共享摘要，不代表两份独立证据。</p>" : ""}
               </div>
 
               <div class="onebox-compact-grid">
@@ -911,18 +963,19 @@
 
         <aside class="timeline-container">
           <div class="timeline-scrollarea">
-            <div class="timeline-label">热度指数 ${esc(item.heat_index)} / 100</div>
+            <div class="timeline-label">阅读详情</div>
             <div class="timeline-counter">1 / ${notes.length + 1}</div>
-            <a class="timeline-back" href="#/" id="back-to-live">← 返回实时热榜</a>
+            <a class="timeline-back" href="${esc(state.historyBack || "#/")}" id="back-to-live">${state.historyBack ? "← 返回来源历史" : "← 返回来源榜"}</a>
           </div>
-          <div class="timeline-label">实时热榜 Top 12</div>
-          <div class="timeline-list">${neighbors}</div>
         </aside>
       </div>
     `;
 
     document.getElementById("back-to-live").onclick = () => {
       state.sort = "live";
+      state.nav = "all";
+      state.category = "";
+      state.date = "";
     };
 
     document.getElementById("bm-btn").onclick = () => {
@@ -959,6 +1012,11 @@
     if (!state.data) return;
     renderSidebar();
     const hash = location.hash || "#/";
+    const mSource = hash.match(/^#\/source\/([a-z_]+)(?:\/(\d+))?$/);
+    if (mSource) { renderSourceHistory(mSource[1], Number(mSource[2] || 1), hash); return; }
+    const mEntry = hash.match(/^#\/entry\/([a-z_]+)\/(.+)$/);
+    if (mEntry) { renderSourceEntry(mEntry[1], decodeURIComponent(mEntry[2]), hash); return; }
+    state.historyBack = "";
     const mTopic = hash.match(/^#\/topic\/(.+)$/);
     if (mTopic) {
       renderDetail(decodeURIComponent(mTopic[1]));

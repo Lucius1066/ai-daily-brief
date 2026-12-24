@@ -37,49 +37,89 @@ def save_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def get_window_items(queue: dict[str, Any], hours: int, now: datetime) -> list[dict[str, Any]]:
+try:
+    from .fetch_candidates import SOURCES, HISTORY_DIR, history_detail
+except ImportError:
+    from fetch_candidates import SOURCES, HISTORY_DIR, history_detail
+
+SOURCE_ORDER = [s["id"] for s in SOURCES]
+
+
+def unique_in_source_order(grouped: dict[str, list], source: str | None = None) -> list:
+    """A presentation order, not a score. Keep each source's order unchanged."""
+    result, seen = [], set()
+    for sid in ([source] if source else SOURCE_ORDER):
+        for item in grouped.get(sid, []):
+            if item["id"] not in seen:
+                result.append(item)
+                seen.add(item["id"])
+    return result
+
+
+def get_window_items(queue: dict[str, Any], hours: int, now: datetime, source: str | None = None) -> list[dict[str, Any]]:
     cutoff = now - timedelta(hours=hours)
-    items = []
-    for entry in (queue.get("items") or {}).values():
-        observations = [o for o in entry["observations"]
-                        if cutoff <= datetime.fromisoformat(o["at"]) <= now]
-        if observations:
-            items.append({**entry["item"],
-                          "peak_heat": max(o["heat_index"] for o in observations),
-                          "best_window_rank": min(o["rank"] for o in observations),
-                          "last_observed_at": max(o["at"] for o in observations)})
-    return sorted(items, key=lambda it: (-it["peak_heat"], it["best_window_rank"], it["id"]))
+    grouped: dict[str, list] = {}
+    for cid, entry in (queue.get("items") or {}).items():
+        latest = {}
+        for o in entry["observations"]:
+            sid = o.get("source_id")
+            if sid not in SOURCE_ORDER or (source and sid != source):
+                continue
+            if not cutoff <= datetime.fromisoformat(o["at"]) <= now:
+                continue
+            if sid not in latest or o["at"] > latest[sid]["at"]:
+                latest[sid] = o
+        for sid, o in latest.items():
+            grouped.setdefault(sid, []).append({
+                **entry["item"], "source_id": sid, "native_rank": o["rank"],
+                "last_observed_at": o["at"],
+            })
+    # Newest observations first, then native rank within that source and round.
+    # Never compare an HN position to a paper/blog score.
+    for group in grouped.values():
+        group.sort(key=lambda it: it["id"])
+        group.sort(key=lambda it: it.get("native_rank") or 999)
+        group.sort(key=lambda it: it["last_observed_at"], reverse=True)
+    return unique_in_source_order(grouped, source)
 
 
-def read_candidate_window(hours: int) -> list[dict[str, Any]]:
-    now = datetime.now(timezone.utc)
-    if QUEUE_PATH.exists():
-        return get_window_items(load_json(QUEUE_PATH, {}), hours, now)
-    # Until the first successful refresh after migration, use only the known current snapshot.
+def read_current_items(source: str | None = None) -> list[dict[str, Any]]:
     live = load_json(LIVE_JSON, {"items": []})
-    at = live.get("generated_at")
-    if at and now - timedelta(hours=hours) <= datetime.fromisoformat(at) <= now:
-        return [{**it, "peak_heat": it["heat_index"], "best_window_rank": rank,
-                 "last_observed_at": at}
-                for rank, it in enumerate(live.get("items") or [], 1)]
+    if "boards" not in live:
+        # Old JSON remains readable, but do not pretend its aggregate order is
+        # the new native top-five layout.
+        return [] if source else [{**it, "legacy": True} for it in live.get("items", [])]
+    by_id = {it["id"]: it for it in live.get("items", [])}
+    grouped = {b["id"]: [{**by_id[r["id"]], "source_id": b["id"], "native_rank": r["rank"],
+                          "last_observed_at": r["observed_at"], "state": b["state"]}
+                         for r in b["items"] if r["id"] in by_id]
+               for b in live["boards"]}
+    return unique_in_source_order(grouped, source)
+
+
+def read_candidate_window(hours: int, source: str | None = None) -> list[dict[str, Any]]:
+    if QUEUE_PATH.exists():
+        return get_window_items(load_json(QUEUE_PATH, {}), hours, datetime.now(timezone.utc), source)
+    # Prior aggregate snapshots are not native observations.
     return []
 
 
 def cmd_top(args: argparse.Namespace) -> None:
+    source = args.source or None
     if args.window_hours:
-        items = read_candidate_window(args.window_hours)
+        items = read_candidate_window(args.window_hours, source)
     else:
-        items = load_json(LIVE_JSON, {"items": []}).get("items") or []
+        items = read_current_items(source)
     summaries = load_json(SUMMARIES_PATH, {"summaries": {}}).get("summaries") or {}
     if args.missing_summary:
         items = [it for it in items if not summaries.get(it["id"])]
     for idx, it in enumerate(items[: args.limit], start=1):
-        srcs = ",".join(s.get("label", "") for s in (it.get("sources") or []))
         has_zh = "ZH" if summaries.get(it["id"]) else "NO-ZH"
-        score = f"peak={it['peak_heat']:2d} best=#{it['best_window_rank']}" if args.window_hours else f"heat={it['heat_index']:2d}"
-        print(f"{idx:2d}. [{score}] [{has_zh}] ({srcs}) {it.get('title')}")
+        position = "legacy snapshot" if it.get("legacy") else f"{it.get('source_id')} #{it.get('native_rank')}"
+        flag = f" [{it['state']}]" if it.get("state") == "stale" else ""
+        print(f"{idx:2d}. [{position}] [{has_zh}]{flag} {it.get('title')}")
         print(f"    id={it.get('id')} | pub={str(it.get('published_at') or '')[:16]} | url={it.get('url')}")
-        if args.window_hours:
+        if it.get("last_observed_at"):
             print(f"    last_observed={it['last_observed_at']}")
 
 
@@ -103,6 +143,13 @@ def cmd_set_summary(args: argparse.Namespace) -> None:
         if not item:
             item = next((it for it in load_json(path, {"items": []}).get("items", [])
                          if it["id"] == cid), None)
+    if not item and HISTORY_DIR.exists():
+        for source_path in sorted(HISTORY_DIR.glob("*.json")):
+            history_data = load_json(source_path, {})
+            record = next((r for r in history_data.get("items", []) if r["id"] == cid), None)
+            if record:
+                item = history_detail(history_data["source"], record)
+                break
     if item:
         # Preserve the context even if this item rolls out of the 48h queue
         # before the PR is approved. Do not duplicate the Chinese analysis.
@@ -132,6 +179,7 @@ def cmd_set_pref(args: argparse.Namespace) -> None:
         }
         print(f"Set {bucket_name} preference '{key}' = {clamped:+d}.")
     save_json(PREFS_PATH, prefs)
+    print("Stored for legacy compatibility only; independent source boards ignore preferences.")
 
 
 def cmd_prefs(_: argparse.Namespace) -> None:
@@ -147,6 +195,11 @@ def cmd_search(args: argparse.Namespace) -> None:
     entries = {it["id"]: it for it in live.get("items") or []}
     for it in read_candidate_window(48) + (load_json(ANALYSES_PATH, {"items": []}).get("items") or []):
         entries.setdefault(it["id"], it)
+    if HISTORY_DIR.exists():
+        for path in sorted(HISTORY_DIR.glob("*.json")):
+            data = load_json(path, {})
+            for record in data.get("items", []):
+                entries.setdefault(record["id"], history_detail(data["source"], record))
     for cid, entry in summaries.items():
         if isinstance(entry, dict) and entry.get("item"):
             entries.setdefault(cid, entry["item"])
@@ -154,7 +207,7 @@ def cmd_search(args: argparse.Namespace) -> None:
         hay = f"{it.get('title', '')} {it.get('summary', '')} {json.dumps(summaries.get(cid) or {}, ensure_ascii=False)}".lower()
         if q in hay:
             hits += 1
-            print(f"[heat={it.get('heat_index')}] {it.get('title')}  <{cid}>")
+            print(f"{it.get('title')}  <{cid}>")
 
     if POSTS_DIR.exists():
         for p in sorted(POSTS_DIR.glob("*.md"), reverse=True):
@@ -175,7 +228,8 @@ def main() -> None:
     p_top.add_argument("--limit", type=int, default=15)
     p_top.add_argument("--missing-summary", action="store_true", help="Only show items without Chinese summary.")
     p_top.add_argument("--window-hours", type=int, choices=range(1, 49), metavar="1..48",
-                       help="Rank observed candidates by peak heat in the past N hours (default: current board).")
+                       help="Inspect native observations in the past N hours (default: current boards).")
+    p_top.add_argument("--source", choices=SOURCE_ORDER, help="Show only one source in native order.")
     p_top.set_defaults(func=cmd_top)
 
     p_sum = sub.add_parser("set-summary", help="Write Chinese summary into data/summaries.json; refresh projects it to the site.")

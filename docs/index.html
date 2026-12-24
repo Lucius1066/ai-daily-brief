@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Daily Brief</title>
-  <link rel="stylesheet" href="app.css?v=20261224-6" />
+  <link rel="stylesheet" href="app.css?v=20261224-source-boards" />
 </head>
 <body>
   <header class="d-header">
@@ -18,7 +18,7 @@
 
       <div class="header-right">
         <div class="search-wrap" id="search-wrap">
-          <input id="search-input" type="search" placeholder="搜索话题..." autocomplete="off" />
+          <input id="search-input" type="search" placeholder="搜索来源或文章..." autocomplete="off" />
         </div>
         <button id="search-toggle" class="header-icon-btn" aria-label="搜索" title="搜索 (/)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -33,8 +33,8 @@
   <div class="d-layout" id="d-layout">
     <aside class="d-sidebar" id="d-sidebar">
       <nav class="sidebar-section">
-        <button class="sidebar-link active" data-nav="all">话题</button>
-        <button class="sidebar-link" data-nav="live">实时热榜</button>
+        <button class="sidebar-link active" data-nav="live">来源榜</button>
+        <button class="sidebar-link" data-nav="all">历史日刊</button>
         <button class="sidebar-link" data-nav="bookmarks">我的收藏</button>
         <a class="sidebar-link" href="https://github.com/Lucius1066/ai-daily-brief/discussions" target="_blank" rel="noopener">GitHub Discussions ↗</a>
       </nav>
@@ -55,6 +55,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=20261224-6"></script>
+  <script src="app.js?v=20261224-source-boards"></script>
 </body>
 </html>

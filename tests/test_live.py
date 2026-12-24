@@ -10,210 +10,289 @@ from unittest.mock import patch
 from scripts import brief_cli as cli
 from scripts import fetch_candidates as fetch
 
-
-NOW = datetime(2026, 12, 24, 8, 41, 58, tzinfo=timezone.utc)
-OK = {"hackernews": {"ok": True, "count": 35}}
-BAD = {"hackernews": {"ok": False, "count": 0}}
+NOW = datetime(2026, 12, 24, 12, tzinfo=timezone.utc)
 
 
-def raw(i, source="hackernews", **overrides):
-    return {
-        "title": f"Distinct engineering item {i}", "url": f"https://example.test/{i}",
-        "source": source, "rank": 1, "arxiv_id": None, "github_repo": None,
-        "summary": "", "published_at": NOW.isoformat(),
-        "signal": {"rank": 1, "points": 50}, **overrides,
-    }
+def row(name, rank=1, **kwargs):
+    return fetch.row(name, kwargs.pop("url", f"https://example.org/{name.replace(' ', '-')}"), rank, **kwargs)
 
 
-def candidate(cid, score, meta=1.0):
-    return {"canonical_id": cid, "primary_url": "https://example.test/" + cid,
-            "title": cid, "summary": "Original source summary",
-            "sources": ["hackernews"], "signals": {"hackernews": {"rank": 1}},
-            "source_count": 1, "meta_score": meta, "published_at": NOW.isoformat(),
-            "links": [], "fixture_heat": score}
+def boards_for(entries, previous=None, now=NOW):
+    def read(source, _now):
+        value = entries.get(source["id"], [])
+        if isinstance(value, Exception):
+            raise value
+        return [dict(r) for r in value]
+    with patch.object(fetch, "fetch_source", side_effect=read):
+        return fetch.collect_boards(previous or {}, now)
 
 
-def fake_heat(item, **kwargs):
-    return item["fixture_heat"], {}
-
-
-class OfflineTest(unittest.TestCase):
+class NativeBoardsTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         base = Path(directory.name)
         self.paths = {
-            "LIVE_STATE_PATH": base / "state.json",
             "LIVE_JSON_PATH": base / "live.json",
             "QUEUE_PATH": base / "queue.json",
             "ANALYSES_PATH": base / "analyses.json",
             "SUMMARIES_PATH": base / "summaries.json",
-            "PREFS_PATH": base / "preferences.json",
+            "HISTORY_DIR": base / "source-history",
+            "SEEN_PATH": base / "seen.json",
+            "LEGACY_SEED_PATH": base / "source_history_seed.json",
         }
         self.stack = contextlib.ExitStack()
         self.addCleanup(self.stack.close)
         self.stack.enter_context(patch.multiple(fetch, **self.paths))
         self.stack.enter_context(patch.multiple(cli, LIVE_JSON=self.paths["LIVE_JSON_PATH"],
             QUEUE_PATH=self.paths["QUEUE_PATH"], SUMMARIES_PATH=self.paths["SUMMARIES_PATH"],
-            ANALYSES_PATH=self.paths["ANALYSES_PATH"], PREFS_PATH=self.paths["PREFS_PATH"]))
-        self.stack.enter_context(patch.object(fetch, "compute_heat_with_decay", side_effect=fake_heat))
+            ANALYSES_PATH=self.paths["ANALYSES_PATH"], HISTORY_DIR=self.paths["HISTORY_DIR"]))
 
     def read(self, key):
         return json.loads(self.paths[key].read_text())
 
-    def run_live(self, candidates, when=NOW, status=OK):
-        return fetch.update_live_state_and_export(candidates, status, now=when)
+    def history(self, sid):
+        return fetch.read_json(self.paths["HISTORY_DIR"] / f"{sid}.json", {})["items"]
 
-    def test_historical_mixed_rank_regression(self):
-        # Historical old/final positions from dd3e867e. Raw inputs for this
-        # fixture intentionally place them at the positions used by the old
-        # buggy rank comparison (35 and 6). Heat is stubbed to reconstruct the
-        # known final positions. Not a replay of unpublished raw upstream data.
-        rust = "url:https://vectorware.com/blog/beating-cuda-with-ordinary-rust"
-        deepmind = "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents"
-        prev_at = (NOW - timedelta(hours=4)).isoformat()
-        fetch.write_json(self.paths["LIVE_STATE_PATH"], {
-            "runs": 3, "updated_at": prev_at,
-            "items": {rust: {"last_rank": 23, "last_seen_at": prev_at}, deepmind: {"last_rank": 36, "last_seen_at": prev_at}},
-        })
-        final = [candidate(f"filler-{i}", 100-i) for i in range(1, 36)]
-        final[19] = candidate(rust, 80)
-        final[34] = candidate(deepmind, 65)
-        raw_order = [it for it in final if it["canonical_id"] not in {rust, deepmind}]
-        raw_order.insert(5, final[34])
-        raw_order.append(final[19])
-        self.run_live(raw_order)
-        live = {i["id"]: i for i in self.read("LIVE_JSON_PATH")["items"]}
-        self.assertEqual((live[rust]["rank"], live[rust]["rank_delta"], live[rust]["status"]), (20, 3, "rising"))
-        self.assertEqual((live[deepmind]["rank"], live[deepmind]["rank_delta"], live[deepmind]["status"]), (35, 1, "steady"))
+    def refresh(self, entries, when=NOW):
+        prior = fetch.read_json(self.paths["LIVE_JSON_PATH"], {})
+        return fetch.export_live(boards_for(entries, prior, when), prior, when)
 
-    def test_identical_board_no_false_rank_delta(self):
-        cands = [candidate("low", 20, 5), candidate("high", 95, 1), candidate("middle", 50, 3)]
-        self.run_live(cands)
-        self.run_live(list(reversed(cands)), NOW + timedelta(hours=4))
-        board = self.read("LIVE_JSON_PATH")["items"]
-        self.assertEqual([it["id"] for it in board], ["high", "middle", "low"])
-        self.assertTrue(all(it["rank_delta"] == 0 and it["status"] == "steady" for it in board))
+    def test_primary_native_order_and_shared_identity(self):
+        paper = "https://arxiv.org/abs/2612.11111"
+        entries = {
+            "hackernews": [row("HN first", 1), row("Native HN title", 2, url=paper), row("HN third", 3)],
+            "alphaxiv": [row("AX first", 1), row("Native AX title", 2, url="https://www.alphaxiv.org/abs/2612.11111")],
+            "huggingface": [row("HF first", 1, url=paper), row("HF second", 2)],
+        }
+        fetch.write_json(self.paths["SUMMARIES_PATH"], {"summaries": {"arxiv:2612.11111": {"tldr": "核实"}}})
+        out = self.refresh(entries)
+        hn, ax, hf = out["boards"][:3]
+        self.assertEqual([b["id"] for b in out["boards"][:3]], ["hackernews", "alphaxiv", "huggingface"])
+        self.assertEqual([r["title"] for r in hn["items"]], ["HN first", "Native HN title", "HN third"])
+        self.assertEqual([r["rank"] for r in hf["items"]], [1, 2])
+        self.assertEqual(hn["items"][1]["id"], ax["items"][1]["id"])
+        self.assertEqual(ax["items"][1]["id"], hf["items"][0]["id"])
+        shared = next(it for it in out["items"] if it["id"] == "arxiv:2612.11111")
+        self.assertEqual(shared["zh_summary"]["tldr"], "核实")
+        self.assertEqual(len(shared["placements"]), 3)
+        self.assertNotIn("heat_index", shared)
+        self.assertNotIn("rank_delta", shared)
 
-    def test_returning_candidate_not_compared_to_stale_rank(self):
-        cands = [candidate("a", 75), candidate("b", 95)]
-        self.run_live(cands)
-        self.run_live([cands[0]], NOW + timedelta(hours=4))
-        self.run_live(cands, NOW + timedelta(hours=8))
-        b = self.read("LIVE_STATE_PATH")["items"]["b"]
-        self.assertEqual((b["seen_runs"], b["consecutive_runs"]), (2, 1))
-        board = self.read("LIVE_JSON_PATH")["items"]
-        self.assertEqual(board[0]["rank_delta"], 0)
+    def test_same_source_dedup_without_filling(self):
+        out = self.refresh({"hackernews": [row("A", 1, url="https://example.org/a"),
+            row("Repeat", 2, url="https://example.org/a?utm_source=test"), row("B", 3),
+            row("C", 4), row("D", 5), row("Do not backfill", 6)]})
+        self.assertEqual([r["rank"] for r in out["boards"][0]["items"]], [1, 3, 4, 5])
+        self.assertEqual(len(self.history("hackernews")), 4)
 
-    def test_window_keeps_fallen_and_filters_observations(self):
-        self.run_live([candidate("early", 97), candidate("drop", 60)])
-        self.run_live([candidate("later", 65), candidate("early", 40)], NOW + timedelta(hours=25))
-        queue = self.read("QUEUE_PATH")
-        self.assertIn("drop", queue["items"])
-        self.assertNotIn("drop", [i["id"] for i in self.read("LIVE_JSON_PATH")["items"]])
-        full = cli.get_window_items(queue, 48, NOW + timedelta(hours=25))
-        recent = cli.get_window_items(queue, 24, NOW + timedelta(hours=25))
-        self.assertEqual([i["id"] for i in full], ["early", "later", "drop"])
-        self.assertEqual([(i["id"], i["peak_heat"]) for i in recent], [("later", 65), ("early", 40)])
-        self.run_live([candidate("later", 65)], NOW + timedelta(hours=49))
-        self.assertNotIn("drop", self.read("QUEUE_PATH")["items"])
+    def test_history_persists_after_queue_expires_and_top5_changes(self):
+        old = [row(f"old{i}", i+1, published_at=(NOW-timedelta(days=i+1)).isoformat()) for i in range(5)]
+        self.refresh({"hackernews": old})
+        new = [row(f"new{i}", i+1, published_at=(NOW+timedelta(days=4)).isoformat()) for i in range(5)]
+        out = self.refresh({"hackernews": new}, NOW + timedelta(days=5))
+        self.assertEqual(len(out["boards"][0]["items"]), 5)
+        self.assertTrue(all(r["title"].startswith("new") for r in out["boards"][0]["items"]))
+        hist = self.history("hackernews")
+        self.assertEqual(len(hist), 10)
+        self.assertTrue(all(r["title"].startswith("new") for r in hist[:5]))
+        self.assertNotIn("url:https://example.org/old0", self.read("QUEUE_PATH")["items"])
+        self.assertIn("url:https://example.org/old0", {r["id"] for r in hist})
+        out = self.refresh({"hackernews": []}, NOW + timedelta(days=80))
+        self.assertEqual(out["boards"][0]["items"], [])
+        self.assertEqual(len(self.history("hackernews")), 10)
 
-    def test_seed_last_snapshot_only(self):
-        at = NOW - timedelta(hours=4)
-        fetch.write_json(self.paths["LIVE_JSON_PATH"], {"generated_at": at.isoformat(), "items": [
-            dict(id="legacy", title="Legacy", heat_index=80, zh_summary={"tldr": "old"})]})
-        self.run_live([candidate("newer", 70)])
-        item = self.read("QUEUE_PATH")["items"]["legacy"]
-        self.assertEqual(item["observations"], [{"at": at.isoformat(), "rank": 1, "heat_index": 80}])
-        self.assertNotIn("zh_summary", item["item"])
+    def test_reobserved_repo_keeps_first_collection_and_native_unknown_date(self):
+        sid = "github_trending"
+        url = "https://github.com/org/project"
+        self.refresh({sid: [row("First repo", 1, url=url)]})
+        self.refresh({sid: [row("Second repo", 1, url="https://github.com/org/second")]}, NOW + timedelta(days=3))
+        self.refresh({sid: [row("First again", 1, url=url)]}, NOW + timedelta(days=4))
+        hist = self.history(sid)
+        self.assertEqual([r["title"] for r in hist], ["Second repo", "First again"])
+        self.assertEqual(hist[1]["first_collected_at"], NOW.isoformat())
+        self.assertEqual(hist[1]["last_observed_at"], (NOW + timedelta(days=4)).isoformat())
+        self.assertEqual(hist[1]["published_at"], "")
 
-    def test_cli_writes_summary_only_and_late_archive(self):
-        self.run_live([candidate("article", 80)])
-        old = {k: p.read_bytes() for k, p in self.paths.items() if p.exists()}
-        with patch("sys.argv", ["brief_cli.py", "set-summary", "--id", "article", "--tldr", "核实", "--why", "价值", "--caveats", "局限"]):
-            with contextlib.redirect_stdout(io.StringIO()):
-                cli.main()
-        self.assertEqual({k: self.paths[k].read_bytes() for k in old}, old)
-        summary = self.read("SUMMARIES_PATH")["summaries"]["article"]
-        self.assertEqual(summary["item"]["id"], "article")
-        # Cache is authoritative immediately, even before the next projection.
-        with patch("sys.argv", ["brief_cli.py", "top", "--missing-summary"]):
-            with contextlib.redirect_stdout(io.StringIO()) as output:
-                cli.main()
+    def test_original_publication_date_not_changed_by_reobservation(self):
+        pub = (NOW-timedelta(days=2)).isoformat()
+        self.refresh({"hackernews": [row("A", published_at=pub)]})
+        self.refresh({"hackernews": [row("A", published_at=NOW.isoformat())]}, NOW+timedelta(hours=4))
+        self.assertEqual(self.history("hackernews")[0]["published_at"], pub)
+
+    def test_loss_and_empty_source_no_crossfill(self):
+        self.refresh({"hackernews": [row("HN")], "alphaxiv": [row("AX")]})
+        out = self.refresh({"hackernews": RuntimeError("down"), "alphaxiv": [row("NEW AX")]}, NOW + timedelta(hours=4))
+        hn, ax = out["boards"][:2]
+        self.assertEqual(hn["state"], "stale")
+        self.assertEqual(hn["observed_at"], NOW.isoformat())
+        self.assertEqual(hn["items"][0]["title"], "HN")
+        self.assertEqual(ax["items"][0]["title"], "NEW AX")
+        self.assertEqual(len(self.read("QUEUE_PATH")["items"]["url:https://example.org/HN"]["observations"]), 1)
+        out = self.refresh({"hackernews": RuntimeError("still down")}, NOW + timedelta(hours=25))
+        self.assertEqual(out["boards"][0]["state"], "unavailable")
+        self.assertEqual(out["boards"][0]["items"], [])
+        self.assertEqual(len(self.history("hackernews")), 1)
+        out = self.refresh({"hackernews": []}, NOW + timedelta(hours=26))
+        self.assertEqual(out["boards"][0]["state"], "fresh")
+        self.assertEqual(out["boards"][0]["items"], [])
+
+    def test_secondary_preview_recent_history_not_native_fill(self):
+        sid = "lobsters"
+        self.refresh({sid: [row("Before")]})
+        out = self.refresh({sid: [row("Later")]}, NOW + timedelta(hours=4))
+        board = next(b for b in out["boards"] if b["id"] == sid)
+        self.assertEqual([r["title"] for r in board["items"]], ["Later"])
+        self.assertEqual([r["title"] for r in board["preview_items"]], ["Later", "Before"])
+        out = self.refresh({sid: []}, NOW + timedelta(days=20))
+        board = next(b for b in out["boards"] if b["id"] == sid)
+        self.assertEqual(board["preview_items"], [])
+        self.assertEqual(len(self.history(sid)), 2)
+
+    def test_alignment_crosspost_shares_one_identity(self):
+        out = self.refresh({"lesswrong": [row("A", url="https://www.lesswrong.com/posts/AbCd123/same")],
+                            "alignmentforum": [row("B", url="https://www.alignmentforum.org/posts/AbCd123/other")]})
+        matches = [it for it in out["items"] if it["id"] == "lw:AbCd123"]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(len(matches[0]["sources"]), 2)
+        self.assertNotIn("consensus_score", matches[0])
+        self.assertEqual(self.history("lesswrong")[0]["id"], self.history("alignmentforum")[0]["id"])
+
+    def test_legacy_snapshot_migrated_without_fabricated_rank(self):
+        old_id = "url:https://example.org/old"
+        fetch.write_json(self.paths["LIVE_JSON_PATH"], {"generated_at": NOW.isoformat(), "items": [
+            {"id": old_id, "title": "Legacy old", "url": "https://example.org/old",
+             "first_seen_at": (NOW - timedelta(hours=4)).isoformat(), "summary": "", "heat_index": 99,
+             "sources": [{"id": "hackernews"}, {"id": "openai"}], "published_at": NOW.isoformat()}]})
+        fetch.write_json(self.paths["SUMMARIES_PATH"], {"summaries": {old_id: {"tldr": "旧摘要"}}})
+        out = self.refresh({"hackernews": [row("Current")]}, NOW + timedelta(hours=4))
+        self.assertEqual([r["title"] for r in out["boards"][0]["items"]], ["Current"])
+        old = next(r for r in self.history("hackernews") if r["title"] == "Legacy old")
+        self.assertIsNone(old["rank"])
+        self.assertTrue(old["legacy"])
+        self.assertEqual(self.history("openai_blog")[0]["title"], "Legacy old")
+        self.assertEqual(self.read("ANALYSES_PATH")["items"][0]["zh_summary"]["tldr"], "旧摘要")
+
+    def test_seed_survives_another_old_refresh_before_merge(self):
+        old_id = "url:https://example.org/seeded"
+        fetch.write_json(self.paths["LEGACY_SEED_PATH"], {"generated_at": NOW.isoformat(), "items": [
+            {"id": old_id, "title": "Already captured", "url": "https://example.org/seeded",
+             "sources": [{"id": "hackernews"}], "published_at": NOW.isoformat()}]})
+        fetch.write_json(self.paths["LIVE_JSON_PATH"], {"generated_at": (NOW+timedelta(hours=4)).isoformat(), "items":[]})
+        self.refresh({"hackernews": [row("Latest")]}, NOW+timedelta(hours=8))
+        hist = self.history("hackernews")
+        self.assertEqual({r["title"] for r in hist}, {"Already captured", "Latest"})
+        self.assertEqual(next(r for r in hist if r["id"] == old_id)["first_collected_at"], NOW.isoformat())
+
+    def test_exclusive_paper_repairs_legacy_generic_link_without_duplicate(self):
+        fetch.write_json(self.paths["LIVE_JSON_PATH"], {"generated_at": NOW.isoformat(), "items": [
+            {"id": "gh:shash42/decision-assistants", "url": "https://www.alphaxiv.org/explore",
+             "title": "Decision Assistants", "sources": [{"id": "alphaxiv"}]}]})
+        self.refresh({"alphaxiv": [row("Decision Assistants", url="https://www.alphaxiv.org/abs/2612.decision-assistants",
+                                   github_url="https://github.com/shash42/decision-assistants")]}, NOW+timedelta(hours=4))
+        hist = self.history("alphaxiv")
+        self.assertEqual(len(hist), 1)
+        self.assertEqual(hist[0]["legacy_id"], "gh:shash42/decision-assistants")
+        self.assertEqual(hist[0]["first_collected_at"], NOW.isoformat())
+
+    def test_summary_only_pr_even_after_item_leaves_window(self):
+        self.refresh({"hackernews": [row("Old")]})
+        self.refresh({"hackernews": [row("New")]}, NOW + timedelta(days=4))
+        before = self.paths["LIVE_JSON_PATH"].read_bytes()
+        cid = "url:https://example.org/Old"
+        with patch("sys.argv", ["brief_cli.py", "set-summary", "--id", cid, "--tldr", "核实"]), contextlib.redirect_stdout(io.StringIO()):
+            cli.main()
+        self.assertEqual(before, self.paths["LIVE_JSON_PATH"].read_bytes())
+        self.assertEqual(self.read("SUMMARIES_PATH")["summaries"][cid]["item"]["title"], "Old")
+        self.refresh({}, NOW + timedelta(days=5))
+        self.assertEqual(self.read("ANALYSES_PATH")["items"][0]["zh_summary"]["tldr"], "核实")
+        with patch("sys.argv", ["brief_cli.py", "search", "Old"]), contextlib.redirect_stdout(io.StringIO()) as output:
+            cli.main()
+        self.assertIn(cid, output.getvalue())
+
+    def test_cli_window_and_summary_skip(self):
+        self.refresh({"hackernews": [row("Old", 5)]})
+        self.refresh({"hackernews": [row("New", 1)]}, NOW + timedelta(hours=4))
+        obs = cli.get_window_items(self.read("QUEUE_PATH"), 24, NOW + timedelta(hours=4), "hackernews")
+        self.assertEqual([r["title"] for r in obs], ["New", "Old"])
+        self.assertEqual([r["native_rank"] for r in obs], [1, 5])
+        fetch.write_json(self.paths["SUMMARIES_PATH"], {"summaries": {"url:https://example.org/New": {"tldr": "已有"}}})
+        with patch("sys.argv", ["brief_cli.py", "top", "--missing-summary", "--source", "hackernews"]), contextlib.redirect_stdout(io.StringIO()) as output:
+            cli.main()
         self.assertEqual(output.getvalue(), "")
-        with patch.object(cli, "read_candidate_window", return_value=[{
-                **summary["item"], "peak_heat": 80, "best_window_rank": 1, "last_observed_at": NOW.isoformat()}]):
-            with patch("sys.argv", ["brief_cli.py", "top", "--window-hours", "24", "--missing-summary"]):
-                with contextlib.redirect_stdout(io.StringIO()) as output:
-                    cli.main()
-        self.assertEqual(output.getvalue(), "")
-        self.run_live([candidate("article", 82)], NOW + timedelta(hours=4))
-        self.assertEqual(self.read("LIVE_JSON_PATH")["items"][0]["zh_summary"]["tldr"], "核实")
-        self.run_live([candidate("other", 70)], NOW + timedelta(hours=60))
-        archived = self.read("ANALYSES_PATH")["items"][0]
-        self.assertEqual((archived["id"], archived["zh_summary"]["caveats"]), ("article", "局限"))
-        self.assertNotIn("item", archived["zh_summary"])
 
-    def test_empty_failed_refresh_leaves_all_outputs_unchanged(self):
-        self.run_live([candidate("old", 95)])
-        original = {p: p.read_bytes() for p in self.paths.values() if p.exists()}
-        with self.assertRaises(RuntimeError):
-            self.run_live([], NOW + timedelta(hours=4), status=BAD)
-        self.assertEqual({p: p.read_bytes() for p in original}, original)
-
-    def test_partial_outage_does_not_report_rise(self):
-        self.run_live([candidate(str(i), 90-i) for i in range(6)])
-        self.run_live([candidate("5", 90)], NOW + timedelta(hours=4),
-                      status={**OK, "huggingface": {"ok": False, "count": 0}})
-        self.assertEqual(self.read("LIVE_JSON_PATH")["items"][0]["rank_delta"], 0)
-
-    def test_main_offline_end_to_end(self):
-        # Exact scheduled entrypoint, with all seven source functions mocked;
-        # no network, no GitHub discussion, no real model.
-        c = raw("stub")
-        with patch.object(fetch, "fetch_hacker_news", return_value=[c]), \
-             patch.object(fetch, "fetch_hf_daily_papers", return_value=[raw("p", "huggingface")]), \
-             patch.object(fetch, "fetch_alphaxiv", return_value=[raw("q", "alphaxiv")]), \
-             patch.object(fetch, "fetch_github_trending", return_value=[raw("r", "github_trending")]), \
-             patch.object(fetch, "fetch_lab_rss", return_value=[]), \
-             patch.object(fetch, "compute_heat_with_decay", return_value=(81, {})), \
-             patch("sys.argv", ["fetch_candidates.py", "--live"]), \
-             contextlib.redirect_stdout(io.StringIO()):
+    def test_offline_main_entry_point_disabled_reddit_never_called(self):
+        called = []
+        def read(source, now):
+            called.append(source["id"])
+            return [row(source["id"])]
+        with patch.object(fetch, "fetch_source", side_effect=read), patch("sys.argv", ["fetch_candidates.py", "--live"]), contextlib.redirect_stdout(io.StringIO()):
             fetch.main()
-        self.assertTrue(self.read("LIVE_JSON_PATH")["items"])
-        self.assertTrue(self.read("QUEUE_PATH")["items"])
-        self.assertEqual(len(self.read("LIVE_JSON_PATH")["source_status"]), 7)
+        self.assertEqual(len(called), 12)
+        self.assertNotIn("localllama", called)
+        self.assertNotIn("machinelearning", called)
+        self.assertEqual(len(list(self.paths["HISTORY_DIR"].glob("*.json"))), len(fetch.SOURCES))
+        self.assertEqual(self.read("LIVE_JSON_PATH")["schema_version"], 2)
+
+    def test_initial_total_failure_preserves_legacy_snapshot(self):
+        fetch.write_json(self.paths["LIVE_JSON_PATH"], {"items": [{"id": "old"}]})
+        before = self.paths["LIVE_JSON_PATH"].read_bytes()
+        with patch.object(fetch, "fetch_source", side_effect=RuntimeError("all offline")), patch("sys.argv", ["fetch_candidates.py", "--live"]):
+            with self.assertRaises(RuntimeError):
+                fetch.main()
+        self.assertEqual(before, self.paths["LIVE_JSON_PATH"].read_bytes())
 
 
-class MergeTests(unittest.TestCase):
-    def test_distinct_papers_with_same_title_not_merged_even_with_same_repo(self):
-        x = raw("a", "huggingface", arxiv_id="2612.11111", github_repo="org/shared")
-        y = raw("a", "alphaxiv", arxiv_id="2612.11112", github_repo="org/shared")
-        g = raw("repo", "github_trending", url="https://github.com/org/shared", github_repo="org/shared")
-        first = fetch.merge_and_rank([x, y, g], set())
-        second = fetch.merge_and_rank([g, y, x], set())
-        self.assertEqual(first, second)
-        self.assertEqual({i["canonical_id"] for i in first}, {"arxiv:2612.11111", "arxiv:2612.11112", "gh:org/shared"})
+class ParserTests(unittest.TestCase):
+    def test_hn_native_order_not_votes(self):
+        responses = [[777, 111], {"title": "first", "score": 1, "time": 1000}, {"title": "second", "score": 999, "time": 1001}]
+        with patch.object(fetch, "fetch_json", side_effect=responses):
+            result = fetch.fetch_hn(fetch.SOURCE_BY_ID["hackernews"])
+        self.assertEqual([(r["title"], r["rank"]) for r in result], [("first", 1), ("second", 2)])
 
-    def test_two_repo_release_urls_remain_distinct(self):
-        x = raw("a", "hackernews", url="https://github.com/org/project/releases/tag/v1", github_repo="org/project")
-        y = raw("a", "openai_blog", url="https://github.com/org/project/releases/tag/v2", github_repo="org/project")
-        self.assertEqual(len(fetch.merge_and_rank([x, y], set())), 2)
+    def test_hf_native_rank_not_upvotes(self):
+        papers = [{"title": "first", "paper": {"id": "2612.12345", "upvotes": 1}},
+                  {"title": "second", "paper": {"id": "2612.12346", "upvotes": 100}}]
+        with patch.object(fetch, "fetch_json", return_value=papers):
+            result = fetch.fetch_hf(fetch.SOURCE_BY_ID["huggingface"])
+        self.assertEqual([r["title"] for r in result], ["first", "second"])
 
-    def test_same_arxiv_id_still_merges(self):
-        x = raw("a", "hackernews", arxiv_id="2612.11111")
-        y = raw("a", "huggingface", arxiv_id="2612.11111")
-        merged = fetch.merge_and_rank([x, y], set())
-        self.assertEqual(len(merged), 1)
-        self.assertEqual(merged[0]["source_count"], 2)
+    def test_alphaxiv_exclusive_native_link(self):
+        papers = {"papers": [{"title": "Decision Assistants", "universal_paper_id": "2612.decision-assistants",
+                              "canonical_id": "2612.decision-assistantsv1",
+                              "github_url": "https://github.com/shash42/decision-assistants"}]}
+        with patch.object(fetch, "fetch_json", return_value=papers):
+            result = fetch.fetch_alphaxiv(fetch.SOURCE_BY_ID["alphaxiv"])
+        self.assertEqual(result[0]["url"], "https://www.alphaxiv.org/abs/2612.decision-assistants")
+        self.assertEqual(fetch.canonical_id(result[0]["url"]), "url:https://alphaxiv.org/abs/2612.decision-assistants")
 
-    def test_heat_is_not_a_function_of_display_rank_delta(self):
-        c = candidate("x", 75)
-        steady = fetch.compute_heat_with_decay(c, status="steady", now=NOW, first_seen_at=NOW.isoformat())
-        rising = fetch.compute_heat_with_decay(c, status="rising", rank_delta=30, now=NOW, first_seen_at=NOW.isoformat())
-        self.assertEqual(steady, rising)
+    def test_rss_chronological_and_no_old_padding(self):
+        raw = b"""<rss><channel>
+        <item><title>old</title><link>https://example.org/old</link><pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate></item>
+        <item><title>yesterday</title><link>https://example.org/y</link><pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item>
+        <item><title>today</title><link>https://example.org/t</link><pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate></item>
+        </channel></rss>"""
+        self.assertEqual([r["title"] for r in fetch.parse_feed(raw, NOW)], ["today", "yesterday"])
+        self.assertEqual(fetch.parse_feed(b"<rss><channel/></rss>", NOW), [])
+        with self.assertRaises(ValueError):
+            fetch.parse_feed(b"<html/>", NOW)
+
+    def test_transluce_semantic_cards(self):
+        raw = '<article><p><span>Dec 18, 2026</span></p><h3><a href="/research-example">Research</a></h3></article>' \
+              '<article><p><span>Nov 10, 2026</span></p><h3><a href="/old">Old</a></h3></article>'
+        result = fetch.parse_transluce(raw, NOW)
+        self.assertEqual([(r["title"], r["url"]) for r in result], [("Research", "https://transluce.org/research-example")])
+        with self.assertRaises(ValueError):
+            fetch.parse_transluce("<html>changed</html>", NOW)
+
+    def test_distinct_objects_not_fuzzy_collapsed(self):
+        self.assertNotEqual(fetch.canonical_id("https://arxiv.org/abs/2612.11111"),
+                            fetch.canonical_id("https://arxiv.org/abs/2612.11112"))
+        self.assertNotEqual(fetch.canonical_id("https://github.com/o/p/releases/tag/v1"),
+                            fetch.canonical_id("https://github.com/o/p/releases/tag/v2"))
+        self.assertEqual(fetch.canonical_id("https://arxiv.org/pdf/2612.11111v2"),
+                         fetch.canonical_id("https://huggingface.co/papers/2612.11111"))
 
 
 if __name__ == "__main__":
     unittest.main()
-

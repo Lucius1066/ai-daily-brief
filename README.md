@@ -1,79 +1,65 @@
 # AI Daily Brief
 
-前沿 AI / 工程信息的**多榜元聚合早报**仓库，采用 **零构建 GitHub Pages（Docsify）+ 确定性采集脚本 + Agent Skill（适配 OpenAI Dot / 本机 Agent）** 架构。
+面向 AI / 工程的独立来源聚合器。GitHub Pages 静态网页 + 确定性 Python 采集 + Agent 原文核实。**无统一热度、推荐算法、个性化排名。**
 
-- **在线阅读（GitHub Pages）**：https://lucius1066.github.io/ai-daily-brief/
-- **核心思路**：把榜单采集、跨源归并（按 `arXiv ID` / GitHub 仓库合并多榜条目）与历史去重做成确定性 Python 脚本；把深度阅读原文、交叉核实、筛选与撰写交给 Agent（如 OpenAI Dot 及其子代理）。
+在线阅读：https://lucius1066.github.io/ai-daily-brief/
 
-## 快慢双轨架构
+## 首页与细榜
 
-- **快轨（每 4 小时自动刷新，零 API 成本）**：`.github/workflows/refresh-live.yml` 定时运行 `python scripts/fetch_candidates.py --live`，拉取 7 个前沿信源、执行 `arXiv ID` / `GitHub repo` / 标题相似度三层归并，并追踪生命周期（`NEW` 新上榜、`↑` 排名飙升），更新前端 **「实时」Tab**（`docs/data/live.json`）。
-- **慢轨（每日 1–2 次深度精选，由 OpenAI Dot 驱动）**：Dot 按 [`skill/SKILL.md`](./skill/SKILL.md) 拆子代理深挖原文，撰写结构化深度帖写入 `docs/posts/YYYY-MM-DD.md` 并同步 `docs/data/forum.json`。
+- 主榜并列展示 Hacker News 官方 Top Stories、alphaXiv Hot（3天）、Hugging Face Daily Papers 当轮原生前 5 项。保持原生顺序；同来源的重复文章不补位。失败时只标记状态、上次成功时间和历史入口，不拿历史条目冒充当前 Top 5。
+- 次级分组：AI 安全（LessWrong / AI Alignment Forum）、开源模型与研究社区（Reddit）、工程（Lobsters / GitHub Trending）、官方与研究机构（OpenAI、Anthropic、Google DeepMind、Transluce Research、METR）。每个来源分别展示最近收录预览，最多 5 条、最多回看近 14 天。新内容少时就显示少量。
+- 点击来源进入细榜，永久保留实际收录过的文章，按来源提供的原始发布时间倒序，缺失时用首次收录时间。25 条/页；仅加载所打开的来源文件。重复刷新同一文章不会重新计入新文章。
+- 同一文章的不同来源行保持独立，使用共同 canonical ID 和中文分析；LessWrong/Alignment Forum 的同 ID 交叉发布不视为两份独立证据。精确 URL、arXiv ID、LW/AF post ID 用于身份判断；不按标题相似或关联仓库合并不同文章。
+- 首轮升级迁移当前旧快照和已有摘要/队列中可用的文章元数据，标记旧快照迁入，不伪造当轮原生排名或回填不可用历史。现有分析、历史日刊和浏览器本地收藏继续可访问。
 
-### 实时中文分析（与每日论坛帖独立）
+## 数据来源
+
+| 来源 | 采集方式 / 原生顺序 |
+|---|---|
+| [Hacker News](https://github.com/HackerNews/API) | 官方 topstories.json，按返回 ID 顺序读取前 5 |
+| [alphaXiv](https://www.alphaxiv.org/) | Hot feed (3 Days)，兼容独家论文的真实页面标识 |
+| [HF Papers](https://huggingface.co/papers) | Daily Papers API 原始顺序 |
+| [LessWrong](https://www.lesswrong.com/feed.xml?view=frontpage)、[Alignment Forum](https://www.alignmentforum.org/feed.xml) | 站点 RSS，近14天按发布时间 |
+| [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/)、[r/MachineLearning](https://www.reddit.com/r/MachineLearning/) | **暂未接入**。Reddit 官方已宣布于 2026-11-13 停止 RSS；未配置获授权 API，不绕行访问限制。[官方说明](https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026) |
+| [Lobsters](https://lobste.rs/hottest.json) | Hottest 公共 JSON 顺序 |
+| [GitHub Trending](https://github.com/trending?since=daily) | 官方 Daily Trending 页面顺序；无仓库发布时间时显示首次收录 |
+| OpenAI、DeepMind、METR | 站方 RSS 近14天 |
+| Anthropic | 现有第三方 RSS 镜像（页面明确标记），链接到原始文章 |
+| [Transluce Research](https://transluce.org/research) | 公开研究页的日期及语义文章卡片；若页面变化则单独报失效 |
+
+## 工作流
 
 ```bash
-# 当前榜单（原用法不变）
-python scripts/brief_cli.py top --limit 10 --missing-summary
-# 近 24 小时实际出现过的候选，按窗口最高热度排序（也可用 48h）
-python scripts/brief_cli.py top --window-hours 24 --limit 15 --missing-summary
+# 只读检查来源，不写网页或发送通知
+python scripts/fetch_candidates.py
+# 每 4 小时由 GitHub Actions 运行（不需要 LLM/密钥）
+python scripts/fetch_candidates.py --live
+
+# 当前各来源候选，先主榜再次榜，固定展示顺序，不做跨源排名
+python scripts/brief_cli.py top --limit 15 --missing-summary
+# 最近 48 小时的研究审阅窗口，指定来源，按该源最近观测及原生榜位
+python scripts/brief_cli.py top --window-hours 24 --source alphaxiv --limit 10 --missing-summary
 python scripts/brief_cli.py set-summary --id "arxiv:..." --tldr "..." --why "..." --caveats "..."
+python scripts/brief_cli.py search "Agent"
 ```
 
-- 4h 任务最多保留每轮前 60 个候选的过去 48h 观测（含榜位和热度），实时 Tab 仍展示前 35。首次升级只迁移已有的最后一张快照，不伪造历史。
-- 排名涨幅只比较连续两轮最终榜位，不参与热度计算；任何信源异常时不报 NEW/上升，主要榜单全部失效时不替换旧榜。
-- Dot 每天由两名子代理分读精选原文、写入中文分析。只提交 `data/summaries.json`，开 PR 等确认；下一次读取合并版本的成功刷新会同步网站与已分析归档。不要手动提交实时榜等生成文件。正在审核的摘要 PR 也应跳过对应 ID。
-- 网站「已分析」Tab 保留已审核内容；实时条目收藏和笔记将附带本地快照，滑出榜单后仍能打开（仅当前浏览器）。
-- 中文分析的事实来自论文/原始发布及真实讨论；上榜信号只是发现线索，跨榜不等于独立验证。4h 采集不需要 LLM。
+Dot 每日只深读值得关注的少量原文，根据 [Skill](./skill/SKILL.md) 分配两位子代理。摘要 PR **只修改 `data/summaries.json`**，等用户确认合并；之后四小时任务将分析投影到页面与长期归档，不自动发 Discussions/邮件通知。独立的历史日刊发布流程仍可按需使用。
 
-## 目录结构
+- `docs/data/live.json`：本轮独立来源快照、状态、次级近期历史预览。
+- `docs/data/source-history/<source-id>.json`：每个来源持续累积的收录历史。无 48 小时淘汰。
+- `data/candidate_queue.json`：48 小时研究候选窗口，与永久历史分开；不把旧综合榜位当成原生观测。
+- `data/summaries.json`：唯一中文分析手工/Agent 写入源。
+- `docs/data/analyses.json`：分析归档投影。
+- `docs/data/forum.json`、`docs/posts/`：既有历史日刊。
+- `data/source_history_seed.json`：本次升级时已公开的35条旧快照元数据。防止等待合并期间旧榜换轮导致这些条目丢失；不视为原生榜位，也不会定期改写。
+- 老 `data/live_state.json`、`data/preferences.json` 保留，不参与新版榜单。
 
-```text
-ai-daily-brief/
-├── .github/workflows/
-│   └── refresh-live.yml      # 每 4 小时免密钥自动更新实时热榜
-├── docs/                     # GitHub Pages 站点根目录（简化 Discourse 风格前端）
-│   ├── index.html            # 主入口
-│   ├── app.css / app.js      # 精简 Discourse 布局（最新/实时/热门/跨榜/板块）
-│   ├── data/forum.json       # 深度精选帖子数据（publish_post.py 自动生成）
-│   ├── data/live.json        # 每 4 小时实时热榜快照（自动生成）
-│   ├── data/analyses.json    # 已核实中文分析归档（自动生成）
-│   └── posts/                # 每日早报 Markdown（YYYY-MM-DD.md）
-├── scripts/
-│   ├── fetch_candidates.py   # 7 源采集 + 三层跨源归并 + 4 小时热度/新晋追踪
-│   ├── publish_post.py       # 同步 forum.json、索引与已推送记录
-│   └── post_discussion.py    # 可选同步发布到 GitHub Discussions
-├── data/
-│   ├── seen.json             # 深度早报已推送去重库
-│   ├── live_state.json       # 实时榜单生命周期与排名变化状态（自动清理 14 天前记录）
-│   ├── candidate_queue.json  # 最近 48h 候选观察（自动生成）
-│   └── summaries.json        # 唯一的人工/Agent 中文分析源
-└── skill/
-    └── SKILL.md              # 提供给 OpenAI Dot / 其他 Agent 的标准执行技能
-```
+来源失败只暂存该源最多 24 小时的上次成功快照，在主榜上不展示为当前榜单；细榜的已收录历史不删除。正常空列表不填充历史。首次迁移如所有来源失败，不覆盖旧快照。
 
-## 快速开始
-
-### 1. 本地试跑采集脚本（Python 3.9+，无需 `pip install`）
+离线验证：
 
 ```bash
-python scripts/fetch_candidates.py --out candidates_latest.json
+python -B -m unittest discover -s tests -v
+node --check docs/app.js
+node tests/test_frontend.cjs
 ```
-
-脚本会并行拉取各信源、自动抽取 `arXiv ID` 与 `GitHub owner/repo` 进行跨源归并（多榜同时出现的条目会获得共识加权），并过滤 `data/seen.json` 中已推送过的条目。
-
-### 2. 接入 OpenAI Dot（推荐用法）
-
-1. 在 Dot 中连接本 GitHub 仓库（`Lucius1066/ai-daily-brief`）。
-2. 将 [`skill/SKILL.md`](./skill/SKILL.md) 配置为 Dot 的 Skill，并设置每日定时任务（例如北京时间 09:00）。
-3. Dot 每次唤醒后按 `SKILL.md` 执行：
-   - 拉取并归并今日候选榜单；
-   - 按信源拆分 2–3 个子代理（论文组 / 工程社区组 / 实验室公告组）阅读原始链接、核实核心贡献与局限；
-   - 精选 3–5 条生成 `docs/posts/YYYY-MM-DD.md`，更新 `docs/_sidebar.md`、`docs/README.md` 和 `data/seen.json` 并提交到仓库；
-   - GitHub Pages 自动生效，打开网页即可像博客一样阅读与检索历史早报。
-
-## 后续二次开发方向
-
-- 在 `scripts/fetch_candidates.py` 中增删信源或调整跨榜权重算法；
-- 接入本地 `FastMCP` Server，直接读取本仓库 `docs/posts/` 与 `data/seen.json`，供本机 AI 客户端随时追问与深挖；
-- 如未来需要脱离 Dot 改用自选模型 API，只需在 `.github/workflows/` 补一条定时脚本，所有数据结构与博客站点均可直接复用。
