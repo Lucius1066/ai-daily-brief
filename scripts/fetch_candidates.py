@@ -41,6 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SEEN_PATH = ROOT / "data" / "seen.json"
 LIVE_STATE_PATH = ROOT / "data" / "live_state.json"
 SUMMARIES_PATH = ROOT / "data" / "summaries.json"
+PREFS_PATH = ROOT / "data" / "preferences.json"
 LIVE_JSON_PATH = ROOT / "docs" / "data" / "live.json"
 USER_AGENT = "ai-daily-brief/0.4 (+https://github.com/Lucius1066/ai-daily-brief)"
 
@@ -552,12 +553,49 @@ def compute_single_board_score(src: str, sig: dict[str, Any]) -> float:
     return min(65.0, 65.0 * blended * min(1.05, weight))
 
 
+def load_preferences() -> dict[str, Any]:
+    if not PREFS_PATH.exists():
+        return {"keywords": {}, "sources": {}}
+    try:
+        data = json.loads(PREFS_PATH.read_text(encoding="utf-8"))
+        return {
+            "keywords": data.get("keywords") or {},
+            "sources": data.get("sources") or {},
+        }
+    except Exception:
+        return {"keywords": {}, "sources": {}}
+
+
+def compute_preference_delta(c: dict[str, Any], prefs: dict[str, Any]) -> tuple[float, list[str]]:
+    """Compute user-defined boost/demote adjustment from data/preferences.json."""
+    delta = 0.0
+    matched: list[str] = []
+    hay = f"{c.get('title', '')} {c.get('summary', '')}".lower()
+
+    for kw, raw_w in (prefs.get("keywords") or {}).items():
+        w = float(raw_w.get("weight", 0) if isinstance(raw_w, dict) else raw_w)
+        if w and kw.strip().lower() in hay:
+            delta += w
+            matched.append(f"{kw}({w:+.0f})")
+
+    for src in c.get("sources") or []:
+        raw_w = (prefs.get("sources") or {}).get(src)
+        if raw_w is not None:
+            w = float(raw_w.get("weight", 0) if isinstance(raw_w, dict) else raw_w)
+            if w:
+                delta += w
+                matched.append(f"{src}({w:+.0f})")
+
+    return max(-25.0, min(25.0, delta)), matched
+
+
 def compute_heat_with_decay(
     c: dict[str, Any],
     status: str = "steady",
     rank_delta: int = 0,
     first_seen_at: str | None = None,
     seen_runs: int = 1,
+    prefs: dict[str, Any] | None = None,
 ) -> tuple[int, dict[str, Any]]:
     """Unified 0-100 cross-platform Heat Index with channel-hybrid half-life decay.
 
@@ -613,14 +651,17 @@ def compute_heat_with_decay(
 
     decay_factor = 0.25 + 0.75 * (2.0 ** (-t_eff_h / max(1.0, half_life_h)))
     fatigue = min(12.0, max(0, seen_runs - 6) * 1.5) if status != "rising" else 0.0
+    pref_delta, pref_matched = compute_preference_delta(c, prefs or {})
 
-    final_score = max(10, min(100, round(base * decay_factor - fatigue)))
+    final_score = max(10, min(100, round(base * decay_factor - fatigue + pref_delta)))
     detail = {
         "base": round(base),
         "half_life_h": round(half_life_h, 1),
         "effective_age_h": round(t_eff_h, 1),
         "decay_factor": round(decay_factor, 2),
         "fatigue": round(fatigue, 1),
+        "pref_delta": round(pref_delta, 1),
+        "pref_matched": pref_matched,
     }
     return final_score, detail
 
@@ -675,6 +716,7 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
     run_number = int(state.get("runs") or 0) + 1
     is_bootstrap = run_number == 1
     summaries_map = load_summaries()
+    prefs = load_preferences()
 
     enriched: list[dict[str, Any]] = []
     for idx, c in enumerate(ranked[:60], start=1):
@@ -700,6 +742,7 @@ def update_live_state_and_export(ranked: list[dict[str, Any]], source_status: di
             rank_delta=rank_delta,
             first_seen_at=first_seen_at,
             seen_runs=seen_runs,
+            prefs=prefs,
         )
         c["lifecycle"] = {
             "status": status,

@@ -2,12 +2,22 @@ name: Refresh 4h Live Feed
 
 on:
   schedule:
-    # Every 4 hours (UTC 00:00, 04:00, 08:00, 12:00, 16:00, 20:00 -> Beijing 08/12/16/20/00/04)
+    # Every 4 hours (UTC 00/04/08/12/16/20 -> Beijing 08/12/16/20/00/04)
     - cron: "0 */4 * * *"
   workflow_dispatch:
+    inputs:
+      force_notify:
+        description: "Post Discussions digest even if no NEW/rising items"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
+  discussions: write
 
 concurrency:
   group: live-feed-refresh
@@ -39,3 +49,13 @@ jobs:
           fi
           git commit -m "live: refresh 4h snapshot"
           git push
+
+      - name: Notify new/rising highlights via GitHub Discussions (triggers Watch email)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.force_notify }}" = "true" ]; then
+            python scripts/notify_discussion.py --force
+          else
+            python scripts/notify_discussion.py
+          fi
