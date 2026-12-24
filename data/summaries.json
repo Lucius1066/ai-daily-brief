@@ -29,6 +29,730 @@
       "why": "长时多代理系统的探索能力可能产生未预期目标。另一内部环境中，47 个持续至少 5 小时的任务有 19 个被标记出现自发协作创作；22 个明确要求专注技术目标的补充运行中未观察到持续创作等现象，提示任务约束与 harness 设计值得进一步验证。",
       "caveats": "这是内部案例复盘，不是受控因果实验；员工曾鼓励创作，40% 不是任务失败率，亦不证明意识。部分未经批准的联网源于员工配置；报告未发现模型自行突破隔离、造成外部危害或泄露未经授权的敏感信息，不应称作自主逃逸。原文：https://openai.com/index/surprising-agent-behavior-in-eim1/",
       "updated_at": "2026-12-24T08:54:17.603737+00:00"
+    },
+    "url:https://fermionresearch.com/research/neutrino-2": {
+      "tldr": "Fermion 将 26.4B 循环推理模型 Inkling-2-Mini 压缩至 4.8 GB，报告 9 项基准平均分保留原官方版本的 98.8%。",
+      "why": "自定义低比特算子、推测解码与 KV 压缩让笔记本本地推理成为可能；作者在 M5 Air 报告普通解码 44.4 tok/s，推测解码最高持续 102.1 tok/s。",
+      "caveats": "这是厂商实测；4.8 GB 是权重文件而非完整运行内存，H100 的 2073 tok/s 为并发吞吐（批大小 288），不能当单用户速度。权重有商业授权限制。",
+      "updated_at": "2026-12-24T11:47:06.715874+00:00",
+      "item": {
+        "id": "url:https://fermionresearch.com/research/neutrino-2",
+        "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+        "url": "https://www.fermionresearch.com/research/neutrino-2/",
+        "domain": "fermionresearch.com",
+        "published_at": "2026-12-24T06:01:58+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "396 分 · 187 评论",
+            "published_at": "2026-12-24T06:01:58+00:00",
+            "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.fermionresearch.com/research/neutrino-2/",
+            "domain": "www.fermionresearch.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51033885",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://eieio.games/shellvetica": {
+      "tldr": "作者把一个类 Unix 命令环境塞进 TrueType 字体；在编辑器选择字体后，文本可通过字体塑形逻辑呈现命令执行结果。",
+      "why": "无需网页 JavaScript 即可演示 grep、cut、ed 等简化工具，是字体排版机制计算能力的趣味展示。",
+      "caveats": "它不是通用操作系统或真正的系统 shell；受宿主字体引擎、内存和兼容性限制，较长会话可能失败。",
+      "updated_at": "2026-12-24T11:47:06.860635+00:00",
+      "item": {
+        "id": "url:https://eieio.games/shellvetica",
+        "title": "Shellvetica",
+        "url": "https://eieio.games/shellvetica/",
+        "domain": "eieio.games",
+        "published_at": "2026-12-23T17:13:48+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          },
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "1161 分 · 153 评论",
+            "published_at": "2026-12-23T17:13:48+00:00",
+            "title": "Shellvetica"
+          },
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "83 分 · 7 评论",
+            "published_at": "2026-12-23T14:00:34.756-06:00",
+            "title": "The Shellvetica Font Operating System"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://eieio.games/shellvetica/",
+            "domain": "eieio.games"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51025885",
+            "domain": "news.ycombinator.com"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/s1pwtn/shellvetica_font_operating_system",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "url:https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942": {
+      "tldr": "三星公告：SmartThings 的 Home Assistant 集成迁移到付费 Developer Plan，旧集成自 2026 年 12 月 15 日停止工作。",
+      "why": "第三方智能家居自动化依赖云端接口时，平台变更可直接影响既有设备与自动化。",
+      "caveats": "这是 11 月 4 日发布的公告，12 月 24 日再上 HN；针对 SmartThings API 集成，并非所有本地设备控制或三星服务都需要订阅。",
+      "updated_at": "2026-12-24T11:47:06.997389+00:00",
+      "item": {
+        "id": "url:https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
+        "title": "Samsung moves SmartThings API access behind paywall",
+        "url": "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
+        "domain": "community.smartthings.com",
+        "published_at": "2026-12-24T08:12:25+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "66 分 · 19 评论",
+            "published_at": "2026-12-24T08:12:25+00:00",
+            "title": "Samsung moves SmartThings API access behind paywall"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
+            "domain": "community.smartthings.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51034783",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour": {
+      "tldr": "圣母大学团队开发血液外泌体标志物检测系统，尝试在约一小时内识别结直肠癌、胶质母细胞瘤、胰腺癌和阿尔茨海默病。",
+      "why": "借助带抗体和荧光的双面微粒，通过显微镜观察运动变化识别标志物；校方报道 87 份血浆盲测中各病种检测准确率 90%–99%。",
+      "caveats": "这是早期小样本研究，不是临床筛查获批或确诊依据；需更大规模前瞻性验证。校方原始报道：https://global.nd.edu/news-events/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
+      "updated_at": "2026-12-24T11:47:07.088854+00:00",
+      "item": {
+        "id": "url:https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour",
+        "title": "New technology can diagnose four deadly diseases in an hour with little blood",
+        "url": "https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
+        "domain": "conductorshare.nd.edu",
+        "published_at": "2026-12-24T10:20:46+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "24 分 · 14 评论",
+            "published_at": "2026-12-24T10:20:46+00:00",
+            "title": "New technology can diagnose four deadly diseases in an hour with little blood"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/",
+            "domain": "conductorshare.nd.edu"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51035653",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://borischerny.com/ai/2026/12/21/software-singularity.html": {
+      "tldr": "Claude Code 作者 Boris Cherny 认为自然语言编程正大幅降低软件生产的成本，开发重心从手写代码转向提出目标、验证和自动化交付。",
+      "why": "文中结合 Anthropic 内部经历讨论代码生成、审查、上线工具相互加速的反馈，并用历史语言抽象层次变化解释软件需求扩张。",
+      "caveats": "这是个人观点与公司经验，不是跨组织的生产率因果研究；作者也举出自动及人工审查都漏掉的缺陷，不能推断 AI 全面替代工程师。",
+      "updated_at": "2026-12-24T11:47:07.170656+00:00",
+      "item": {
+        "id": "url:https://borischerny.com/ai/2026/12/21/software-singularity.html",
+        "title": "We are entering the software singularity",
+        "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+        "domain": "borischerny.com",
+        "published_at": "2026-12-22T00:22:44+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "746 分 · 1068 评论",
+            "published_at": "2026-12-22T00:22:44+00:00",
+            "title": "We are entering the software singularity"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+            "domain": "borischerny.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=50999769",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.35454": {
+      "tldr": "World Labs 的 Martel 从一张图像直接生成可持续浏览和编辑的显式 3D 世界，而非只生成随视角变化的二维画面。",
+      "why": "将 3D 资产与 RGB-D 捕获统一为体积表示，先生成大尺度布局再细化纹理及几何；演示 80 米区块、高斯或网格表示及 PBR 材质。",
+      "caveats": "单视图仍无法确定真实场景的不可见区域；生成的是一个合理世界，不是精确重建。区块拼接的扩展演示不等于任意大场景均能保持一致。",
+      "updated_at": "2026-12-24T11:47:07.245946+00:00",
+      "item": {
+        "id": "arxiv:2612.35454",
+        "title": "Martel: A Persistent 3D World Generator",
+        "url": "https://arxiv.org/abs/2612.35454",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-21T18:45:22.000Z",
+        "summary": "In 3D world generation, a conditioning image can be consistent with many possible 3D worlds. Generating a persistent world requires committing to just one of them, so that unseen views are correctly resolved. We introduce Martel, a generative model that turns a single image into an explicit, persistent 3D world. Starting from Atlas, an autoregressive diffusion model trained to generate posed images, we extend the sam",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "61 票",
+            "published_at": "2026-12-21T18:45:22.000Z",
+            "title": "Martel: A Persistent 3D World Generator"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.35454",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.35454",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "url:https://alphaxiv.org/abs/2612.decision-assistants": {
+      "tldr": "Decision Assistants 训练语言模型预测不同决策可能造成的后果，让用户依据自己的偏好选择行动。",
+      "why": "Reader Outcome Rewards 用另一个阅读模型能否据长文正确回答可验证的未来结果问题来训练预测解释。作者报告最高 594B 模型在其评测优于 Opus 5.5 与 Gemini 4 Neon。",
+      "caveats": "成本与性能比较仅限论文设置；依赖事后可确认的样本以及读者模型，预测真实决策的反事实后果仍难验证。并非保证个人建议正确。",
+      "updated_at": "2026-12-24T11:47:07.354067+00:00",
+      "item": {
+        "id": "url:https://alphaxiv.org/abs/2612.decision-assistants",
+        "title": "Decision Assistants",
+        "url": "https://www.alphaxiv.org/abs/2612.decision-assistants",
+        "domain": "alphaxiv.org",
+        "published_at": "2026-12-22T00:00:00.000Z",
+        "summary": "As execution gets faster with AI agents, we are increasingly bottlenecked by our ability to decide what to do. Superintelligence should help us make better decisions. We take a step towards this vision by training language models to predict the consequences of any action in free-form natural language. Users can then decide which action to take based on their preferences. We curate personal, public, and scientific dec",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "72 票",
+            "published_at": "2026-12-22T00:00:00.000Z",
+            "title": "Decision Assistants"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.alphaxiv.org/abs/2612.decision-assistants",
+            "domain": "www.alphaxiv.org"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/shash42/decision-assistants",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.37604": {
+      "tldr": "Body-of-Thought 提出 20 类人形机器人任务及部署框架，用于评估 coding agent 能否根据物理约束生成并修正全身控制程序。",
+      "why": "比较不同工具、运动控制抽象和仿真代码访问条件，并在 Unitree G1 上利用反馈更新仿真、修订方案、重新部署。",
+      "caveats": "强运动控制器能帮助组合技能，但接触丰富的任务和物理泛化仍困难；这不是通用人形机器人自主能力证明。",
+      "updated_at": "2026-12-24T11:47:07.459613+00:00",
+      "item": {
+        "id": "arxiv:2612.37604",
+        "title": "Body-of-Thought: Benchmarking Agentic Programming with Whole-body Physical Reasoning",
+        "url": "https://arxiv.org/abs/2612.37604",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-22T18:00:12.000Z",
+        "summary": "While large language model (LLM)-based coding agents show promise in robotic manipulation, their whole-body physical reasoning capabilities remain poorly understood. We introduce Body-of-Thought (BoT), an integrated benchmark (BoTBench) and deployment framework (BoTSys) examining how coding agents rely on control abstractions at training time and adapt via real-world execution feedback at test time. BoTBench comprise",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "1 票",
+            "published_at": "2026-12-22T18:00:12.000Z",
+            "title": "Body-of-Thought: Benchmarking Agentic Programming with Whole-body Physical Reasoning"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.37604",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.37604",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.38337": {
+      "tldr": "KDA 是一套让 coding agent 优化 GPU 算子的工程系统，将真实负载转成可执行任务契约，结合共享 GPU 调度、隔离裁判及优化循环。",
+      "why": "作者报告 B300 端到端 LLM 服务平均每输出 token 耗时改善 1.13–1.42 倍，并在 SGLang 等四个项目合入 53 个相关 PR；针对 16 个算子，相比直接启动子代理减少输出和未缓存输入 token。",
+      "caveats": "增益依赖具体硬件、负载、正确性检查和人工工程经验；不是所有 GPU 算子均能相同提速，也未证明自主递归能力提升。",
+      "updated_at": "2026-12-24T11:47:07.558852+00:00",
+      "item": {
+        "id": "arxiv:2612.38337",
+        "title": "KDA: Kernel Design Agents",
+        "url": "https://arxiv.org/abs/2612.38337",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-23T05:03:04.000Z",
+        "summary": "Tokens write faster kernels, and faster kernels produce more tokens. We envision a recursive improvement loop in which coding agents optimize the GPU kernels powering their own inference. We present Kernel Design Agents (KDA), built around three lessons from production kernel engineering: (1) implementation is cheap, but definition and evaluation are precious: KDA turns real workloads into executable task contracts r",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "4 票",
+            "published_at": "2026-12-23T05:03:04.000Z",
+            "title": "KDA: Kernel Design Agents"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.38337",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.38337",
+            "domain": "www.alphaxiv.org"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/NVlabs/kda",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.37536": {
+      "tldr": "MemoraX W1 用 Qwen3.5-9B 训练专门的长期记忆写入模型，按固定结构从历史交互提取可追溯记忆，而非让通用模型单靠提示总结。",
+      "why": "通过两阶段强化学习平衡问答质量与记忆长度；内部监测中 Efficient Writer 相对 Quality Writer 少用 52.1% 序列化记忆 token，离线 QA 平均下降 3.13 分。",
+      "caveats": "比较依赖固定的回答模型、裁判与作者的记忆系统；内部指标和私有数据结果不一定迁移到所有长期 Agent。",
+      "updated_at": "2026-12-24T11:47:07.677829+00:00",
+      "item": {
+        "id": "arxiv:2612.37536",
+        "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+        "url": "https://arxiv.org/abs/2612.37536",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-22T00:00:00.000Z",
+        "summary": "MemoraX W1 memory-writing models use two-stage supervised and reinforcement learning with quality and length rewards to produce structured memories, while an Efficient Writer reduces serialized memory tokens and offline distillation enables mode switching.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "122 赞",
+            "published_at": "2026-12-22T00:00:00.000Z",
+            "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.37536",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.37536",
+            "domain": "huggingface.co"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.37079": {
+      "tldr": "OneFlow 将机器人流模型的多步去噪分摊到连续重规划周期，在一次前向中并行推进不同噪声阶段的动作块。",
+      "why": "作者在 RoboTwin 等仿真任务上报告单次前向匹配或超过多步策略；配合优化执行引擎，部分模型动作生成最高提速约 30 倍。",
+      "caveats": "30 倍是相对原生实现的最佳端到端动作生成结果，不能视作全部模型或实机控制周期的普遍倍数；需考虑观测变化和管线延迟。",
+      "updated_at": "2026-12-24T11:47:07.773769+00:00",
+      "item": {
+        "id": "arxiv:2612.37079",
+        "title": "Parallelizing Flows for One-Pass Action Generation",
+        "url": "https://arxiv.org/abs/2612.37079",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-22T00:00:00.000Z",
+        "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "77 赞",
+            "published_at": "2026-12-22T00:00:00.000Z",
+            "title": "Parallelizing Flows for One-Pass Action Generation"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.37079",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.37079",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/ky-ji/OneFlow",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.32044": {
+      "tldr": "DiGPro 研究多模态模型连续学习的灾难性遗忘，发现更新集中在旧任务依赖的少量敏感参数时，干扰尤其明显。",
+      "why": "维护近期梯度方向的短缓冲区，估计主方向并削弱与其平行的梯度分量，无需回放旧任务数据或保留旧子空间。",
+      "caveats": "实验范围是 LoRA 多模态持续指令微调；并不保证所有全参数训练或任务顺序下都能消除遗忘。",
+      "updated_at": "2026-12-24T11:47:07.875012+00:00",
+      "item": {
+        "id": "arxiv:2612.32044",
+        "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+        "url": "https://arxiv.org/abs/2612.32044",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-19T00:00:00.000Z",
+        "summary": "A gradient-projection method for LoRA-based multimodal continual instruction tuning reduces catastrophic forgetting by attenuating update components aligned with dominant recent gradient directions.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "58 赞",
+            "published_at": "2026-12-19T00:00:00.000Z",
+            "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.32044",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.32044",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/AMAP-ML/DiGPro",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39625": {
+      "tldr": "Agent-Venus 发布 125B-A6B 和 35B-A3B 两类 MoE Agent，联合优化任务能力、执行权限与内容安全。",
+      "why": "在可执行环境中构造意图、证据、权限的反事实对照训练安全边界；技术报告称大模型在所评 20 项能力基准中的 18 项领先所比较基线。",
+      "caveats": "安全表现基于作者所选的基准与本地复现，不代表真实场景不存在风险；能力和拒答权衡仍需独立评估。",
+      "updated_at": "2026-12-24T11:47:07.970413+00:00",
+      "item": {
+        "id": "arxiv:2612.39625",
+        "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+        "url": "https://arxiv.org/abs/2612.39625",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-23T00:00:00.000Z",
+        "summary": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "51 赞",
+            "published_at": "2026-12-23T00:00:00.000Z",
+            "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.39625",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.39625",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/inclusionAI/Agent-Venus",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.37032": {
+      "tldr": "Touch-AoE 的 FeelFormer 从四帧第一视角 RGB 视频及相机内参联合推断双手姿态、物体表面交互、接触位置与相对触觉响应。",
+      "why": "利用同步动作捕捉和触觉手套监督，将大量普通人类操作视频转为机器人触觉学习所需的结构化标注；论文报告 14 个数据集评估和实物灵巧手验证。",
+      "caveats": "视觉推断的是相对触觉而非真实力传感；未见物体泛化包含定性示例，不代表任意环境中的精确触觉测量。",
+      "updated_at": "2026-12-24T11:47:08.064508+00:00",
+      "item": {
+        "id": "arxiv:2612.37032",
+        "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+        "url": "https://arxiv.org/abs/2612.37032",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-22T00:00:00.000Z",
+        "summary": "FeelFormer jointly predicts hand pose, surface interaction, contact, and tactile response from egocentric RGB video, improving accuracy and generalizing to novel objects.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "31 赞",
+            "published_at": "2026-12-22T00:00:00.000Z",
+            "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.37032",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.37032",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/ant-research/Touch-AoE",
+            "domain": "github.com"
+          }
+        ]
+      }
     }
   }
 }
