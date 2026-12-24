@@ -211,6 +211,95 @@ class NativeBoardsTest(unittest.TestCase):
             cli.main()
         self.assertIn(cid, output.getvalue())
 
+    def test_rss_full_harvest_persists_without_expanding_live_preview_or_queue(self):
+        sid = "openai_blog"
+        entries = [row(f"RSS{i}", i + 1, published_at=(NOW - timedelta(minutes=i+1)).isoformat())
+                   for i in range(9)]
+        out = self.refresh({sid: entries})
+        board = next(b for b in out["boards"] if b["id"] == sid)
+        self.assertEqual([r["title"] for r in board["items"]], [f"RSS{i}" for i in range(5)])
+        self.assertEqual(len(board["preview_items"]), 5)
+        self.assertNotIn("_history_items", board)
+        self.assertEqual(len(self.history(sid)), 9)
+        self.assertEqual(len(self.read("QUEUE_PATH")["items"]), 5)
+        self.assertIn("url:https://example.org/RSS8", {r["id"] for r in self.history(sid)})
+        self.refresh({sid: [row("Next", published_at=(NOW+timedelta(hours=4)).isoformat())]}, NOW+timedelta(hours=4))
+        self.assertEqual(len(self.history(sid)), 10)
+
+    def test_projection_no_collection_or_history_or_clock_change_idempotent(self):
+        self.refresh({"hackernews": [row("Old")]})
+        self.refresh({"hackernews": [row("Current")]}, NOW+timedelta(days=4))
+        old_id, current_id = "url:https://example.org/Old", "url:https://example.org/Current"
+        fetch.write_json(self.paths["SUMMARIES_PATH"], {"summaries": {
+            old_id: {"tldr":"old summary"}, current_id: {"tldr":"current summary"}}})
+        original = self.read("LIVE_JSON_PATH")
+        queue_bytes = self.paths["QUEUE_PATH"].read_bytes()
+        histories_bytes = {p: p.read_bytes() for p in self.paths["HISTORY_DIR"].glob("*.json")}
+        with patch.object(fetch, "collect_boards", side_effect=AssertionError("network forbidden")), patch("sys.argv", ["fetch_candidates.py", "--project-summaries"]), contextlib.redirect_stdout(io.StringIO()):
+            fetch.main()
+        projected = self.read("LIVE_JSON_PATH")
+        self.assertEqual({k:v for k,v in original.items() if k!="items"},
+                         {k:v for k,v in projected.items() if k!="items"})
+        self.assertEqual([{k:v for k,v in it.items() if k!="zh_summary"} for it in original["items"]],
+                         [{k:v for k,v in it.items() if k!="zh_summary"} for it in projected["items"]])
+        self.assertEqual(projected["items"][0]["zh_summary"]["tldr"], "current summary")
+        self.assertEqual({it["id"] for it in self.read("ANALYSES_PATH")["items"]}, {old_id,current_id})
+        self.assertEqual(self.paths["QUEUE_PATH"].read_bytes(), queue_bytes)
+        self.assertEqual({p: p.read_bytes() for p in histories_bytes}, histories_bytes)
+        saved = [self.paths[k].read_bytes() for k in ("LIVE_JSON_PATH","ANALYSES_PATH")]
+        fetch.project_summaries(NOW+timedelta(days=8))
+        self.assertEqual(saved,[self.paths[k].read_bytes() for k in ("LIVE_JSON_PATH","ANALYSES_PATH")])
+
+    def test_projection_picks_latest_approval_without_changing_metadata(self):
+        self.refresh({"hackernews": [row("Title")]})
+        cid = "url:https://example.org/Title"
+        fetch.write_json(self.paths["SUMMARIES_PATH"], {"summaries": {cid: {"tldr": "first"}}})
+        fetch.project_summaries(NOW+timedelta(hours=1))
+        old_archive = self.read("ANALYSES_PATH")["items"][0]
+        fetch.write_json(self.paths["SUMMARIES_PATH"], {"summaries": {cid: {"tldr": "new approval"}}})
+        fetch.project_summaries(NOW+timedelta(hours=2))
+        archive = self.read("ANALYSES_PATH")["items"][0]
+        self.assertEqual(archive["zh_summary"]["tldr"], "new approval")
+        self.assertEqual({k:v for k,v in old_archive.items() if k!="zh_summary"},
+                         {k:v for k,v in archive.items() if k!="zh_summary"})
+
+    def test_offline_structured_summary_handoff_and_validation(self):
+        cid = "url:https://example.org/Example"
+        self.refresh({"hackernews": [row("Example", summary="raw excerpt")]})
+        with patch("sys.argv", ["brief_cli.py","prepare-summary","--id",cid]), contextlib.redirect_stdout(io.StringIO()) as output:
+            cli.main()
+        excerpt = json.loads(output.getvalue())
+        self.assertEqual(excerpt["input_kind"], "source_excerpt")
+        self.assertEqual(excerpt["text"], "raw excerpt")
+        self.assertTrue(excerpt["requires_review"])
+        article = self.paths["LIVE_JSON_PATH"].parent / "article.html"
+        article.write_text("<html><nav>Unrelated</nav><main><h1>Example</h1><p>Original result</p><script>bad</script></main></html>")
+        with patch("sys.argv", ["brief_cli.py","prepare-summary","--id",cid,"--article-file",str(article),"--format","html"]), contextlib.redirect_stdout(io.StringIO()) as output:
+            cli.main()
+        payload = json.loads(output.getvalue())
+        self.assertEqual(payload["input_kind"], "supplied_html_text")
+        self.assertEqual(payload["text"], "Example\nOriginal result")
+        self.assertNotEqual(payload["input_sha256"], excerpt["input_sha256"])
+        self.assertFalse(payload["truncated"])
+        analysis = article.with_suffix(".json")
+        report = dict(tldr="中文", why="原因", caveats="局限", evidence_urls=["https://example.org/Example"],
+                      input_sha256=payload["input_sha256"], input_kind=payload["input_kind"], model="offline-test")
+        analysis.write_text(json.dumps(report))
+        live_before = self.paths["LIVE_JSON_PATH"].read_bytes()
+        self.assertFalse(self.paths["SUMMARIES_PATH"].exists())
+        with patch("sys.argv", ["brief_cli.py","set-summary","--id",cid,"--analysis-json",str(analysis)]), contextlib.redirect_stdout(io.StringIO()):
+            cli.main()
+        self.assertEqual(live_before, self.paths["LIVE_JSON_PATH"].read_bytes())
+        saved = self.read("SUMMARIES_PATH")["summaries"][cid]
+        self.assertEqual(saved["evidence_urls"], report["evidence_urls"])
+        self.assertEqual(saved["input_sha256"], payload["input_sha256"])
+        before = self.paths["SUMMARIES_PATH"].read_bytes()
+        report["evidence_urls"] = ["javascript:alert(1)"]
+        analysis.write_text(json.dumps(report))
+        with patch("sys.argv", ["brief_cli.py","set-summary","--id",cid,"--analysis-json",str(analysis)]), self.assertRaises(SystemExit):
+            cli.main()
+        self.assertEqual(self.paths["SUMMARIES_PATH"].read_bytes(), before)
+
     def test_cli_window_and_summary_skip(self):
         self.refresh({"hackernews": [row("Old", 5)]})
         self.refresh({"hackernews": [row("New", 1)]}, NOW + timedelta(hours=4))
@@ -301,6 +390,36 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(fetch.parse_feed(b"<rss><channel/></rss>", NOW), [])
         with self.assertRaises(ValueError):
             fetch.parse_feed(b"<html/>", NOW)
+
+    def test_feedparser_atom_relative_fields_and_rss_complete_result(self):
+        atom = b"""<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://example.org/">
+          <entry><title>Article</title><link rel="self" href="feed"/><link rel="alternate" href="story"/>
+          <published>2026-12-24T02:00:00+08:00</published><summary type="html">&lt;b&gt;Intro&lt;/b&gt;</summary></entry></feed>"""
+        result = fetch.parse_feed(atom, NOW)
+        self.assertEqual(result[0]["url"], "https://example.org/story")
+        self.assertEqual(result[0]["summary"], "Intro")
+        self.assertEqual(result[0]["published_at"], "2026-12-23T18:00:00+00:00")
+        raw = ('<rss version="2.0"><channel>' + ''.join(
+            f'<item><title>RSS{i}</title><link>https://example.org/{i}</link><pubDate>Thu, 24 Dec 2026 0{i}:00:00 GMT</pubDate></item>'
+            for i in range(8)) + '</channel></rss>').encode()
+        entries = fetch.parse_feed(raw, NOW)
+        self.assertEqual(len(entries), 8)
+        self.assertEqual([r["rank"] for r in entries], list(range(1,9)))
+        self.assertEqual(entries[0]["title"], "RSS7")
+        with self.assertRaises(ValueError):
+            fetch.parse_feed(b"<rss><channel><item></rss>", NOW)
+
+    def test_github_html_structure_and_true_native_rank(self):
+        markup = ('<article class="extra Box-row"><h2><a href="/o/p"><span>o</span>/p</a></h2>'
+                  '<p class="muted col-9">Native description</p><span>1,234 stars today</span></article>'
+                  '<article class="Box-row"><h2><a href="/z/q">z/q</a></h2></article>')
+        result = fetch.parse_github(markup)
+        self.assertEqual([(r["title"],r["rank"]) for r in result], [("o/p",1),("z/q",2)])
+        self.assertEqual(result[0]["signal"], "今日 +1,234 ★")
+        self.assertEqual(result[0]["summary"], "Native description")
+        self.assertEqual(result[1]["signal"], "今日趋势")
+        with self.assertRaises(ValueError):
+            fetch.parse_github("<html>layout changed</html>")
 
     def test_transluce_semantic_cards(self):
         raw = '<article><p><span>Dec 18, 2026</span></p><h3><a href="/research-example">Research</a></h3></article>' \

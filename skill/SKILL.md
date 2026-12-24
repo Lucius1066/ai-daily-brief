@@ -9,7 +9,7 @@ Repository: Lucius1066/ai-daily-brief.
 
 ## Summary-only mode (usual daily enrichment)
 
-The website refreshes every 4h without an LLM. Its main boards are the **native HN, alphaXiv Hot, HF Daily Papers page top 5**, and secondary sources have their own lists and permanent histories. There is no common heat index, recommendation system, or personalized ranking. Never change the native rank/order, fill unavailable boards with other sources, or generate claims from popularity.
+The website refreshes every 4h at minute 17 without an LLM; approved summaries merged to main trigger a separate summary-only projection in the same serialized workflow. Its main boards are the **native HN, alphaXiv Hot, HF Daily Papers page top 5**, and secondary sources have their own lists and permanent histories. There is no common heat index, recommendation system, or personalized ranking. Never change the native rank/order, fill unavailable boards with other sources, or generate claims from popularity.
 
 1. Pull latest main. Inspect candidates from each source as needed:
    ```bash
@@ -26,7 +26,8 @@ The website refreshes every 4h without an LLM. Its main boards are the **native 
    python scripts/brief_cli.py set-summary --id "arxiv:2612.37438" --tldr "..." --why "..." --caveats "..."
    ```
    Include original links in the analysis when useful. Multiple boards use the same canonical ID, so write the summary once.
-5. Commit **only `data/summaries.json`** from a fresh branch and open a PR for the owner to approve. Do not automatically merge. Do not manually edit `docs/data/live.json`, `docs/data/analyses.json`, `docs/data/source-history/`, or the candidate queue; the 4h workflow owns these generated data files. Do not send a Discussions notification or alter preferences as part of this mode. The next successful refresh after merge projects the approved summary, even if the article has already left the native boards.
+   Optionally, for caller-provided local original article text/HTML, `brief_cli.py prepare-summary --id ... --article-file ... --format html` exports bounded evidence and its input hash; `set-summary --id ... --analysis-json reviewed.json` imports reviewed structured fields with evidence URLs. Neither command calls a model or fetches originals. Without a supplied original, the extracted input is only a source excerpt, not full-source verification. Install `requirements.txt` before collecting sources or extracting local HTML.
+5. Commit **only `data/summaries.json`** from a fresh branch and open a PR for the owner to approve. Do not automatically merge. Do not manually edit `docs/data/live.json`, `docs/data/analyses.json`, `docs/data/source-history/`, or the candidate queue; the 4h workflow owns these generated data files. Do not send a Discussions notification or alter preferences as part of this mode. The merge-triggered projection (and the next successful 4h refresh as fallback) publishes the approved summary even if the article has left the native boards. Never treat a summary projection as a new source observation.
 
 ## Historical daily forum brief (only when separately requested)
 

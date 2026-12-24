@@ -2,28 +2,46 @@ name: Refresh 4h Live Feed
 
 on:
   schedule:
-    # Every 4 hours (UTC 00/04/08/12/16/20 -> Beijing 08/12/16/20/00/04)
-    - cron: "0 */4 * * *"
+    # Avoid GitHub's top-of-hour congestion; UTC 00:17/04:17/... -> Beijing 08:17/12:17/...
+    - cron: "17 */4 * * *"
+  push:
+    branches: [main]
+    paths:
+      - data/summaries.json
   workflow_dispatch:
+    inputs:
+      summary_only:
+        description: "Only project approved summaries; do not collect source boards"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
+# Only one writer owns generated projections. Do not cancel an active refresh
+# just because an approved summary arrives during that refresh.
 concurrency:
   group: live-feed-refresh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh-live:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout latest main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+
+      - name: Install source parsers
+        run: python -m pip install -r requirements.txt
 
       - name: Run offline feed regression tests
         run: |
@@ -31,18 +49,29 @@ jobs:
           node tests/test_frontend.cjs
 
       - name: Fetch multi-source 4h snapshot
+        if: github.event_name != 'push' && !inputs.summary_only
         run: python scripts/fetch_candidates.py --live
 
-      - name: Commit updated live snapshot if changed
+      - name: Project approved summaries
+        if: github.event_name == 'push' || inputs.summary_only
+        run: python scripts/fetch_candidates.py --project-summaries
+
+      - name: Commit generated data if changed
         run: |
           git config user.name "ai-daily-brief-bot"
           git config user.email "bot@users.noreply.github.com"
           git add docs/data/live.json docs/data/analyses.json docs/data/source-history data/candidate_queue.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
+          if ! git diff --cached --quiet; then
+            git commit -m "live: update generated feed data"
           fi
-          git commit -m "live: refresh 4h snapshot"
-          # Summary PRs edit a different file, but may merge while fetching.
-          # Retry a non-fast-forward push via rebase; fail safely on any conflict.
-          git push || (git pull --rebase && git push)
+          # A summary PR may merge after checkout. Rebase, then project the latest
+          # approved cache again before pushing; never regenerate the source clock.
+          if ! git push; then
+            git pull --rebase
+            python scripts/fetch_candidates.py --project-summaries
+            git add docs/data/live.json docs/data/analyses.json
+            if ! git diff --cached --quiet; then
+              git commit -m "live: project concurrently approved summaries"
+            fi
+            git push
+          fi

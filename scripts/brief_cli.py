@@ -12,7 +12,9 @@ Avoids hand-editing JSON files inside an agent sandbox:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -123,19 +125,8 @@ def cmd_top(args: argparse.Namespace) -> None:
             print(f"    last_observed={it['last_observed_at']}")
 
 
-def cmd_set_summary(args: argparse.Namespace) -> None:
-    data = load_json(SUMMARIES_PATH, {"summaries": {}})
-    summaries = data.setdefault("summaries", {})
-    cid = args.id.strip()
-    if not cid:
-        raise SystemExit("Provide a nonempty candidate ID")
-    entry = {
-        "tldr": args.tldr.strip(),
-        "why": args.why.strip(),
-        "caveats": args.caveats.strip(),
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-    }
-    old = summaries.get(cid)
+def find_candidate(cid, old=None):
+    """Resolve known article metadata without querying a source or a model."""
     item = old.get("item") if isinstance(old, dict) else None
     queue = load_json(QUEUE_PATH, {"items": {}})
     item = (queue.get("items") or {}).get(cid, {}).get("item") or item
@@ -150,13 +141,109 @@ def cmd_set_summary(args: argparse.Namespace) -> None:
             if record:
                 item = history_detail(history_data["source"], record)
                 break
+    return {k: v for k, v in item.items() if k != "zh_summary"} if item else None
+
+
+def cmd_prepare_summary(args):
+    """Export bounded, labeled evidence for a caller-chosen summarizer; never call it."""
+    summaries = load_json(SUMMARIES_PATH, {"summaries": {}}).get("summaries") or {}
+    cid = args.id.strip()
+    item = find_candidate(cid, summaries.get(cid))
+    if not item:
+        raise SystemExit("Unknown candidate ID")
+    if args.article_file:
+        path = Path(args.article_file)
+        if path.stat().st_size > 5_000_000:
+            raise SystemExit("Article file exceeds 5 MB; supply extracted text instead")
+        body = path.read_text(encoding="utf-8")
+        kind = "supplied_text"
+        if args.format == "html":
+            from bs4 import BeautifulSoup
+            soup = BeautifulSoup(body, "html.parser")
+            for node in soup.select("script, style, nav, footer, noscript"):
+                node.decompose()
+            scope = soup.select_one("main") or soup.select_one("article")
+            if not scope:
+                raise SystemExit("No semantic article body; supply extracted text instead")
+            body = scope.get_text("\n", strip=True)
+            kind = "supplied_html_text"
+    else:
+        body = item.get("summary", "")
+        kind = "source_excerpt"
+    body = body.strip()
+    if not body:
+        raise SystemExit("No source text available; supply --article-file from the original")
+    bounded = body[:args.max_chars]
+    payload = {"id": cid, "title": item["title"], "source_url": item["url"],
+               "links": item.get("links", []), "text": bounded, "input_kind": kind,
+               "truncated": len(body) > len(bounded),
+               "input_sha256": hashlib.sha256(bounded.encode("utf-8")).hexdigest(),
+               "requires_review": True,
+               "output_fields": ["tldr", "why", "caveats", "evidence_urls"]}
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+
+
+def validate_analysis(value):
+    """Validate structured offline model/agent output; not a factuality judge."""
+    if not isinstance(value, dict):
+        raise ValueError("Analysis JSON must be an object")
+    result = {}
+    for key in ("tldr", "why", "caveats"):
+        if not isinstance(value.get(key), str) or not value[key].strip():
+            raise ValueError(f"Analysis requires nonempty {key}")
+        if len(value[key]) > 4000:
+            raise ValueError(f"{key} exceeds 4000 characters")
+        result[key] = value[key].strip()
+    evidence = value.get("evidence_urls")
+    if not isinstance(evidence, list) or not evidence or len(evidence) > 10:
+        raise ValueError("Provide 1–10 reviewed evidence URLs")
+    for url in evidence:
+        if not isinstance(url, str) or urlparse(url).scheme not in ("http", "https") or not urlparse(url).hostname:
+            raise ValueError("Evidence must use HTTP(S) URLs")
+    result["evidence_urls"] = list(dict.fromkeys(evidence))
+    digest = value.get("input_sha256")
+    if digest is not None:
+        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError("Invalid input_sha256")
+        result["input_sha256"] = digest
+    if value.get("model") is not None:
+        if not isinstance(value["model"], str) or not value["model"].strip() or len(value["model"]) > 200:
+            raise ValueError("Invalid model label")
+        result["model"] = value["model"].strip()
+    if value.get("input_kind") is not None:
+        if value["input_kind"] not in ("supplied_text", "supplied_html_text", "source_excerpt"):
+            raise ValueError("Invalid input_kind")
+        result["input_kind"] = value["input_kind"]
+        if value["input_kind"] == "source_excerpt" and "简介" not in result["tldr"]:
+            raise ValueError("Excerpt-only analysis must label its TLDR as 简介; do not claim a full-source review")
+    return result
+
+
+def cmd_set_summary(args: argparse.Namespace) -> None:
+    data = load_json(SUMMARIES_PATH, {"summaries": {}})
+    summaries = data.setdefault("summaries", {})
+    cid = args.id.strip()
+    if not cid:
+        raise SystemExit("Provide a nonempty candidate ID")
+    item = find_candidate(cid, summaries.get(cid))
+    if args.analysis_json:
+        if not item:
+            raise SystemExit("Structured analysis requires a known candidate ID")
+        try:
+            entry = validate_analysis(load_json(Path(args.analysis_json), None))
+        except (ValueError, OSError) as exc:
+            raise SystemExit(str(exc)) from exc
+    else:
+        if not args.tldr.strip():
+            raise SystemExit("Provide a nonempty summary")
+        entry = {"tldr": args.tldr.strip(), "why": args.why.strip(), "caveats": args.caveats.strip()}
+    entry["updated_at"] = datetime.now(timezone.utc).isoformat()
     if item:
-        # Preserve the context even if this item rolls out of the 48h queue
-        # before the PR is approved. Do not duplicate the Chinese analysis.
-        entry["item"] = {k: v for k, v in item.items() if k != "zh_summary"}
+        # Keep context even if this article leaves the candidate window before approval.
+        entry["item"] = item
     summaries[cid] = entry
     save_json(SUMMARIES_PATH, data)
-    print(f"Saved Chinese summary for {cid} in data/summaries.json. Next refresh projects it to the site.")
+    print(f"Saved Chinese summary for {cid} in data/summaries.json. Approval on main triggers a summary-only projection.")
 
 
 def cmd_set_pref(args: argparse.Namespace) -> None:
@@ -232,9 +319,18 @@ def main() -> None:
     p_top.add_argument("--source", choices=SOURCE_ORDER, help="Show only one source in native order.")
     p_top.set_defaults(func=cmd_top)
 
-    p_sum = sub.add_parser("set-summary", help="Write Chinese summary into data/summaries.json; refresh projects it to the site.")
+    p_prepare = sub.add_parser("prepare-summary", help="Export known metadata and supplied original text, with no network/model calls.")
+    p_prepare.add_argument("--id", required=True)
+    p_prepare.add_argument("--article-file", help="Optional local original HTML or extracted text, obtained separately")
+    p_prepare.add_argument("--format", choices=["text", "html"], default="text")
+    p_prepare.add_argument("--max-chars", type=int, choices=range(1, 100001), metavar="1..100000", default=24000)
+    p_prepare.set_defaults(func=cmd_prepare_summary)
+
+    p_sum = sub.add_parser("set-summary", help="Write Chinese summary cache; approval on main projects it to the site.")
     p_sum.add_argument("--id", required=True, help="Canonical ID (e.g. arxiv:2612.37438 or url:...).")
-    p_sum.add_argument("--tldr", required=True, help="Core Chinese summary (2-3 sentences).")
+    summary_input = p_sum.add_mutually_exclusive_group(required=True)
+    summary_input.add_argument("--tldr", help="Core Chinese summary (2-3 sentences).")
+    summary_input.add_argument("--analysis-json", help="Import a reviewed structured analysis JSON from a local file.")
     p_sum.add_argument("--why", default="", help="Why it matters.")
     p_sum.add_argument("--caveats", default="", help="Key facts and limitations.")
     p_sum.set_defaults(func=cmd_set_summary)
