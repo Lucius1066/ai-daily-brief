@@ -2,6 +2,8 @@
   const state = {
     data: null,
     live: null,
+    analyses: [],
+    savedLive: loadJSON("adb_saved_live", {}),
     nav: "all",
     category: "",
     source: "",
@@ -132,6 +134,22 @@
     return map;
   }
 
+  function allLiveItems() {
+    const items = new Map(Object.values(state.savedLive).map((it) => [it.id, it]));
+    for (const it of state.analyses) items.set(it.id, it);
+    for (const it of (state.live && state.live.items) || []) items.set(it.id, it);
+    return [...items.values()];
+  }
+
+  function rememberLiveItem(item) {
+    if (state.bookmarks.includes(item.id) || (state.notes[item.id] || []).length) {
+      state.savedLive[item.id] = item;
+    } else {
+      delete state.savedLive[item.id];
+    }
+    saveJSON("adb_saved_live", state.savedLive);
+  }
+
   function toggleBookmark(topicId) {
     const idx = state.bookmarks.indexOf(topicId);
     if (idx >= 0) state.bookmarks.splice(idx, 1);
@@ -216,7 +234,7 @@
 
     document.querySelectorAll("[data-nav]").forEach((btn) => {
       const isLiveNav = btn.dataset.nav === "live" && state.sort === "live";
-      const isActive = isLiveNav || (state.sort !== "live" && !state.category && !state.date && state.nav === btn.dataset.nav);
+      const isActive = isLiveNav || (state.sort !== "live" && state.sort !== "archive" && !state.category && !state.date && state.nav === btn.dataset.nav);
       btn.classList.toggle("active", isActive);
       btn.onclick = () => {
         if (btn.dataset.nav === "live") {
@@ -224,7 +242,7 @@
           state.nav = "all";
         } else {
           state.nav = btn.dataset.nav;
-          if (state.sort === "live") state.sort = "latest";
+          if (state.sort === "live" || state.sort === "archive") state.sort = "latest";
         }
         state.category = "";
         state.date = "";
@@ -237,7 +255,7 @@
       btn.onclick = () => {
         state.category = state.category === btn.dataset.cat ? "" : btn.dataset.cat;
         state.nav = "all";
-        if (state.sort === "live" || state.sort === "categories") state.sort = "latest";
+        if (state.sort === "live" || state.sort === "archive" || state.sort === "categories") state.sort = "latest";
         document.getElementById("d-layout").classList.remove("sidebar-open");
         goHome();
       };
@@ -246,7 +264,7 @@
     dateEl.querySelectorAll("[data-date]").forEach((btn) => {
       btn.onclick = () => {
         state.date = state.date === btn.dataset.date ? "" : btn.dataset.date;
-        if (state.sort === "live" || state.sort === "categories") state.sort = "latest";
+        if (state.sort === "live" || state.sort === "archive" || state.sort === "categories") state.sort = "latest";
         document.getElementById("d-layout").classList.remove("sidebar-open");
         goHome();
       };
@@ -265,11 +283,9 @@
         if (!map.has(s.id)) map.set(s.id, s);
       }
     }
-    if (state.live && Array.isArray(state.live.items)) {
-      for (const it of state.live.items) {
-        for (const s of it.sources || []) {
-          if (!map.has(s.id)) map.set(s.id, s);
-        }
+    for (const it of allLiveItems()) {
+      for (const s of it.sources || []) {
+        if (!map.has(s.id)) map.set(s.id, s);
       }
     }
     return Array.from(map.values());
@@ -279,6 +295,12 @@
     let list = [...state.data.topics];
 
     if (state.nav === "bookmarks") {
+      list.push(...allLiveItems().map((item) => ({
+        ...item, liveEntry: true, category: "实时条目", pinned: false,
+        date: String(item.published_at || item.first_seen_at || "").slice(0, 10),
+        excerpt: item.summary || "",
+        raw_markdown: JSON.stringify(item.zh_summary || {}),
+      })));
       list = list.filter((t) => state.bookmarks.includes(t.id) || (state.notes[t.id] && state.notes[t.id].length));
     }
     if (state.category) {
@@ -348,7 +370,7 @@
             <td class="main-link">
               <div class="link-top-line">
                 ${t.pinned ? '<span class="pin-mark" title="置顶">📌</span>' : ""}
-                <a class="topic-title ${visited}" href="#/topic/${encodeURIComponent(t.id)}">${esc(t.title)}</a>
+                <a class="topic-title ${visited}" href="#/${t.liveEntry ? "live" : "topic"}/${encodeURIComponent(t.id)}">${esc(t.title)}</a>
               </div>
               <div class="link-bottom-line">
                 <span class="badge-category" data-cat-jump="${esc(t.category)}">
@@ -370,26 +392,31 @@
     const showFilters = state.sort !== "categories";
     const navHtml = `
       <div class="navigation-container">
-        ${showFilters && state.sort !== "live" ? `<select id="cat-select" class="d-select" aria-label="板块筛选">${catOptions}</select>` : ""}
+        ${showFilters && state.sort !== "live" && state.sort !== "archive" ? `<select id="cat-select" class="d-select" aria-label="板块筛选">${catOptions}</select>` : ""}
         ${showFilters ? `<select id="src-select" class="d-select" aria-label="来源筛选">${srcOptions}</select>` : ""}
         <div class="nav-tabs">
           <button class="nav-tab ${state.sort === "latest" ? "active" : ""}" data-sort="latest">最新</button>
           <button class="nav-tab ${state.sort === "live" ? "active" : ""}" data-sort="live">实时</button>
+          <button class="nav-tab ${state.sort === "archive" ? "active" : ""}" data-sort="archive">已分析</button>
           <button class="nav-tab ${state.sort === "top" ? "active" : ""}" data-sort="top">热门</button>
           <button class="nav-tab ${state.sort === "consensus" ? "active" : ""}" data-sort="consensus">跨榜</button>
           <button class="nav-tab ${state.sort === "categories" ? "active" : ""}" data-sort="categories">板块</button>
         </div>
       </div>`;
 
-    if (state.sort === "live") {
+    if (state.sort === "live" || state.sort === "archive") {
+      const isArchive = state.sort === "archive";
       const liveData = state.live;
-      let liveItems = liveData && Array.isArray(liveData.items) ? [...liveData.items] : [];
+      let liveItems = isArchive
+        ? allLiveItems().filter((it) => it.zh_summary).sort((a, b) =>
+            String(b.zh_summary.updated_at || "").localeCompare(String(a.zh_summary.updated_at || "")))
+        : liveData && Array.isArray(liveData.items) ? [...liveData.items] : [];
       if (state.source) {
         liveItems = liveItems.filter((it) => (it.sources || []).some((s) => s.id === state.source));
       }
       if (state.search.trim()) {
         const q = state.search.trim().toLowerCase();
-        liveItems = liveItems.filter((it) => `${it.title} ${it.summary || ""}`.toLowerCase().includes(q));
+        liveItems = liveItems.filter((it) => [it.title, it.summary, JSON.stringify(it.zh_summary || {})].join(" ").toLowerCase().includes(q));
       }
 
       const statuses = (liveData && liveData.source_status) || {};
@@ -400,9 +427,9 @@
         .map((it) => {
           const visited = state.visited.includes(it.id) ? "visited" : "";
           const badge =
-            it.status === "new"
+            !isArchive && it.status === "new"
               ? '<span class="badge-velocity is-new">NEW</span>'
-              : it.status === "rising" && it.rank_delta > 0
+              : !isArchive && it.status === "rising" && it.rank_delta > 0
                 ? `<span class="badge-velocity is-rising">↑${it.rank_delta}</span>`
                 : "";
           const avatars = (it.sources || [])
@@ -441,16 +468,16 @@
 
       outlet.innerHTML = `
         ${navHtml}
-        <div class="live-meta-bar">
+        ${isArchive ? '<div class="live-meta-bar">已核实中文分析归档 · 所列热度为最近一次观测值</div>' : `        <div class="live-meta-bar">
           <span><span class="live-dot"></span>每 ${liveData ? liveData.cadence_hours || 4 : 4} 小时自动刷新 · 上次更新 ${esc(formatFullTime(liveData && liveData.generated_at))}</span>
           <span>信源健康 ${okSrc}/${totalSrc} · 热度已归一化 (0–100)</span>
-        </div>
+        </div>`}
         ${
           liveItems.length
             ? `<table class="topic-list">
                 <thead>
                   <tr>
-                    <th>实时候选（点进看分析与引用卡片）</th>
+                    <th>${isArchive ? "已分析条目（点进看原文和局限）" : "实时候选（点进看分析与引用卡片）"}</th>
                     <th class="posters"></th>
                     <th class="num" title="统一 0–100 跨榜归一化热度指数">热度</th>
                     <th class="num col-sources">榜数</th>
@@ -556,6 +583,7 @@
     outlet.querySelectorAll("[data-sort]").forEach((btn) => {
       btn.onclick = () => {
         state.sort = btn.dataset.sort;
+        if (state.sort === "live" || state.sort === "archive") state.nav = "all";
         renderSidebar();
         renderList();
       };
@@ -745,7 +773,8 @@
 
   function renderLiveDetail(liveId) {
     const liveItems = (state.live && state.live.items) || [];
-    const item = liveItems.find((it) => it.id === liveId);
+    const isCurrent = liveItems.some((it) => it.id === liveId);
+    const item = allLiveItems().find((it) => it.id === liveId);
     const outlet = document.getElementById("main-outlet");
     if (!item) {
       outlet.innerHTML = `<div class="empty-msg">该实时条目已滑出最新榜单 · <a href="#/">返回列表</a></div>`;
@@ -828,7 +857,7 @@
         <div class="link-bottom-line">
           <span class="badge-category">
             <span class="cat-box" style="background:${esc(mainSrc.color)}"></span>
-            实时热榜
+            ${isCurrent ? "实时热榜" : "历史条目（非实时排名）"}
           </span>
           ${(item.sources || []).map((s) => `<span class="discourse-tag">${esc(s.label)}</span>`).join("")}
           <span class="discourse-tag">热度指数 ${esc(item.heat_index)} / 100</span>
@@ -850,7 +879,7 @@
 
               <div class="signal-kv-list">
                 <span><strong>最早发布：</strong>${esc(formatFullTime(item.published_at))}</span>
-                <span><strong>首次发现：</strong>${esc(formatFullTime(item.first_seen_at))}（持续 ${item.seen_runs || 1} 轮）</span>
+                <span><strong>首次发现：</strong>${esc(formatFullTime(item.first_seen_at))}（持续 ${item.consecutive_runs || item.seen_runs || 1} 轮）</span>
                 <span><strong>覆盖：</strong>${item.source_count || 1} 榜</span>
               </div>
 
@@ -898,6 +927,7 @@
 
     document.getElementById("bm-btn").onclick = () => {
       toggleBookmark(item.id);
+      rememberLiveItem(item);
       renderLiveDetail(item.id);
     };
 
@@ -911,6 +941,7 @@
         time: new Date().toLocaleString("zh-CN", { hour12: false }),
       });
       saveJSON("adb_notes", state.notes);
+      rememberLiveItem(item);
       renderLiveDetail(item.id);
     };
 
@@ -918,6 +949,7 @@
       btn.onclick = () => {
         state.notes[item.id].splice(Number(btn.dataset.delNote), 1);
         saveJSON("adb_notes", state.notes);
+        rememberLiveItem(item);
         renderLiveDetail(item.id);
       };
     });
@@ -947,14 +979,21 @@
 
     try {
       const ts = Date.now();
-      const [forumResp, liveResp] = await Promise.all([
+      const [forumResp, liveResp, archiveResp] = await Promise.all([
         fetch("data/forum.json?t=" + ts),
         fetch("data/live.json?t=" + ts).catch(() => null),
+        fetch("data/analyses.json?t=" + ts).catch(() => null),
       ]);
       if (!forumResp.ok) throw new Error(`HTTP ${forumResp.status}`);
       state.data = await forumResp.json();
       if (liveResp && liveResp.ok) {
         state.live = await liveResp.json();
+      }
+      if (archiveResp && archiveResp.ok) {
+        try { state.analyses = (await archiveResp.json()).items || []; } catch {}
+      }
+      for (const it of allLiveItems()) {
+        if (state.bookmarks.includes(it.id) || (state.notes[it.id] || []).length) rememberLiveItem(it);
       }
       render();
     } catch (err) {

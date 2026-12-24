@@ -7,6 +7,15 @@ description: Aggregate frontier AI & engineering trends from Hugging Face Daily 
 
 Use this skill whenever triggered by a daily schedule or asked to generate and publish a new AI frontier morning brief (`早报`) into this repository (`Lucius1066/ai-daily-brief`).
 
+## Live Chinese analyses (summary-only mode)
+
+When asked to enrich the 4h live board rather than publish a new daily forum post:
+1. Pull the latest main and run `python scripts/brief_cli.py top --window-hours 24 --limit 15 --missing-summary`.
+   This uses observed candidates across the whole recent window, not just the current top 35. The window starts accumulating at the first successful refresh after upgrading.
+2. Check outstanding summary PRs and skip their IDs. Select 5–10 worthwhile primary sources, including significant official launches and promising work which may not yet be popular. Two subagents read different subsets; cross-check disputed claims only.
+3. Write each verified analysis with `set-summary` as below. **Commit only `data/summaries.json`**, open a PR for approval, and do not edit `docs/data/live.json`, `docs/data/analyses.json`, the candidate queue or lifecycle state. The 4h job projects approved analyses to the site, including previously reviewed articles which have dropped off the board.
+4. Do not post to GitHub Discussions or modify user preferences as part of summary-only mode.
+
 ## Core Principles
 
 1. **Evidence over hype**: Popularity on a ranking board is only a discovery signal, never proof of quality. Always inspect the primary source (paper HTML/abstract, GitHub README, or official lab post) before recommending an item.
@@ -101,7 +110,7 @@ Optionally, to backfill Chinese analyses on the 4-hour **Live** feed detail page
 # 1. Inspect top live items that still lack a Chinese summary
 python scripts/brief_cli.py top --limit 10 --missing-summary
 
-# 2. Save verified Chinese analysis (auto-syncs data/summaries.json and docs/data/live.json)
+# 2. Save verified Chinese analysis (only writes data/summaries.json; next refresh publishes it)
 python scripts/brief_cli.py set-summary --id "arxiv:2612.37438" --tldr "..." --why "..." --caveats "..."
 
 # 3. Adjust user interest weights when asked (e.g. boost or demote topics/sources)
