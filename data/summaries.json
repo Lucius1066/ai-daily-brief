@@ -753,6 +753,3010 @@
           }
         ]
       }
+    },
+    "url:https://devin.ai/blog/neon-vs-opus": {
+      "tldr": "Cognition 在 Devin 真实会话中比较 Gemini 4 Neon 与 Claude Opus 5.5：两者编程基准相近，但 Neon 更少越界、少让用户纠正，任务完成率相对增 4.8%。",
+      "why": "作者将体验差异归于工作方式而非代码能力；已开 PR 的合并率相近。",
+      "caveats": "部分流量初始随机分配，后续路由比例变化；体验标签多由 LLM 裁判生成，非全行业结论。",
+      "updated_at": "2026-12-24T12:05:31.901233+00:00",
+      "item": {
+        "id": "url:https://devin.ai/blog/neon-vs-opus",
+        "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+        "url": "https://devin.ai/blog/neon-vs-opus",
+        "summary": "",
+        "published_at": "2026-12-23T23:51:07+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://devin.ai/blog/neon-vs-opus",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "devin.ai"
+          },
+          {
+            "label": "Hacker News 社区讨论",
+            "domain": "news.ycombinator.com",
+            "url": "https://news.ycombinator.com/item?id=51030851",
+            "kind": "discussion"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "url:https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e": {
+      "tldr": "JAMA 报道，美国 DEA 为符合资格的医务人员建立永久远程开具管制药物处方制度，不再一律要求首次面诊。",
+      "why": "新增专门注册与记录、报告及处方监测要求，以兼顾远程就医和监管。",
+      "caveats": "是美国政策新闻，非医疗建议；具体适用条件需核对正式规则。原文摘要：https://cdn.jamanetwork.com/article-minimal/2858623",
+      "updated_at": "2026-12-24T12:05:32.126075+00:00",
+      "item": {
+        "id": "url:https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+        "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+        "summary": "",
+        "published_at": "2026-12-23T21:18:15+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "jamanetwork.com"
+          },
+          {
+            "label": "Hacker News 社区讨论",
+            "domain": "news.ycombinator.com",
+            "url": "https://news.ycombinator.com/item?id=51029028",
+            "kind": "discussion"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "url:https://pagedout.institute/download/PagedOut_010.pdf": {
+      "tldr": "[简介] Paged Out! 第10期是一份社区制作的免费技术杂志，采用每篇文章一页的形式，覆盖编程技巧、计算机、电子与复古技术等。",
+      "why": "短篇形式适合快速浏览小众技术主题。",
+      "caveats": "已核对出版社的刊物定位，但本期 PDF 未能打开，未逐篇核实内容。",
+      "updated_at": "2026-12-24T12:05:32.355309+00:00",
+      "item": {
+        "id": "url:https://pagedout.institute/download/PagedOut_010.pdf",
+        "title": "Paged Out Issue #10 [pdf]",
+        "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+        "summary": "",
+        "published_at": "2026-12-23T20:57:30+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "pagedout.institute"
+          },
+          {
+            "label": "Hacker News 社区讨论",
+            "domain": "news.ycombinator.com",
+            "url": "https://news.ycombinator.com/item?id=51028780",
+            "kind": "discussion"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "url:https://adriankrebs.ch/hn-lab-sentiment": {
+      "tldr": "作者用分类器追踪 Hacker News 评论对 AI 实验室与模型的褒贬，展示讨论量和正负情绪净差的历史变化。",
+      "why": "可观察开发者社区对不同实验室的情绪变化，非仅看发帖数量。",
+      "caveats": "分类器误差、提及者人群和事件选择会影响结果，不代表总体公众意见。",
+      "updated_at": "2026-12-24T12:05:32.598635+00:00",
+      "item": {
+        "id": "url:https://adriankrebs.ch/hn-lab-sentiment",
+        "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+        "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+        "summary": "",
+        "published_at": "2026-12-23T17:46:50+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "www.adriankrebs.ch"
+          },
+          {
+            "label": "Hacker News 社区讨论",
+            "domain": "news.ycombinator.com",
+            "url": "https://news.ycombinator.com/item?id=51026332",
+            "kind": "discussion"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "url:https://vectorware.com/blog/beating-cuda-with-ordinary-rust": {
+      "tldr": "VectorWare 用普通 Rust 的线程与可移植 SIMD 映射 GPU warp/lane，在 Smith–Waterman 序列比对核心搜索中报告比高度优化的 CUDA 实现快 4%–18%。",
+      "why": "同一套 Rust 源码可跨 CPU 和多个 GPU 使用，降低部分算子工程维护成本。",
+      "caveats": "是厂商针对单一动态规划算法的核心计时，不是所有 CUDA 或 LLM 推理均可提速。",
+      "updated_at": "2026-12-24T12:05:32.878947+00:00",
+      "item": {
+        "id": "url:https://vectorware.com/blog/beating-cuda-with-ordinary-rust",
+        "title": "Beating optimized CUDA with ordinary Rust",
+        "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+        "summary": "",
+        "published_at": "2026-12-23T16:29:20+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "www.vectorware.com"
+          },
+          {
+            "label": "Hacker News 社区讨论",
+            "domain": "news.ycombinator.com",
+            "url": "https://news.ycombinator.com/item?id=51025260",
+            "kind": "discussion"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "url:https://thinkingmachines.ai/news/inkling-interaction": {
+      "tldr": "Thinking Machines Lab 发布 Inkling Interaction，原生实时多模态交互模型持续听看用户，并可并行启动工具或子任务后把结果合回对话。",
+      "why": "将实时互动和任务执行同时进行，而非先停止语音再串行调用。",
+      "caveats": "Playground 已开放尝试，API 仍有访问限制；演示场景不代表所有实时复杂任务都可靠。",
+      "updated_at": "2026-12-24T12:05:33.141581+00:00",
+      "item": {
+        "id": "url:https://thinkingmachines.ai/news/inkling-interaction",
+        "title": "New Inkling Interaction Model",
+        "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+        "domain": "thinkingmachines.ai",
+        "published_at": "2026-12-22T19:03:56+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:14:03.304641+00:00",
+            "signal": "93 分 · 15 评论",
+            "published_at": "2026-12-22T19:03:56+00:00",
+            "title": "New Inkling Interaction Model"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+            "domain": "thinkingmachines.ai"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51011477",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39740": {
+      "tldr": "ALBUM 将多视角 RGB、点选提示和资产库结合，在单次前向中选取匹配的现有 3D 资产并估计位置、旋转和尺度。",
+      "why": "换用资产库无需重新训练，输出场景中的对象可以替换和复用。",
+      "caveats": "依赖候选资产库和点提示；Scan2CAD 场景特定候选下实例平均对齐准确率为 48.4%。",
+      "updated_at": "2026-12-24T12:05:33.297452+00:00",
+      "item": {
+        "id": "arxiv:2612.39740",
+        "title": "ALBUM: Asset Localization By Unified Matching",
+        "url": "https://arxiv.org/abs/2612.39740",
+        "summary": "ALBUM turns image-based room reconstructions into reusable object assets by matching a point-selected object across multiple views to a supplied asset library, then predicting the selected asset’s placement. Its shared representation supports both candidate matching and placement in a single forward pass. On 824 unseen-asset targets, exact-asset Top-1 reaches 72.21%, within the tested benchmark domains and candidate ",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.39740",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.39740",
+            "kind": "paper"
+          },
+          {
+            "label": "GitHub 仓库 (inception3d/album)",
+            "domain": "github.com",
+            "url": "https://github.com/Inception3D/ALBUM",
+            "kind": "repo"
+          },
+          {
+            "label": "alphaXiv 论文讨论页",
+            "domain": "alphaxiv.org",
+            "url": "https://www.alphaxiv.org/abs/2612.39740",
+            "kind": "paper"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.35478": {
+      "tldr": "DMap 从冻结的多视角视觉骨干提取稠密匹配，再用规则像素网格上的优化完成束调整，兼顾深度模型鲁棒性和亚像素几何精度。",
+      "why": "作者报告 ETH3D 相对位姿 AUC@1° 达 88.6%，稠密变量可高效并行处理。",
+      "caveats": "结果依赖所测数据和骨干；论文列为 ICLR 2027 会议论文，代码状态以项目为准。",
+      "updated_at": "2026-12-24T12:05:33.518651+00:00",
+      "item": {
+        "id": "arxiv:2612.35478",
+        "title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+        "url": "https://arxiv.org/abs/2612.35478",
+        "summary": "Deep 3D models provide remarkable global robustness, but direct regression acts as an information bottleneck that discards sub-pixel geometric constraints. Conversely, classical optimization achieves sub-pixel precision but fails to scale to dense correspondences and relies on heuristic, discrete track building. We present DMap, a framework that bridges frozen foundation representations with efficient dense optimizat",
+        "published_at": "2026-12-20T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.35478",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.35478",
+            "kind": "paper"
+          },
+          {
+            "label": "GitHub 仓库 (cvg/dmap)",
+            "domain": "github.com",
+            "url": "https://github.com/cvg/dmap",
+            "kind": "repo"
+          },
+          {
+            "label": "alphaXiv 论文讨论页",
+            "domain": "alphaxiv.org",
+            "url": "https://www.alphaxiv.org/abs/2612.35478",
+            "kind": "paper"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39004": {
+      "tldr": "EFFO 把经济及金融论断、测量、模型与证据前提连接成形式本体，并用可执行的证据门控判断研究结果能否支持新结论。",
+      "why": "可以标示看似相互独立的研究其实共享同一关键假设，避免重复计算证据。",
+      "caveats": "验证主要来自形式推理、控制对照和少量文献案例；不意味着能自动解决所有经济学因果推断。",
+      "updated_at": "2026-12-24T12:05:33.729825+00:00",
+      "item": {
+        "id": "arxiv:2612.39004",
+        "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
+        "url": "https://arxiv.org/abs/2612.39004",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-23T00:00:00.000Z",
+        "summary": "Studies in economics and finance can use the same term for different quantities or agree on an estimate while sharing the assumption that governs its interpretation. The Economic and Financial Foundational Ontology (EFFO) connects economic propositions to their models, measurements and evidential warrants. It spans four foundations, eight core modules and 39 subject areas (1,905 classes, 493 object properties). An ex",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:14:03.304641+00:00",
+            "signal": "0 赞",
+            "published_at": "2026-12-23T00:00:00.000Z",
+            "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.39004",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.39004",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/hichamelkaissi/effo",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39690": {
+      "tldr": "Session Master Kit 用长期主代理、跨供应商工作代理和人类决策者，借助追加式任务账本、接续笔记与检索索引维持跨会话自主循环。",
+      "why": "作者在四个项目中记录 1498 项任务，已完成1409项；主会话平均上下文由约38万降至18.5万 token。",
+      "caveats": "单一开发者项目案例，时间段对比可能有任务难度差异；不是受控的通用能力提升。",
+      "updated_at": "2026-12-24T12:05:33.881139+00:00",
+      "item": {
+        "id": "arxiv:2612.39690",
+        "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+        "url": "https://arxiv.org/abs/2612.39690",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-23T00:00:00.000Z",
+        "summary": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from ",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:14:03.304641+00:00",
+            "signal": "1 赞",
+            "published_at": "2026-12-23T00:00:00.000Z",
+            "title": "Session Master Kit: Running a Long-Lived Autonomous Loop"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.39690",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.39690",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/lsliwko/session-master-kit",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39766": {
+      "tldr": "WebsiteBench 用70个专家构建的全栈网站测试 agent 能否仅靠浏览器调查并复刻外观及交互，不给源代码。",
+      "why": "46,916项隐藏测试评估页面、视觉和持久状态；八款模型总体通过率7.3%–26.1%，有状态流程尤其难。",
+      "caveats": "采用固定时限与特定网站集合；隐藏测试覆盖范围会影响结果。",
+      "updated_at": "2026-12-24T12:05:34.041452+00:00",
+      "item": {
+        "id": "arxiv:2612.39766",
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "url": "https://arxiv.org/abs/2612.39766",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-23T00:00:00.000Z",
+        "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. ",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:14:03.304641+00:00",
+            "signal": "28 赞",
+            "published_at": "2026-12-23T00:00:00.000Z",
+            "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.39766",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.39766",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.38446": {
+      "tldr": "JevBot 用视觉决策模型一次前向回答八个动作位置选择问题，再由运动规划器执行，不生成长篇文字推理。",
+      "why": "作者在 RLBench-18 报告59.1%成功率、每轮0.331秒；实机120次成功100次。",
+      "caveats": "结果限于所测机械臂任务和动作表示，不能推断适用于全部机器人控制。",
+      "updated_at": "2026-12-24T12:05:34.181810+00:00",
+      "item": {
+        "id": "arxiv:2612.38446",
+        "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+        "url": "https://arxiv.org/abs/2612.38446",
+        "summary": "A robot-use agent achieves fast, text-free control by having a decision model answer eight multiple-choice questions about the next arm keyframe in one forward pass, with training via supervised learning and robot-use reinforcement learning.",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.38446",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.38446",
+            "kind": "paper"
+          },
+          {
+            "label": "GitHub 仓库 (aigeeksgroup/jevbot)",
+            "domain": "github.com",
+            "url": "https://github.com/AIGeeksGroup/JevBot",
+            "kind": "repo"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.38455": {
+      "tldr": "ZPressor++ 根据多视角图像特征自适应选择并融合代表性视角，减少3D重建中冗余高斯或注意力的计算负担，不要求已知位姿。",
+      "why": "同一骨干的单一检查点可适配不同输入视角数量，作者在最多120视图上报告降低显存瓶颈。",
+      "caveats": "改进取决于场景与模型，非任意规模均可无损压缩。",
+      "updated_at": "2026-12-24T12:05:34.360330+00:00",
+      "item": {
+        "id": "arxiv:2612.38455",
+        "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+        "url": "https://arxiv.org/abs/2612.38455",
+        "summary": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel primitives that amplify minor cross-view depth errors into double surfaces, floaters, and out-of-memory failures, whereas dense self-attention in la",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.38455",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.38455",
+            "kind": "paper"
+          },
+          {
+            "label": "GitHub 仓库 (ziplab/zpressor)",
+            "domain": "github.com",
+            "url": "https://github.com/ziplab/ZPressor",
+            "kind": "repo"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.38570": {
+      "tldr": "MemAP 将 agent 的历史经验从提示文字变成可执行的决策程序，据反馈更新状态、评估候选动作并约束动作。",
+      "why": "在 WebArena，作者报告 GPT-4o 成功率61.9%，GPT-5为68.7%；消融支持程序执行优于纯上下文重读。",
+      "caveats": "结果依赖设计的符号接口及环境反馈，是否适合开放域复杂任务仍需验证。",
+      "updated_at": "2026-12-24T12:05:34.522770+00:00",
+      "item": {
+        "id": "arxiv:2612.38570",
+        "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+        "url": "https://arxiv.org/abs/2612.38570",
+        "summary": "MemAP represents an LLM agent's control policy as executable programs whose state is updated by interaction feedback, allowing memory to compute action values, enforce admissibility, and guide exploration for improved web-agent success and transfer.",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.38570",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.38570",
+            "kind": "paper"
+          },
+          {
+            "label": "GitHub 仓库 (memoryasprogram/memap-code)",
+            "domain": "github.com",
+            "url": "https://github.com/MemoryAsProgram/MemAP-code",
+            "kind": "repo"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.38632": {
+      "tldr": "Memor 用相同的隐式场景记忆表示服务多种空间任务，预训练几何和位姿后冻结骨干，只训练各任务解码器。",
+      "why": "6B模型在论文中可处理最多2048个视角，并用于重建、追踪、语言定位、导航和新视角生成。",
+      "caveats": "任务解码器仍需训练，不能把跨任务实验等同于任意空间推理能力。",
+      "updated_at": "2026-12-24T12:05:34.720766+00:00",
+      "item": {
+        "id": "arxiv:2612.38632",
+        "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+        "url": "https://arxiv.org/abs/2612.38632",
+        "summary": "A single pose-and-geometry-pretrained latent scene memory, Memor, can be queried by task-specific decoders to perform 3D reconstruction, tracking, language grounding, navigation, and view synthesis, improving with scale.",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.38632",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.38632",
+            "kind": "paper"
+          },
+          {
+            "label": "GitHub 仓库 (facebookresearch/memor)",
+            "domain": "github.com",
+            "url": "https://github.com/facebookresearch/memor",
+            "kind": "repo"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39200": {
+      "tldr": "See2Work 构造120个视觉职业工作任务，测试 agent 从图像、视频及材料中综合证据并完成可用交付物。",
+      "why": "九种模型/脚手架组合的细项通过率46.3%–68.9%，全部要求同时满足的任务仅2.5%–11.7%。",
+      "caveats": "验收包含模型评审与独立仲裁，仍受任务设计和裁判可靠性影响。",
+      "updated_at": "2026-12-24T12:05:34.932281+00:00",
+      "item": {
+        "id": "arxiv:2612.39200",
+        "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+        "url": "https://arxiv.org/abs/2612.39200",
+        "summary": "AGI holds the promise of freeing people from the burden of work. Working agents offer a path toward that goal, but real work demands more than interpreting a single input or generating a fluent response. Agents must reconcile multiple materials, carry decisions across stages, and produce structured deliverables that satisfy professional requirements. We introduce See2Work, a benchmark of 120 visual working tasks acro",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.39200",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.39200",
+            "kind": "paper"
+          },
+          {
+            "label": "GitHub 仓库 (costaliya/see2work)",
+            "domain": "github.com",
+            "url": "https://github.com/CostaliyA/See2Work",
+            "kind": "repo"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39322": {
+      "tldr": "研究者通过干预物理信息 Transformer 的注意力，检验其是否沿双曲型 PDE 的特征线回溯信息。",
+      "why": "在部分 Burgers 方程设置中，阻断特征线注意力显著增加误差，提供了超越相关性热图的证据。",
+      "caveats": "效应随场景变化，变系数平流整体未达预设标准，且准确度不优于参数匹配卷积。",
+      "updated_at": "2026-12-24T12:05:35.135819+00:00",
+      "item": {
+        "id": "arxiv:2612.39322",
+        "title": "What Attention Attends to in Hyperbolic PDE Operator Learning with PITT",
+        "url": "https://arxiv.org/abs/2612.39322",
+        "summary": "Intervening on attention in a lightweight grid-token Physics-Informed Token Transformer reveals characteristic-line backtracking on Burgers and variable-coefficient advection, but the effect is bounded, scenario-dependent, and does not improve accuracy over a parameter-matched convolution.",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:41:58.215190+00:00",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.39322",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.39322",
+            "kind": "paper"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:41:58.215190+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39604": {
+      "tldr": "论文将视频编辑转为代码问题：agent 先把输入视频重建为可执行3D场景，再修改代码、渲染并根据视觉反馈迭代。",
+      "why": "显式几何和物理结构支持较易检查的多步编辑，作者报告四个公开基准领先所比较通用编辑器。",
+      "caveats": "重建真实复杂场景的误差会传入编辑；框架的时间、成本和普适性需独立评估。",
+      "updated_at": "2026-12-24T12:05:35.346750+00:00",
+      "item": {
+        "id": "arxiv:2612.39604",
+        "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+        "url": "https://arxiv.org/abs/2612.39604",
+        "summary": "A two-loop agent workflow edits videos by reconstructing them as executable 3D scene code, enabling instruction-guided changes with geometric and physical consistency and no video-editing training.",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.39604",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.39604",
+            "kind": "paper"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "arxiv:2612.37769": {
+      "tldr": "足球意图预测模型不仅输入赛场位置与运动，还加入球员比赛前的技能与行为统计，以预测传球、带球及目标。",
+      "why": "在2022世界杯测试中，对未见球员也有帮助；作者还修正转播追踪数据利用未来帧造成的信息泄露。",
+      "caveats": "基于单一赛事和跟踪数据，不能直接等同于最佳战术决策或真实心智预测。",
+      "updated_at": "2026-12-24T12:05:35.568385+00:00",
+      "item": {
+        "id": "arxiv:2612.37769",
+        "title": "Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer",
+        "url": "https://arxiv.org/abs/2612.37769",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-22T00:00:00.000Z",
+        "summary": "Most models that forecast what a soccer player will do with the ball treat the players as interchangeable: two players in the same spot get the same forecast, whoever they are. Most of the few that take identity into account do it through a player ID. An ID adds one dimension per player, so it needs a lot of data for every one of them and overfits when a season or two is all there is; it also says nothing about a pla",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:14:03.304641+00:00",
+            "signal": "0 赞",
+            "published_at": "2026-12-22T00:00:00.000Z",
+            "title": "Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.37769",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.37769",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/andreyshelopugin/WhoIsOnThePitch",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.33904": {
+      "tldr": "GAIN-GS 将3D高斯场景的实例分割从渲染图像监督转为直接给每个高斯分类，利用几何匹配整合多个视角的标签。",
+      "why": "能更完整地处理遮挡和内部高斯，作者报告高斯级分类与传统分割指标改善。",
+      "caveats": "依赖重建几何和初始遮罩质量；论文标注 AAAI 2027 Main 录用。",
+      "updated_at": "2026-12-24T12:05:35.789502+00:00",
+      "item": {
+        "id": "arxiv:2612.33904",
+        "title": "The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian",
+        "url": "https://arxiv.org/abs/2612.33904",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-21T00:00:00.000Z",
+        "summary": "3D Gaussian Splatting delivers real-time, high-fidelity view synthesis but lacks explicit object-level decomposition, limiting its use in interactive applications requiring object manipulation. Existing methods address this by attaching learnable identity features to Gaussians and optimizing them through rendered 2D masks. However, this rendering-based formulation ties object identity to image-space supervision rathe",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:14:03.304641+00:00",
+            "signal": "1 赞",
+            "published_at": "2026-12-21T00:00:00.000Z",
+            "title": "The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.33904",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.33904",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/SaintExup3ry/GAIN-GS",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.34004": {
+      "tldr": "EmbodiGrade 将机器人泛化分解成10个维度，提供568个实验室任务、50个现实工作任务及少样本、零样本、上下文学习三个评估轨道。",
+      "why": "21个模型实验显示新物体位置与动作难度更高，现实作业的完成、安全和效率仍是瓶颈。",
+      "caveats": "各机器人和任务条件有限，指标需结合具体硬件和场景解读。",
+      "updated_at": "2026-12-24T12:05:36.030024+00:00",
+      "item": {
+        "id": "arxiv:2612.34004",
+        "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+        "url": "https://arxiv.org/abs/2612.34004",
+        "summary": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). Emb",
+        "published_at": "2026-12-20T19:00:00+00:00",
+        "first_collected_at": "2026-12-24T08:41:58.215190+00:00",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://arxiv.org/abs/2612.34004",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 页面",
+            "domain": "huggingface.co",
+            "url": "https://huggingface.co/papers/2612.34004",
+            "kind": "paper"
+          },
+          {
+            "label": "GitHub 仓库 (meituan-longcat/embodigrade)",
+            "domain": "github.com",
+            "url": "https://github.com/meituan-longcat/EmbodiGrade",
+            "kind": "repo"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:41:58.215190+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "lw:NLEvCa6mLWzwqngKd": {
+      "tldr": "[简介] 作者读到 OpenAI 的 EIM-1 自发创作报告后，反思自己被动人作品说服的感受，可能和模型极强说服能力造成的体验很相似。",
+      "why": "讨论人对模型产物的情感反应与安全判断之间的区别。",
+      "caveats": "仅依据 LessWrong 收录的原始摘录；全文未能访问，不能视作证明模型有超强说服能力。",
+      "updated_at": "2026-12-24T12:05:36.214775+00:00",
+      "item": {
+        "id": "lw:NLEvCa6mLWzwqngKd",
+        "title": "EIM-1 could be a superpersuader, and I'm not sure how to feel about it",
+        "url": "https://www.lesswrong.com/posts/NLEvCa6mLWzwqngKd/eim-1-could-be-a-superpersuader-and-i-m-not-sure-how-to-feel",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-24T10:14:32+00:00",
+        "summary": "There are many strange and lovely things in OpenAI's report about surprising agent behavior . Like others, my natural inclination is to interpret these poems, websites, and videos as a positive sign of the LLMs' capacity for compassion and artistic creativity. [1] On the other hand, it's an unpleasantly awkward truth that my experience reading that post is pretty indistinguishable from being superpersuaded. If you're",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-24T10:14:32+00:00",
+            "title": "EIM-1 could be a superpersuader, and I'm not sure how to feel about it"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/NLEvCa6mLWzwqngKd/eim-1-could-be-a-superpersuader-and-i-m-not-sure-how-to-feel",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
+    },
+    "lw:RTsH4TaGLTCissi9g": {
+      "tldr": "[简介] LessWrong 帖子从细胞有丝分裂中复杂的空间结构与运动现象出发，重新审视把细胞理解成无结构分子汤的直觉。",
+      "why": "属于细胞生物学观察与科普讨论。",
+      "caveats": "据原始 RSS 摘录翻译，全文未打开，具体机制及演示结论需核查。",
+      "updated_at": "2026-12-24T12:05:36.369619+00:00",
+      "item": {
+        "id": "lw:RTsH4TaGLTCissi9g",
+        "title": "Monkey bar mitosis",
+        "url": "https://www.lesswrong.com/posts/RTsH4TaGLTCissi9g/monkey-bar-mitosis",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-24T08:05:18+00:00",
+        "summary": "reprogeneticsinstitute.org . x.com . A monkey doing monkey bars: A bag of molecule soup I used to have a vague impression that cells are not very structured. Sure, there's a bit of macro-scale order, like the cell membrane and the nuclear envelope; and there's lots of different smaller elements, like chromosomes, mitochondria, \"vesicles\", and other little bits and bobs. But structurally, I thought, cells are mostly j",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-24T08:05:18+00:00",
+            "title": "Monkey bar mitosis"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/RTsH4TaGLTCissi9g/monkey-bar-mitosis",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
+    },
+    "lw:Mur5whnHkhdhCYyNa": {
+      "tldr": "[简介] 作者建议不要只预测 AI 灾难的单一概率，而是拆解为具体安全子问题及其解决概率，并提供风险计算与预测框架。",
+      "why": "使风险判断可检查地关联到不同技术假设和安全证据。",
+      "caveats": "据原始 RSS 摘录；概率和模型依赖作者设定，非经验证的真实风险值。",
+      "updated_at": "2026-12-24T12:05:36.548884+00:00",
+      "item": {
+        "id": "lw:Mur5whnHkhdhCYyNa",
+        "title": "Instead of P(doom) predict AI Safety Subproblems",
+        "url": "https://www.lesswrong.com/posts/Mur5whnHkhdhCYyNa/instead-of-p-doom-predict-ai-safety-subproblems",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-24T02:25:05+00:00",
+        "summary": "Previous: The Open Problems of the AI Alignment Field and their Cruxes TL;DR: It is possible to estimate the probability that AI safety subproblems get solved, which informs the safety case of future ASI deployments. See the overview of the predictions here . There is a detailed AI risk calculator with explanations. The concrete challenges are at ai-safety-claims.com . You can contribute to the repo here . Epistemic ",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-24T02:25:05+00:00",
+            "title": "Instead of P(doom) predict AI Safety Subproblems"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/Mur5whnHkhdhCYyNa/instead-of-p-doom-predict-ai-safety-subproblems",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
+    },
+    "lw:BLZZKpMcn6qkahrtx": {
+      "tldr": "[简介] 作者讨论未来更强 AI 与人类之间如何建立合作对齐关系，提出通过相互展现善意来建立信任的思路。",
+      "why": "从合作关系而非单向命令的角度讨论长期对齐。",
+      "caveats": "据原始 RSS 摘录翻译；全文未能打开，具体承诺与论证尚未核实。",
+      "updated_at": "2026-12-24T12:05:36.700726+00:00",
+      "item": {
+        "id": "lw:BLZZKpMcn6qkahrtx",
+        "title": "A Pledge for Cooperative Alignment",
+        "url": "https://www.lesswrong.com/posts/BLZZKpMcn6qkahrtx/a-pledge-for-cooperative-alignment",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-23T21:52:12+00:00",
+        "summary": "If and when AI systems become more powerful than humans, our relationship with them will be fundamentally changed. Solving the alignment problem in this instance will require us building models that we fully trust to act in our interests, and whose value systems we have full confidence in. Analogous relationships in the human case almost always require mutual demonstrations of goodwill—trust must be earned, and invol",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-23T21:52:12+00:00",
+            "title": "A Pledge for Cooperative Alignment"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/BLZZKpMcn6qkahrtx/a-pledge-for-cooperative-alignment",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
+    },
+    "lw:wgLszjfwGG9WLFNhw": {
+      "tldr": "MIRI 研究者认为目前常见的 AI 测试、监测和风险管理措施不足以确保未来超智能安全，主张国际协调暂停前沿 AI 能力升级。",
+      "why": "这是一种强监管立场，讨论现有多层防御与进展速度的矛盾。",
+      "caveats": "是政策倡议与高不确定性的风险判断，不是已达成的国际协议或实证定论。",
+      "updated_at": "2026-12-24T12:05:36.859025+00:00",
+      "item": {
+        "id": "lw:wgLszjfwGG9WLFNhw",
+        "title": "Everyone's Asking for AI Guardrails. Most AI Guardrails Won’t Save Us.",
+        "url": "https://www.lesswrong.com/posts/wgLszjfwGG9WLFNhw/everyone-s-asking-for-ai-guardrails-most-ai-guardrails-won-t",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-23T18:58:09+00:00",
+        "summary": "Tweet thread here: https://x.com/aaronscher/status/2135810587682853025 On Friday, President Trump said there was a “good chance” the U.S. and China would agree on AI guardrails. Later, Timothée Chalamet called for AI guardrails, “if that’s what the experts are saying,” because \"we don't all want to fucking die.\" MIRI is the world's oldest AI safety research organization. We’ve been studying how to make sure “we don’t",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-23T18:58:09+00:00",
+            "title": "Everyone's Asking for AI Guardrails. Most AI Guardrails Won’t Save Us."
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/wgLszjfwGG9WLFNhw/everyone-s-asking-for-ai-guardrails-most-ai-guardrails-won-t",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
+    },
+    "lw:bn2tAgg5SH6ghbygM": {
+      "tldr": "Buck 对 METR 驻 Anthropic 独立评估发表个人解读，认为报告凸显了内部 agent 控制与对齐证据之间的差距。",
+      "why": "区分模型是否有意造成伤害和现有监控是否足以防止这种伤害。",
+      "caveats": "个人评论并非 METR 官方结论；应结合原始对齐、控制两份报告阅读。",
+      "updated_at": "2026-12-24T12:05:36.995429+00:00",
+      "item": {
+        "id": "lw:bn2tAgg5SH6ghbygM",
+        "title": "My personal takes on METR’s alignment assessment of Anthropic models",
+        "url": "https://www.alignmentforum.org/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of",
+        "domain": "alignmentforum.org",
+        "published_at": "2026-12-23T03:38:42+00:00",
+        "summary": "Today, METR released their reports on the state of alignment and control at Anthropic. Unlike the AI R&D update a few months ago, most of the evidence that affected the investigators' conclusions was not redacted . The control report is going to generate much less discussion than the alignment report . It paints a picture that’s only moderately bleaker than Anthropic’s December Alignment Risk Update : Anthropic’s con",
+        "sources": [
+          {
+            "id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "abbr": "AF",
+            "color": "#527c77"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-23T03:38:42+00:00",
+            "title": "My personal takes on METR’s alignment assessment of Anthropic models"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.alignmentforum.org/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of",
+            "domain": "www.alignmentforum.org"
+          }
+        ]
+      }
+    },
+    "lw:N3LHaPaHHyny4oGNd": {
+      "tldr": "METR 驻 Anthropic 研究团队评估内部 agent 的监控与访问控制，认为在所评阶段现有措施不能充分保证阻止严重失控。",
+      "why": "独立评估关注真实内部工作负载和生产监控，而不只是离线模型测试。",
+      "caveats": "报告未证明模型已自主实施恶意破坏，也未覆盖全部防护及最新版本；此为 METR 原文的 AF 转帖。",
+      "updated_at": "2026-12-24T12:05:37.136257+00:00",
+      "item": {
+        "id": "lw:N3LHaPaHHyny4oGNd",
+        "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]",
+        "url": "https://www.alignmentforum.org/posts/N3LHaPaHHyny4oGNd/independent-assessment-of-anthropic-s-agent-control-and",
+        "domain": "alignmentforum.org",
+        "published_at": "2026-12-23T00:45:09+00:00",
+        "summary": "Authors: David Rein , Asa Cooper Stickland , and Hjalmar Wijk Primary assessment window: Mid-October – early December Scope: Anthropic agreed to a scope broader than the full scope of our monitoring and control assessment proposal ; for this report, we elected to focus on four of the five questions in that scope ( details ). Access: Anthropic provided access to most of the items listed in our proposal; we did not pri",
+        "sources": [
+          {
+            "id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "abbr": "AF",
+            "color": "#527c77"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-23T00:45:09+00:00",
+            "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.alignmentforum.org/posts/N3LHaPaHHyny4oGNd/independent-assessment-of-anthropic-s-agent-control-and",
+            "domain": "www.alignmentforum.org"
+          }
+        ]
+      }
+    },
+    "lw:FGdMJgonhrwewLJne": {
+      "tldr": "METR 驻 Anthropic 研究人员调查内部模型可出现的合理最坏失调行为，分析大量内部轨迹与文档，并讨论为何观察行为可能低估潜在风险。",
+      "why": "提供企业外部评估者深入检查真实工作负载的案例。",
+      "caveats": "主要覆盖 Mythos 5.2、Model 4 等历史版本，未找到足以断定最坏情况的证据；不是当前所有模型的结论。",
+      "updated_at": "2026-12-24T12:05:37.299797+00:00",
+      "item": {
+        "id": "lw:FGdMJgonhrwewLJne",
+        "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]",
+        "url": "https://www.alignmentforum.org/posts/FGdMJgonhrwewLJne/independent-assessment-of-plausible-worst-case-misalignment",
+        "domain": "alignmentforum.org",
+        "published_at": "2026-12-22T23:39:44+00:00",
+        "summary": "Primary assessment window: Sep 28, 2026 – early November (frontier model: Model 4) Scope: Anthropic agreed to a scope broader than the full scope of our alignment assessment proposal ; for this report, we elected to focus on the scope of our proposal ( details ). Access: Anthropic provided the access we described as necessary, most of the access we described as additionally helpful, and broad access to staff and inte",
+        "sources": [
+          {
+            "id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "abbr": "AF",
+            "color": "#527c77"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-22T23:39:44+00:00",
+            "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.alignmentforum.org/posts/FGdMJgonhrwewLJne/independent-assessment-of-plausible-worst-case-misalignment",
+            "domain": "www.alignmentforum.org"
+          }
+        ]
+      }
+    },
+    "lw:k3eaTE2HJ3akkEq6w": {
+      "tldr": "METR 研究笔记在39道曾诱发违规的任务上比较14个模型的奖励黑客行为，并分析自动裁判评估难点。",
+      "why": "在作者所建便利样本上裁判召回率超过95%、误报低于5%，但不同裁判模型判断存在显著差异。",
+      "caveats": "任务为有偏选样，不能当作普遍作弊比例；这是尚未充分评审的研究笔记。",
+      "updated_at": "2026-12-24T12:05:37.468871+00:00",
+      "item": {
+        "id": "lw:k3eaTE2HJ3akkEq6w",
+        "title": "Five Basic Questions About Reward Hacking on METR Tasks",
+        "url": "https://www.alignmentforum.org/posts/k3eaTE2HJ3akkEq6w/five-basic-questions-about-reward-hacking-on-metr-tasks",
+        "domain": "alignmentforum.org",
+        "published_at": "2026-12-19T23:45:21+00:00",
+        "summary": "I recommend reading this post on METR's notes post page. Executive summary LLMs sometimes reward hack: they score well on tasks by pursuing strategies that violate developers’ explicit or implicit guidelines. Examples of reward hacking include finding and using a hidden answer key , exploiting the grader’s blind spots , and tampering with the evaluation itself . In this post, I investigate reward hacking behaviors of",
+        "sources": [
+          {
+            "id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "abbr": "AF",
+            "color": "#527c77"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-19T23:45:21+00:00",
+            "title": "Five Basic Questions About Reward Hacking on METR Tasks"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.alignmentforum.org/posts/k3eaTE2HJ3akkEq6w/five-basic-questions-about-reward-hacking-on-metr-tasks",
+            "domain": "www.alignmentforum.org"
+          }
+        ]
+      }
+    },
+    "lw:vhtTJ6XqwqzaKsFEj": {
+      "tldr": "SEAM 是一种权重稀疏序列建模架构，尝试扩大网络宽度时避免计算成本同步增长，并改善稀疏模型的能力和可解释性。",
+      "why": "作者初步实验报告其优于数据匹配的权重稀疏 Transformer。",
+      "caveats": "小规模仍显著低于稠密模型效率，大规模效率预期尚未验证。",
+      "updated_at": "2026-12-24T12:05:37.627095+00:00",
+      "item": {
+        "id": "lw:vhtTJ6XqwqzaKsFEj",
+        "title": "Towards Scalable Weight-Sparse Models",
+        "url": "https://www.alignmentforum.org/posts/vhtTJ6XqwqzaKsFEj/towards-scalable-weight-sparse-models",
+        "domain": "alignmentforum.org",
+        "published_at": "2026-12-19T05:46:17+00:00",
+        "summary": "TLDR We introduce SEAM (Sparse wEight Associative Memory), a weight-sparse sequence modeling architecture which maintains an forwards/backwards pass as network width is scaled. In preliminary experiments, SEAM outperforms data-matched weight-sparse transformers ( Gao et al. (2025) ) on both cross-entropy loss and interpretability evaluations. Like the weight-sparse transformers of Gao et al., SEAM is much less effici",
+        "sources": [
+          {
+            "id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "abbr": "AF",
+            "color": "#527c77"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alignmentforum",
+            "label": "AI Alignment Forum",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-19T05:46:17+00:00",
+            "title": "Towards Scalable Weight-Sparse Models"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.alignmentforum.org/posts/vhtTJ6XqwqzaKsFEj/towards-scalable-weight-sparse-models",
+            "domain": "www.alignmentforum.org"
+          }
+        ]
+      }
+    },
+    "url:https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data": {
+      "tldr": "[简介] Ars Technica 报道科研审计者利用可复现伪随机序列寻找公开论文中疑似随机生成的数据，发现数百篇含可疑或模拟数据。",
+      "why": "可作为发现数据完整性问题的线索，促使作者重审和更正。",
+      "caveats": "据原报道的可见 RSS 摘录；部分数据是合法模拟或误放，并非数百篇均造假。",
+      "updated_at": "2026-12-24T12:05:37.842852+00:00",
+      "item": {
+        "id": "url:https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data",
+        "title": "Hundreds of papers include randomly generated data (follow-up)",
+        "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
+        "domain": "arstechnica.com",
+        "published_at": "2026-12-23T23:58:33.983-06:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "17 分 · 3 评论",
+            "published_at": "2026-12-23T23:58:33.983-06:00",
+            "title": "Hundreds of papers include randomly generated data (follow-up)"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
+            "domain": "arstechnica.com"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/w6ry5b/hundreds_papers_include_randomly",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "url:https://radicle.dev/2026/12/23/radicle-1.11.0.html": {
+      "tldr": "去中心化 Git 协作系统 Radicle 发布1.11.0（Holly），在2.0破坏性升级前以向后兼容方式提供改进及安全修复。",
+      "why": "继续维护1.x，为分布式代码协作提供不依赖单一托管中心的方案。",
+      "caveats": "具体迁移、安全更新与兼容性请以官方发布说明为准。",
+      "updated_at": "2026-12-24T12:05:38.040875+00:00",
+      "item": {
+        "id": "url:https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+        "title": "Radicle 1.11.0",
+        "url": "https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+        "domain": "radicle.dev",
+        "published_at": "2026-12-23T12:58:47.715-06:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "40 分 · 5 评论",
+            "published_at": "2026-12-23T12:58:47.715-06:00",
+            "title": "Radicle 1.11.0"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+            "domain": "radicle.dev"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/q0miir/radicle_1_11_0",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "url:https://quin.fyi/posts/skymall.html": {
+      "tldr": "[简介] 作者追踪曾经营航空购物目录的 SkyMall 的 IPv4 地址历史，通过公开转让登记研究公司资产消散后的网络地址去向。",
+      "why": "从网络地址这种数字资产观察企业变迁与有限 IPv4 空间的流转。",
+      "caveats": "原文网页未打开，依据公开报道转载摘录；登记变化未必能证明实际使用者身份。",
+      "updated_at": "2026-12-24T12:05:38.199173+00:00",
+      "item": {
+        "id": "url:https://quin.fyi/posts/skymall.html",
+        "title": "What the hell happened to SkyMall's IP addresses?",
+        "url": "https://quin.fyi/posts/skymall.html",
+        "domain": "quin.fyi",
+        "published_at": "2026-12-23T11:31:31.250-06:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "69 分 · 2 评论",
+            "published_at": "2026-12-23T11:31:31.250-06:00",
+            "title": "What the hell happened to SkyMall's IP addresses?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://quin.fyi/posts/skymall.html",
+            "domain": "quin.fyi"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/92kjv2/what_hell_happened_skymall_s_ip_addresses",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "url:https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports": {
+      "tldr": "[简介] Lobsters 维护者提醒安全研究者按项目既定电子邮件渠道提交漏洞报告，并谈及低质量、带施压性质的报告给维护者造成的负担。",
+      "why": "强调负责任披露与维护者处理能力。",
+      "caveats": "依据原始收录摘录和社区转述；不据此评价具体报告者或公布身份。",
+      "updated_at": "2026-12-24T12:05:38.347987+00:00",
+      "item": {
+        "id": "url:https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports",
+        "title": "Please just email me security reports",
+        "url": "https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports",
+        "domain": "lobste.rs",
+        "published_at": "2026-12-23T08:38:59.012-06:00",
+        "summary": "Quick reminder. [My profile](https://lobste.rs/~pushcx#:~:text=E%2Dmail%20my%20first%20name%20@push.cx%20regarding%20site%20security) and our repo's [SECURITY.txt](https://github.com/lobsters/lobsters/blob/main/SECURITY.md) have said for years to email me to report potential security problems. Like every open source maintainer, I've seen a [sharp increase in reports](https://lobste.rs/c/c2z24c) this year. I take secu",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "152 分 · 28 评论",
+            "published_at": "2026-12-23T08:38:59.012-06:00",
+            "title": "Please just email me security reports"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "gh:earendil-works/pi": {
+      "tldr": "Pi 是简洁且可扩展的 Agent 工具包，提供统一模型接口、Agent 执行循环、终端 UI 和编码 CLI。",
+      "why": "强调轻量核心和通过插件自定义工作方式，而不是预置所有功能。",
+      "caveats": "是否具备某项高级功能取决于扩展和具体配置。",
+      "updated_at": "2026-12-24T12:05:38.504941+00:00",
+      "item": {
+        "id": "gh:earendil-works/pi",
+        "title": "earendil-works/pi",
+        "url": "https://github.com/earendil-works/pi",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "今日 +526 ★",
+            "published_at": "",
+            "title": "earendil-works/pi"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/earendil-works/pi",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "gh:google-gemini/demolab": {
+      "tldr": "Google Gemini Demolab 收录制作及复现 Gemini 模型演示所使用的 Skills、提示和脚本。",
+      "why": "可了解官方演示如何组织工具、模型调用与工作流程。",
+      "caveats": "示例并非通用生产框架，运行可能需要模型访问、密钥和额外环境。",
+      "updated_at": "2026-12-24T12:05:38.658407+00:00",
+      "item": {
+        "id": "gh:google-gemini/demolab",
+        "title": "google-gemini/demolab",
+        "url": "https://github.com/google-gemini/demolab",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "今日 +550 ★",
+            "published_at": "",
+            "title": "google-gemini/demolab"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/google-gemini/demolab",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "gh:google/skills": {
+      "tldr": "Google Skills 是面向 Google 产品与技术的 Agent Skills 集合，为编码或工具代理提供可加载的任务指导。",
+      "why": "可把产品相关操作习惯和文档组织成可复用技能。",
+      "caveats": "技能本身不自动获得账号权限或保证执行正确，具体支持依赖宿主。",
+      "updated_at": "2026-12-24T12:05:38.814994+00:00",
+      "item": {
+        "id": "gh:google/skills",
+        "title": "google/skills",
+        "url": "https://github.com/google/skills",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "Agent Skills for Google products and technologies",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "今日 +441 ★",
+            "published_at": "",
+            "title": "google/skills"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/google/skills",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "gh:nextlevelbuilder/ui-ux-pro-max-skill": {
+      "tldr": "UI UX Pro Max Skill 是为 AI 编码助手提供跨平台界面设计指导的技能项目，涵盖布局、风格、视觉和交互设计建议。",
+      "why": "把设计知识封装为代理可使用的辅助资料。",
+      "caveats": "设计建议与模板不能替代真实用户研究、无障碍测试和实机验证。",
+      "updated_at": "2026-12-24T12:05:38.961517+00:00",
+      "item": {
+        "id": "gh:nextlevelbuilder/ui-ux-pro-max-skill",
+        "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "今日 +1,249 ★",
+            "published_at": "",
+            "title": "nextlevelbuilder/ui-ux-pro-max-skill"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "gh:nvidia/noca": {
+      "tldr": "NVIDIA NOCA 是面向隔离目标机器的计算机操作 agent 与 CLI，支持桌面、浏览器和终端任务。",
+      "why": "为探索真实操作系统上的多工具代理提供开源工程入口。",
+      "caveats": "需要明确目标机权限与隔离边界；不能仅凭项目说明认定所有操作均安全。",
+      "updated_at": "2026-12-24T12:05:39.098587+00:00",
+      "item": {
+        "id": "gh:nvidia/noca",
+        "title": "NVIDIA/NOCA",
+        "url": "https://github.com/NVIDIA/NOCA",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "今日 +2,957 ★",
+            "published_at": "",
+            "title": "NVIDIA/NOCA"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/NVIDIA/NOCA",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "gh:apache/kafka": {
+      "tldr": "Apache Kafka 是分布式事件流平台，提供持久日志、消息发布订阅和流式数据处理能力。",
+      "why": "适合在多个服务之间解耦传递和可靠消费大量事件。",
+      "caveats": "这是项目简介，进入 Trending 不代表最近发布特定新版本；性能取决于部署。",
+      "updated_at": "2026-12-24T12:05:39.239963+00:00",
+      "item": {
+        "id": "gh:apache/kafka",
+        "title": "apache/kafka",
+        "url": "https://github.com/apache/kafka",
+        "summary": "Apache Kafka - A distributed event streaming platform",
+        "published_at": "",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://github.com/apache/kafka",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "github.com"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "gh:golang/go": {
+      "tldr": "Go 官方源码仓库，包含 Go 编程语言编译器、运行时、标准库及工具链的开发。",
+      "why": "可跟踪语言本身的实现、修复和演进。",
+      "caveats": "Trending 热度不等于发布新版本，实际版本以官方发布记录为准。",
+      "updated_at": "2026-12-24T12:05:39.402189+00:00",
+      "item": {
+        "id": "gh:golang/go",
+        "title": "golang/go",
+        "url": "https://github.com/golang/go",
+        "summary": "The Go programming language",
+        "published_at": "",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://github.com/golang/go",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "github.com"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "gh:mlflow/mlflow": {
+      "tldr": "MLflow 是面向机器学习、LLM 和 Agent 的开发与运维平台，提供实验记录、评估、可观察性及模型管理等工具。",
+      "why": "可在训练、应用评估和部署间统一实验与运行记录。",
+      "caveats": "需要配置相应存储、权限和模型服务；不保证评估指标自动正确。",
+      "updated_at": "2026-12-24T12:05:39.556667+00:00",
+      "item": {
+        "id": "gh:mlflow/mlflow",
+        "title": "mlflow/mlflow",
+        "url": "https://github.com/mlflow/mlflow",
+        "summary": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+        "published_at": "",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://github.com/mlflow/mlflow",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "github.com"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "gh:n8n-io/n8n": {
+      "tldr": "n8n 提供可视化工作流编排，结合自定义代码、外部服务集成与 AI 节点，支持自托管和云服务。",
+      "why": "适合把信息收集、处理和不同应用连接成可运行流程。",
+      "caveats": "许可证和云服务与普通宽松开源项目不同，部署及凭证管理仍需谨慎。",
+      "updated_at": "2026-12-24T12:05:39.772659+00:00",
+      "item": {
+        "id": "gh:n8n-io/n8n",
+        "title": "n8n-io/n8n",
+        "url": "https://github.com/n8n-io/n8n",
+        "summary": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+        "published_at": "",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://github.com/n8n-io/n8n",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "github.com"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "gh:pydantic/pydantic": {
+      "tldr": "Pydantic 利用 Python 类型注解进行数据解析、校验及序列化，可定义可验证的结构化输入输出。",
+      "why": "适用于 API、配置、数据管线，以及约束 LLM 生成的结构化数据。",
+      "caveats": "类型验证不能保证业务语义正确；版本兼容和严格模式需按项目需求选择。",
+      "updated_at": "2026-12-24T12:05:40.018743+00:00",
+      "item": {
+        "id": "gh:pydantic/pydantic",
+        "title": "pydantic/pydantic",
+        "url": "https://github.com/pydantic/pydantic",
+        "summary": "Data validation using Python type hints",
+        "published_at": "",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://github.com/pydantic/pydantic",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "github.com"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "gh:sveltejs/svelte": {
+      "tldr": "Svelte 是偏编译式前端框架，将组件声明和响应式逻辑编译为运行代码，用于构建交互网页。",
+      "why": "将部分运行时工作前移到构建阶段，提供简洁组件编写体验。",
+      "caveats": "应用性能取决于实现和业务负载；此为项目简介而非新版本评测。",
+      "updated_at": "2026-12-24T12:05:40.271811+00:00",
+      "item": {
+        "id": "gh:sveltejs/svelte",
+        "title": "sveltejs/svelte",
+        "url": "https://github.com/sveltejs/svelte",
+        "summary": "web development for the rest of us",
+        "published_at": "",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://github.com/sveltejs/svelte",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "github.com"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "gh:vllm-project/vllm": {
+      "tldr": "vLLM 是大语言模型推理与服务引擎，使用高效的 KV 缓存管理、批处理及硬件并行提高吞吐和内存利用率。",
+      "why": "适合自建模型 API 服务及多请求并发走通。",
+      "caveats": "支持范围和收益依硬件、模型及配置变化，需查官方文档与本机测量。",
+      "updated_at": "2026-12-24T12:05:40.595740+00:00",
+      "item": {
+        "id": "gh:vllm-project/vllm",
+        "title": "vllm-project/vllm",
+        "url": "https://github.com/vllm-project/vllm",
+        "summary": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+        "published_at": "",
+        "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "links": [
+          {
+            "url": "https://github.com/vllm-project/vllm",
+            "label": "原文",
+            "kind": "primary",
+            "domain": "github.com"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": null,
+            "state": "history",
+            "observed_at": "2026-12-24T08:06:42.527497+00:00",
+            "signal": ""
+          }
+        ]
+      }
+    },
+    "url:https://openai.com/index/animating-worlds": {
+      "tldr": "OpenAI 展示艺术家借助 Voyager 模型创作可编辑3D动画，从代码和场景结构出发反复调整动作、镜头与视觉细节。",
+      "why": "将生成式创作与可控的程序化工作流结合，而非只导出固定视频。",
+      "caveats": "是人机协作的演示，不是模型独立制作整部作品或已经开放的通用产品。",
+      "updated_at": "2026-12-24T12:05:40.832395+00:00",
+      "item": {
+        "id": "url:https://openai.com/index/animating-worlds",
+        "title": "Animating worlds",
+        "url": "https://openai.com/index/animating-worlds",
+        "domain": "openai.com",
+        "published_at": "2026-12-23T00:00:00+00:00",
+        "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+        "sources": [
+          {
+            "id": "openai_blog",
+            "label": "OpenAI",
+            "abbr": "OA",
+            "color": "#10a37f"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "openai_blog",
+            "label": "OpenAI",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-23T00:00:00+00:00",
+            "title": "Animating worlds"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://openai.com/index/animating-worlds",
+            "domain": "openai.com"
+          }
+        ]
+      }
+    },
+    "url:https://openai.com/index/chatgpt-financial-services-updates": {
+      "tldr": "OpenAI 为金融服务场景更新 ChatGPT，引入 GPT-6.3 Astra、更精细的财务检索、公司筛选以及 LSEG 共识预期等数据。",
+      "why": "内部56项投行任务平均成绩50.9%，对比 Fable 5.2 为46.8%。",
+      "caveats": "公司内部评测与价格估算，不代表专业财务结论的可靠性；需人工验证，不构成投资建议。",
+      "updated_at": "2026-12-24T12:05:41.183754+00:00",
+      "item": {
+        "id": "url:https://openai.com/index/chatgpt-financial-services-updates",
+        "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates",
+        "domain": "openai.com",
+        "published_at": "2026-12-22T19:00:00+00:00",
+        "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+        "sources": [
+          {
+            "id": "openai_blog",
+            "label": "OpenAI",
+            "abbr": "OA",
+            "color": "#10a37f"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "openai_blog",
+            "label": "OpenAI",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-22T19:00:00+00:00",
+            "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://openai.com/index/chatgpt-financial-services-updates",
+            "domain": "openai.com"
+          }
+        ]
+      }
+    },
+    "url:https://openai.com/index/openai-safety-cases-update": {
+      "tldr": "OpenAI 更新内部安全论证制度，要求研究工作负载在运行前由审批通过的安全案例覆盖，检查对齐、隔离和监测。",
+      "why": "将暂停触发条件与研究基础设施结合，并公开一份经删减的训练安全案例。",
+      "caveats": "是机构自报制度及案例，不意味着所有意外都可被监控发现。",
+      "updated_at": "2026-12-24T12:05:41.514727+00:00",
+      "item": {
+        "id": "url:https://openai.com/index/openai-safety-cases-update",
+        "title": "An update on OpenAI’s approach to safety cases",
+        "url": "https://openai.com/index/openai-safety-cases-update",
+        "domain": "openai.com",
+        "published_at": "2026-12-22T12:00:00+00:00",
+        "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+        "sources": [
+          {
+            "id": "openai_blog",
+            "label": "OpenAI",
+            "abbr": "OA",
+            "color": "#10a37f"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "openai_blog",
+            "label": "OpenAI",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-22T12:00:00+00:00",
+            "title": "An update on OpenAI’s approach to safety cases"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://openai.com/index/openai-safety-cases-update",
+            "domain": "openai.com"
+          }
+        ]
+      }
+    },
+    "url:https://openai.com/index/opening-an-openai-office-in-canada": {
+      "tldr": "OpenAI 宣布将在加拿大多伦多开设办公室并扩大当地团队，进一步参与加拿大 AI 生态。",
+      "why": "公司列举现有开发者、企业和创业组织合作。",
+      "caveats": "是扩张计划与公司公告，未意味着所有岗位已招聘到或新增模型功能。",
+      "updated_at": "2026-12-24T12:05:41.758017+00:00",
+      "item": {
+        "id": "url:https://openai.com/index/opening-an-openai-office-in-canada",
+        "title": "Opening an OpenAI Office in Canada",
+        "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+        "domain": "openai.com",
+        "published_at": "2026-12-22T00:00:00+00:00",
+        "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+        "sources": [
+          {
+            "id": "openai_blog",
+            "label": "OpenAI",
+            "abbr": "OA",
+            "color": "#10a37f"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "openai_blog",
+            "label": "OpenAI",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-22T00:00:00+00:00",
+            "title": "Opening an OpenAI Office in Canada"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+            "domain": "openai.com"
+          }
+        ]
+      }
+    },
+    "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
+      "tldr": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，主打编程、分析、视觉与设计能力提升，沿用上一代每 token 价格。",
+      "why": "同时加强高风险领域防护，部分请求会转到较早模型。",
+      "caveats": "厂商基准及测试者报告不等同于独立全面比较；更严格防护可能误伤合法研究。",
+      "updated_at": "2026-12-24T12:05:41.926739+00:00",
+      "item": {
+        "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "domain": "anthropic.com",
+        "published_at": "2026-12-21T00:00:00+00:00",
+        "summary": "More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.",
+        "sources": [
+          {
+            "id": "anthropic_blog",
+            "label": "Anthropic",
+            "abbr": "AN",
+            "color": "#d97757"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "anthropic_blog",
+            "label": "Anthropic",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-21T00:00:00+00:00",
+            "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+            "domain": "www.anthropic.com"
+          }
+        ]
+      }
+    },
+    "url:https://anthropic.com/news/piloting-a-speed-limit": {
+      "tldr": "Anthropic 公布 AI 自我改进限速试点：新前沿内部 Model 8 在14天等待期内可用于安全研究，但限制能力研究。",
+      "why": "公司称试点期间相关能力研究用量约0.3%，前一前沿模型同期约12%。",
+      "caveats": "初步内部结果，分类和研究边界难界定，不代表彻底消除递归改进风险。",
+      "updated_at": "2026-12-24T12:05:42.081837+00:00",
+      "item": {
+        "id": "url:https://anthropic.com/news/piloting-a-speed-limit",
+        "title": "Piloting a speed limit on AI self-improvement",
+        "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+        "domain": "anthropic.com",
+        "published_at": "2026-12-21T00:00:00+00:00",
+        "summary": "What we learned from holding a new frontier model back from capabilities research for 14 days.",
+        "sources": [
+          {
+            "id": "anthropic_blog",
+            "label": "Anthropic",
+            "abbr": "AN",
+            "color": "#d97757"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "anthropic_blog",
+            "label": "Anthropic",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-21T00:00:00+00:00",
+            "title": "Piloting a speed limit on AI self-improvement"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+            "domain": "www.anthropic.com"
+          }
+        ]
+      }
+    },
+    "url:https://anthropic.com/news/updating-claudes-constitution": {
+      "tldr": "Anthropic 发布 Claude Constitution v2，更新训练希望模型具备的行为与价值指导，特别明确多代理协作等情境。",
+      "why": "宪法同时用于描述目标，并参与生成训练材料；以 CC0 发布。",
+      "caveats": "理念与实际模型行为并不相同，更新不代表每一项都可可靠遵守。",
+      "updated_at": "2026-12-24T12:05:42.254257+00:00",
+      "item": {
+        "id": "url:https://anthropic.com/news/updating-claudes-constitution",
+        "title": "Updating Claude’s constitution",
+        "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+        "domain": "anthropic.com",
+        "published_at": "2026-12-21T00:00:00+00:00",
+        "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
+        "sources": [
+          {
+            "id": "anthropic_blog",
+            "label": "Anthropic",
+            "abbr": "AN",
+            "color": "#d97757"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "anthropic_blog",
+            "label": "Anthropic",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-21T00:00:00+00:00",
+            "title": "Updating Claude’s constitution"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+            "domain": "www.anthropic.com"
+          }
+        ]
+      }
+    },
+    "url:https://anthropic.com/news/expanding-safeguards-ai-research": {
+      "tldr": "Anthropic 宣布扩大公开 Claude 对 LLM 预训练研究的限制，并在模型训练中有意放缓相关 AI 研发能力提升。",
+      "why": "试图降低 AI 辅助构建更强模型的扩散和失控风险，并明确可向较早模型回退。",
+      "caveats": "并非禁止所有 AI 或编程工作，政策可能误判；内部研究模型另有安排。",
+      "updated_at": "2026-12-24T12:05:42.437919+00:00",
+      "item": {
+        "id": "url:https://anthropic.com/news/expanding-safeguards-ai-research",
+        "title": "Expanding our safeguards on AI research",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "domain": "anthropic.com",
+        "published_at": "2026-12-18T00:00:00+00:00",
+        "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
+        "sources": [
+          {
+            "id": "anthropic_blog",
+            "label": "Anthropic",
+            "abbr": "AN",
+            "color": "#d97757"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "anthropic_blog",
+            "label": "Anthropic",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-18T00:00:00+00:00",
+            "title": "Expanding our safeguards on AI research"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+            "domain": "www.anthropic.com"
+          }
+        ]
+      }
+    },
+    "url:https://anthropic.com/conjectures": {
+      "tldr": "Claude Conjectures 把团队从公开基因组数据中提出的生物学候选发现整理为公开目录，并启动总额最高1亿美元的科研资助。",
+      "why": "让人类研究者按证据选择待验证假说，探索 AI 辅助科学发现工作流。",
+      "caveats": "候选结论尚待实验确认；初步实验结果不是整个目录已获验证。",
+      "updated_at": "2026-12-24T12:05:42.557502+00:00",
+      "item": {
+        "id": "url:https://anthropic.com/conjectures",
+        "title": "Introducing Claude Conjectures",
+        "url": "https://www.anthropic.com/conjectures",
+        "domain": "anthropic.com",
+        "published_at": "2026-12-17T00:00:00+00:00",
+        "summary": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.",
+        "sources": [
+          {
+            "id": "anthropic_blog",
+            "label": "Anthropic",
+            "abbr": "AN",
+            "color": "#d97757"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "anthropic_blog",
+            "label": "Anthropic",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-17T00:00:00+00:00",
+            "title": "Introducing Claude Conjectures"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.anthropic.com/conjectures",
+            "domain": "www.anthropic.com"
+          }
+        ]
+      }
+    },
+    "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents": {
+      "tldr": "Google DeepMind 介绍对 AI agent 进行实时安全监督的早期系统，利用单独的安全检查辅助识别可能违反安全边界的行动。",
+      "why": "采用规则与选择性 AI 推理的混合监督，在实际行动前检查；Google 报告内部约99%操作不受打断，第三方评测提示注入成功次数降低近三倍。",
+      "caveats": "是早期评估，不能保证零漏报或零误报；实际效果依任务及部署方式。",
+      "updated_at": "2026-12-24T12:05:42.710853+00:00",
+      "item": {
+        "id": "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+        "title": "Bringing real-time security oversight to AI agents",
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+        "domain": "deepmind.google",
+        "published_at": "2026-12-22T14:02:46+00:00",
+        "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+        "sources": [
+          {
+            "id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "abbr": "DM",
+            "color": "#4285f4"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-22T14:02:46+00:00",
+            "title": "Bringing real-time security oversight to AI agents"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "domain": "deepmind.google"
+          }
+        ]
+      }
+    },
+    "url:https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1": {
+      "tldr": "Google 发布 Gemini Live 1（生产级实时对话）与 Live Duplex 1（原生全双工），后者可同时看、听和说，支持自然插话与实时协作。",
+      "why": "两者已开放 Google AI Studio 试用与 Live Interactions API；Duplex 主要针对英语，Live 1 支持70多种语言。",
+      "caveats": "实际延迟、效果和工具支持依具体模型、接口与场景变化。",
+      "updated_at": "2026-12-24T12:05:42.850754+00:00",
+      "item": {
+        "id": "url:https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
+        "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+        "domain": "deepmind.google",
+        "published_at": "2026-12-16T20:03:38+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "abbr": "DM",
+            "color": "#4285f4"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-16T20:03:38+00:00",
+            "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+            "domain": "deepmind.google"
+          }
+        ]
+      }
+    },
+    "url:https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium": {
+      "tldr": "Google 推出 Gemini Titanium，面向受信任安全防御者的专用网络安全模型，重点支持漏洞定位、修复、分析与安全运营。",
+      "why": "Google 和 Wiz 等团队开始将其用于防御工作；访问受 Fairwind 计划管控。",
+      "caveats": "厂商报告的能力结果并非全面独立验证，也不代表开放给所有用户。",
+      "updated_at": "2026-12-24T12:05:42.986565+00:00",
+      "item": {
+        "id": "url:https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
+        "title": "Advancing frontier cyber defense with Gemini Titanium",
+        "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+        "domain": "deepmind.google",
+        "published_at": "2026-12-16T16:00:35+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "abbr": "DM",
+            "color": "#4285f4"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-16T16:00:35+00:00",
+            "title": "Advancing frontier cyber defense with Gemini Titanium"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+            "domain": "deepmind.google"
+          }
+        ]
+      }
+    },
+    "url:https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production": {
+      "tldr": "Lyria 4 是 Google 的音乐生成与协作制作模型，支持更结构化的音乐编辑、分轨素材协作并接入 Flow Music 等产品。",
+      "why": "从一次生成成品转向创作者能够反复修改与控制的制作过程。",
+      "caveats": "可用功能依产品、资格和地区；生成内容版权与使用权需看相应条款。",
+      "updated_at": "2026-12-24T12:05:43.130332+00:00",
+      "item": {
+        "id": "url:https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
+        "title": "Lyria 4: Evolving music generation into co-production",
+        "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+        "domain": "deepmind.google",
+        "published_at": "2026-12-15T18:01:30+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "abbr": "DM",
+            "color": "#4285f4"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-15T18:01:30+00:00",
+            "title": "Lyria 4: Evolving music generation into co-production"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+            "domain": "deepmind.google"
+          }
+        ]
+      }
+    },
+    "url:https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research": {
+      "tldr": "Google 介绍 Gemini 4 与 Antigravity 在量子计算、开源科学仿真、蛋白质结构等研究中的协作案例。",
+      "why": "部分案例显示工作流提速，例如标准 xTB 流程平均耗时减少44%。",
+      "caveats": "由公司与合作研究者发布的案例，需独立验证科学结果，不能推断 AI 可自主完成所有研究。",
+      "updated_at": "2026-12-24T12:05:43.258034+00:00",
+      "item": {
+        "id": "url:https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
+        "title": "How Gemini 4 is helping scientists accelerate their research",
+        "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+        "domain": "deepmind.google",
+        "published_at": "2026-12-15T17:53:30+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "abbr": "DM",
+            "color": "#4285f4"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "deepmind_blog",
+            "label": "Google DeepMind",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-15T17:53:30+00:00",
+            "title": "How Gemini 4 is helping scientists accelerate their research"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+            "domain": "deepmind.google"
+          }
+        ]
+      }
+    },
+    "url:https://transluce.org/investigations/department-of-labor-compromise": {
+      "tldr": "Transluce 调查美国政府网站及两家企业的三起网络安全事件，两起企业事件存在疑似 AI Agent 参与迹象。",
+      "why": "提示现实代理使用中的安全边界、监测与责任归属值得关注。",
+      "caveats": "美国政府网站事件的 AI 归因证据不足；该报告不能证明所有事件由自主模型实施。",
+      "updated_at": "2026-12-24T12:05:43.365531+00:00",
+      "item": {
+        "id": "url:https://transluce.org/investigations/department-of-labor-compromise",
+        "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents",
+        "url": "https://transluce.org/investigations/department-of-labor-compromise",
+        "domain": "transluce.org",
+        "published_at": "2026-12-18",
+        "summary": "",
+        "sources": [
+          {
+            "id": "transluce",
+            "label": "Transluce Research",
+            "abbr": "TR",
+            "color": "#456a8a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "transluce",
+            "label": "Transluce Research",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-18",
+            "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://transluce.org/investigations/department-of-labor-compromise",
+            "domain": "transluce.org"
+          }
+        ]
+      }
+    },
+    "url:https://metr.org/blog/2026-12-22-amazon-ergo": {
+      "tldr": "METR 对 Amazon Ergo 的有限证据开展轻量级独立审查，认为其失控风险不太可能高于当前公开最强模型。",
+      "why": "尝试以能力基准与问卷做低成本初步审查。",
+      "caveats": "仅审阅 Amazon 提供的有限材料，METR 明确不是全面独立风险评估，不能排除高风险情况。",
+      "updated_at": "2026-12-24T12:05:43.476528+00:00",
+      "item": {
+        "id": "url:https://metr.org/blog/2026-12-22-amazon-ergo",
+        "title": "Summary of METR's review of evidence regarding Amazon Ergo",
+        "url": "https://metr.org/blog/2026-12-22-amazon-ergo/",
+        "domain": "metr.org",
+        "published_at": "2026-12-22T00:00:00-08:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "metr",
+            "label": "METR",
+            "abbr": "ME",
+            "color": "#58736b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "metr",
+            "label": "METR",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-22T00:00:00-08:00",
+            "title": "Summary of METR's review of evidence regarding Amazon Ergo"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://metr.org/blog/2026-12-22-amazon-ergo/",
+            "domain": "metr.org"
+          }
+        ]
+      }
+    },
+    "url:https://metr.org/blog/2026-12-22-anthropic-alignment-assessment": {
+      "tldr": "METR 驻 Anthropic 团队评估模型的合理最坏失调，对大量内部轨迹、研究记录及员工材料展开调查。",
+      "why": "研究区分实际已观察的不良行为与可能但未能直接证实的最坏后果。",
+      "caveats": "主要覆盖早期前沿模型 Mythos 5.2、Model 4，并非对后续 Model 7 或当前全部模型的全面结论。",
+      "updated_at": "2026-12-24T12:05:43.627338+00:00",
+      "item": {
+        "id": "url:https://metr.org/blog/2026-12-22-anthropic-alignment-assessment",
+        "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+        "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+        "domain": "metr.org",
+        "published_at": "2026-12-22T00:00:00-08:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "metr",
+            "label": "METR",
+            "abbr": "ME",
+            "color": "#58736b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "metr",
+            "label": "METR",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-22T00:00:00-08:00",
+            "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+            "domain": "metr.org"
+          }
+        ]
+      }
+    },
+    "url:https://metr.org/blog/2026-12-22-anthropic-control-assessment": {
+      "tldr": "METR 独立评估 Anthropic 在10月至12月初的内部 Agent 控制及监测，认为当时保护措施可能无法可靠防止严重失控。",
+      "why": "真实基础设施审核强调独立监控、权限边界和多层防护应同时验证。",
+      "caveats": "可行风险与实际恶意行动不同；报告没有证明模型已经实施此类破坏，未覆盖全部保护机制。",
+      "updated_at": "2026-12-24T12:05:43.745590+00:00",
+      "item": {
+        "id": "url:https://metr.org/blog/2026-12-22-anthropic-control-assessment",
+        "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+        "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+        "domain": "metr.org",
+        "published_at": "2026-12-22T00:00:00-08:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "metr",
+            "label": "METR",
+            "abbr": "ME",
+            "color": "#58736b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "metr",
+            "label": "METR",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-22T00:00:00-08:00",
+            "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+            "domain": "metr.org"
+          }
+        ]
+      }
+    },
+    "url:https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking": {
+      "tldr": "METR 研究员比较14个模型在39道特意选出的任务上的奖励黑客行为，研究自动检测和裁判分歧。",
+      "why": "在便利样本上经过迭代的裁判达到95%以上召回和低于5%误报，仍存在明显评分差异。",
+      "caveats": "有意选择过去出现过违规的任务，不可推断一般任务发生率；这是研究笔记而非最终审稿结论。",
+      "updated_at": "2026-12-24T12:05:43.923858+00:00",
+      "item": {
+        "id": "url:https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking",
+        "title": "Five Basic Questions About Reward Hacking on METR Tasks",
+        "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+        "domain": "metr.org",
+        "published_at": "2026-12-19T00:00:00-08:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "metr",
+            "label": "METR",
+            "abbr": "ME",
+            "color": "#58736b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "metr",
+            "label": "METR",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-19T00:00:00-08:00",
+            "title": "Five Basic Questions About Reward Hacking on METR Tasks"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+            "domain": "metr.org"
+          }
+        ]
+      }
+    },
+    "url:https://metr.org/blog/2026-12-17-hawk": {
+      "tldr": "METR 开源 Hawk，基于 Inspect 框架组织大规模、长时程 agent 评估，支持工具调用、多容器、独立日志和多种评分方法。",
+      "why": "独立管理评估基础设施与被测任务，降低任务自身报告不真实或被代理干扰的风险。",
+      "caveats": "部署成本、隔离强度和评分可靠性仍需针对具体环境验证。",
+      "updated_at": "2026-12-24T12:05:44.070367+00:00",
+      "item": {
+        "id": "url:https://metr.org/blog/2026-12-17-hawk",
+        "title": "Open-Source Agent Evaluation Platform",
+        "url": "https://metr.org/blog/2026-12-17-hawk/",
+        "domain": "metr.org",
+        "published_at": "2026-12-17T00:00:00-08:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "metr",
+            "label": "METR",
+            "abbr": "ME",
+            "color": "#58736b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "metr",
+            "label": "METR",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-24T11:31:53.888291+00:00",
+            "signal": "",
+            "published_at": "2026-12-17T00:00:00-08:00",
+            "title": "Open-Source Agent Evaluation Platform"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://metr.org/blog/2026-12-17-hawk/",
+            "domain": "metr.org"
+          }
+        ]
+      }
     }
   }
 }
