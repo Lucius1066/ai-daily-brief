@@ -90,6 +90,7 @@ python scripts/publish_post.py --date YYYY-MM-DD --ids "arxiv:XXXX.XXXXX,gh:owne
 ```
 
 This automatically updates:
+- `docs/data/forum.json` (feeds the Discourse-style web forum)
 - `docs/_sidebar.md`
 - `docs/README.md`
 - `data/seen.json`
@@ -102,6 +103,6 @@ python scripts/post_discussion.py --publish-brief docs/posts/YYYY-MM-DD.md
 ```
 
 2. Do **not** commit `candidates_latest.json` (already in `.gitignore`).
-3. Commit `docs/posts/YYYY-MM-DD.md`, `docs/_sidebar.md`, `docs/README.md`, and `data/seen.json` with message `brief: add YYYY-MM-DD daily brief`.
+3. Commit `docs/posts/YYYY-MM-DD.md`, `docs/data/forum.json`, `docs/_sidebar.md`, `docs/README.md`, and `data/seen.json` with message `brief: add YYYY-MM-DD daily brief`.
 4. Push to `main` (or open a PR to `main` if direct push requires approval). GitHub Pages serves `/docs` automatically with zero build step.
 5. Send the user a concise notification containing the GitHub Discussions URL `https://github.com/Lucius1066/ai-daily-brief/discussions`, the live page URL `https://lucius1066.github.io/ai-daily-brief/#/posts/YYYY-MM-DD`, and the 3-bullet summary.
