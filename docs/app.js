@@ -395,14 +395,46 @@
       .replace(/\s+/g, " ").trim();
   }
 
+  function excerptText(value) {
+    // Keep descriptive Markdown link labels, not bare URLs that consume a
+    // whole excerpt line. The precise original URL remains in the full post.
+    return previewText(value)
+      .replace(/(?:原文(?:链接)?|来源(?:链接)?|参考(?:链接)?|详情(?:链接)?)[：:]\s*(?=https?:\/\/|www\.)/gi, "")
+      .replace(/(?:https?:\/\/|www\.)[^\s<>"'，。！？；、（）【】]+/gi, "")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function summaryListExcerpt(zh) {
+    const rawTldr = excerptText(zh && zh.tldr);
+    const introduction = /^(?:\[简介\]|【简介】|简介[：:])\s*/;
+    const partial = Boolean(zh && zh.input_kind === "source_excerpt") || introduction.test(rawTldr);
+    const tldr = rawTldr.replace(introduction, "");
+    if (!tldr) return { tldr: "", text: "", partial };
+    // Exact duplicate sentences are common in older analyses. Avoid
+    // repeating them without using fuzzy equivalence that could erase facts.
+    const key = (text) => text.trim().toLowerCase().replace(/\s+/g, " ").replace(/[。！？；.!?]+$/, "");
+    const used = [key(tldr)];
+    const why = excerptText(zh && zh.why);
+    const extra = [];
+    for (const sentence of why.match(/[^。！？；]+[。！？；]?/g) || []) {
+      const clean = sentence.trim(), normalized = key(clean);
+      if (!normalized || used.some((prior) => prior.includes(normalized))) continue;
+      used.push(normalized);
+      extra.push(clean);
+    }
+    const tail = extra.join(" ");
+    const separator = /[。！？；.!?]$/.test(tldr) ? " " : "。 ";
+    return { tldr, partial, text: tail ? tldr + separator + tail : tldr };
+  }
+
   // Discourse-style topic list: a real title link, category/source badge,
   // excerpt and truthful source metadata. Full analysis lives in the post.
   function sourcePostHtml(source, row, item, kind) {
     const zh = newestAnalysis(analysisFor(row), analysisFor(item));
-    const tldr = previewText(zh && zh.tldr);
-    const excerpt = previewText(row.summary) || previewText(item && item.summary);
-    const intro = tldr || excerpt || "中文摘要待补，可点击标题阅读原文。";
-    const introLabel = tldr ? "" : excerpt ? "来源简介（未核实）： " : "";
+    const analysis = summaryListExcerpt(zh);
+    const excerpt = excerptText(row.summary) || excerptText(item && item.summary);
+    const intro = analysis.text || excerpt || "中文摘要待补，可点击标题阅读原文。";
+    const introLabel = (analysis.text ? analysis.partial : Boolean(excerpt)) ? "来源简介（未核实）： " : "";
     const primary = kind === "primary";
     const history = kind === "history";
     const published = row.published_at;
@@ -422,11 +454,11 @@
         <div class="link-bottom-line source-topic-tags">
           <a class="badge-category" href="#/source/${encodeURIComponent(source.id)}"><span class="cat-box" style="background:${esc(sourceColor)}"></span>${esc(source.label)}</a>
           ${primary && row.rank != null ? `<span class="discourse-tag">#${esc(row.rank)}</span>` : ""}
-          ${tldr ? '<span class="source-zh">中文摘要</span>' : ""}
+          ${analysis.text ? `<span class="source-zh">${analysis.partial ? "中文简介" : "中文摘要"}</span>` : ""}
           ${history && row.legacy ? '<span class="discourse-tag">旧快照迁入</span>' : ""}
           ${typeof original === "string" && /^https?:\/\//i.test(original) ? `<a class="source-topic-origin" href="${esc(original)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}
         </div>
-        <p class="topic-excerpt${!tldr && !excerpt ? " source-topic-pending" : ""}">${introLabel ? `<span class="source-excerpt-label">${introLabel}</span>` : ""}${esc(intro)}</p>
+        <p class="topic-excerpt${!analysis.text && !excerpt ? " source-topic-pending" : ""}">${introLabel ? `<span class="source-excerpt-label">${introLabel}</span>` : ""}${esc(intro)}</p>
       </td>
       <td class="source-topic-signal" title="${esc(row.signal || "来源未提供热度")}"><span class="source-topic-mobile-label">热度 </span>${esc(row.signal || "—")}</td>
       <td class="source-topic-date" title="${esc(dateLabel + (date ? " " + formatFullTime(date) : ""))}"><span class="source-topic-mobile-label">${published ? "发布 " : date ? "" : "日期 "}</span>${esc(dateText)}</td>
@@ -672,10 +704,12 @@
         && (!state.source || (it.sources || []).some((src) => src.id === state.source))
         && (!q || [it.title, it.summary, JSON.stringify(it.zh_summary)].join(" ").toLowerCase().includes(q)))
         .sort((a, b) => String(b.zh_summary.updated_at || "").localeCompare(String(a.zh_summary.updated_at || "")));
-      outlet.innerHTML = navHtml + '<div class="source-home-meta">已核实中文分析 · 滑出来源榜后仍保留</div>'
-        + (archived.length ? `<div class="source-archive">${archived.map((it) =>
-          `<article class="archive-row"><a class="topic-title" href="#/live/${encodeURIComponent(it.id)}">${esc(it.title)}</a>
-            <p>${esc(it.zh_summary.tldr || "")}</p></article>`).join("")}</div>`
+      outlet.innerHTML = navHtml + '<div class="source-home-meta">中文分析与来源简介 · 滑出来源榜后仍保留</div>'
+        + (archived.length ? `<div class="source-archive">${archived.map((it) => {
+          const analysis = summaryListExcerpt(analysisFor(it));
+          return `<article class="archive-row"><a class="topic-title" href="#/live/${encodeURIComponent(it.id)}">${esc(it.title)}</a>
+            <p class="topic-excerpt">${analysis.partial ? '<span class="source-excerpt-label">来源简介（未核实）： </span>' : ""}${esc(analysis.text)}</p></article>`;
+        }).join("")}</div>`
           : '<div class="empty-msg">暂无匹配的已分析条目</div>');
     } else if (state.sort === "categories") {
       const catRows = state.data.categories

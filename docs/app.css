@@ -1034,12 +1034,12 @@ aside.onebox article.onebox-body p {
 .source-topic-tags .badge-category { font-size: inherit; font-weight: 500; }
 .source-topic-origin { font-size: 0.72rem; color: var(--primary-medium); }
 .source-topic-tags .discourse-tag { font-size: inherit; }
-.source-topic-table .topic-excerpt {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+.source-topic-table .topic-excerpt, .source-archive .topic-excerpt {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5;
   overflow: hidden; overflow-wrap: anywhere; white-space: normal;
-  color: var(--primary-high); font-size: 0.84rem; line-height: 1.46; margin: 5px 0 0;
+  color: var(--primary-high); font-size: 0.88rem; line-height: 1.48; margin: 5px 0 0;
 }
-.source-topic-table .source-excerpt-label, .source-topic-table .source-topic-pending { color: var(--primary-medium); }
+.source-topic-table .source-excerpt-label, .source-archive .source-excerpt-label, .source-topic-table .source-topic-pending { color: var(--primary-medium); }
 .source-topic-mobile-label { display: none; }
 @media (max-width: 700px) {
   .primary-list-caption { order: 2; flex: 0 0 100%; }
@@ -1053,6 +1053,6 @@ aside.onebox article.onebox-body p {
   .source-topic-table .source-topic-signal { grid-area: signal; text-align: left; width: auto; padding: 0; }
   .source-topic-table .source-topic-date { grid-area: date; text-align: right; width: auto; padding: 0; }
   .source-topic-title { white-space: normal; overflow-wrap: anywhere; }
-  .source-topic-table .topic-excerpt { -webkit-line-clamp: 3; }
+  .source-topic-table .topic-excerpt, .source-archive .topic-excerpt { -webkit-line-clamp: 6; }
   .source-topic-mobile-label { display: inline; color: var(--primary-medium); }
 }
