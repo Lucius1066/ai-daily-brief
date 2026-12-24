@@ -95,7 +95,21 @@ This automatically updates:
 - `docs/README.md`
 - `data/seen.json`
 
-Optionally, to backfill Chinese analyses on the 4-hour **Live** feed detail pages (`#/live/<id>`), add structured entries into `data/summaries.json` under `"summaries"` keyed by `canonical_id` (`{"tldr": "...", "why": "...", "caveats": "..."}`) and re-run `python scripts/fetch_candidates.py --live`.
+Optionally, to backfill Chinese analyses on the 4-hour **Live** feed detail pages (`#/live/<id>`) or adjust the user's ranking preferences without hand-editing JSON, use `scripts/brief_cli.py`:
+
+```bash
+# 1. Inspect top live items that still lack a Chinese summary
+python scripts/brief_cli.py top --limit 10 --missing-summary
+
+# 2. Save verified Chinese analysis (auto-syncs data/summaries.json and docs/data/live.json)
+python scripts/brief_cli.py set-summary --id "arxiv:2612.37438" --tldr "..." --why "..." --caveats "..."
+
+# 3. Adjust user interest weights when asked (e.g. boost or demote topics/sources)
+python scripts/brief_cli.py set-pref --keyword "reinforcement learning" --weight 8 --note "user interested"
+
+# 4. Search live feed and archived posts
+python scripts/brief_cli.py search "DeepSeek"
+```
 
 ### Step 6: Publish to GitHub Discussions (Forum View) & Commit
 1. Publish today's brief as structured forum threads (1 overview in `Announcements` + individual topic threads with tags so the user can upvote, filter, and comment):
