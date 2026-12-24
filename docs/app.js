@@ -69,7 +69,7 @@
 
   function initTheme() {
     const saved = localStorage.getItem("adb_theme");
-    const theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const theme = saved || "light";
     document.documentElement.setAttribute("data-theme", theme);
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -269,7 +269,7 @@
       })
       .join("");
 
-    outlet.innerHTML = `
+    const navHtml = `
       <div class="navigation-container">
         <select id="cat-select" class="d-select" aria-label="板块筛选">${catOptions}</select>
         <select id="src-select" class="d-select" aria-label="来源筛选">${srcOptions}</select>
@@ -277,26 +277,85 @@
           <button class="nav-tab ${state.sort === "latest" ? "active" : ""}" data-sort="latest">最新</button>
           <button class="nav-tab ${state.sort === "top" ? "active" : ""}" data-sort="top">热门</button>
           <button class="nav-tab ${state.sort === "consensus" ? "active" : ""}" data-sort="consensus">跨榜</button>
+          <button class="nav-tab ${state.sort === "categories" ? "active" : ""}" data-sort="categories">板块</button>
         </div>
-      </div>
+      </div>`;
 
-      ${
-        list.length
-          ? `<table class="topic-list">
-              <thead>
-                <tr>
-                  <th>话题</th>
-                  <th class="posters"></th>
-                  <th class="num">热度</th>
-                  <th class="num col-sources">榜数</th>
-                  <th class="num">动态</th>
-                </tr>
-              </thead>
-              <tbody>${rows}</tbody>
-            </table>`
-          : `<div class="empty-msg">没有匹配的话题</div>`
-      }
-    `;
+    if (state.sort === "categories") {
+      const catRows = state.data.categories
+        .map((c) => {
+          const count = state.data.topics.filter((t) => t.category === c.id).length;
+          return `
+            <tr class="cat-row">
+              <td class="cat-row-main" style="border-left-color:${esc(c.color)}">
+                <div class="cat-row-title" data-cat-jump="${esc(c.id)}">${esc(c.name)}</div>
+                <p class="cat-row-desc">${esc(c.desc)}</p>
+              </td>
+              <td class="num">${count} 帖</td>
+            </tr>`;
+        })
+        .join("");
+
+      const latestMini = state.data.topics
+        .slice(0, 8)
+        .map((t) => {
+          const cat = catMap[t.category] || { name: t.category, color: "#919191" };
+          const lead = (t.sources && t.sources[0]) || { abbr: "AI", label: "Brief", color: "#0088cc" };
+          return `
+            <div class="latest-mini-row">
+              <span class="d-avatar" style="background:${esc(lead.color)};margin-top:2px" title="${esc(lead.label)}">${esc(lead.abbr)}</span>
+              <div class="latest-mini-body">
+                <a class="latest-mini-title" href="#/topic/${encodeURIComponent(t.id)}">${esc(t.title)}</a>
+                <div class="link-bottom-line">
+                  <span class="badge-category" data-cat-jump="${esc(t.category)}">
+                    <span class="cat-box" style="background:${esc(cat.color)}"></span>
+                    ${esc(cat.name)}
+                  </span>
+                  <span class="discourse-tag">${esc(t.heat || "精选")}</span>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      outlet.innerHTML = `
+        ${navHtml}
+        <div class="categories-and-latest">
+          <div>
+            <table class="cat-table">
+              <thead><tr><th>板块</th><th class="num">话题</th></tr></thead>
+              <tbody>${catRows}</tbody>
+            </table>
+          </div>
+          <div>
+            <table class="cat-table">
+              <thead><tr><th>最新话题</th></tr></thead>
+            </table>
+            <div>${latestMini}</div>
+          </div>
+        </div>
+      `;
+    } else {
+      outlet.innerHTML = `
+        ${navHtml}
+        ${
+          list.length
+            ? `<table class="topic-list">
+                <thead>
+                  <tr>
+                    <th>话题</th>
+                    <th class="posters"></th>
+                    <th class="num">热度</th>
+                    <th class="num col-sources">榜数</th>
+                    <th class="num">动态</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>`
+            : `<div class="empty-msg">没有匹配的话题</div>`
+        }
+      `;
+    }
 
     document.getElementById("cat-select").onchange = (e) => {
       state.category = e.target.value;
@@ -316,6 +375,7 @@
     outlet.querySelectorAll("[data-cat-jump]").forEach((el) => {
       el.onclick = () => {
         state.category = el.dataset.catJump;
+        if (state.sort === "categories") state.sort = "latest";
         renderSidebar();
         renderList();
       };

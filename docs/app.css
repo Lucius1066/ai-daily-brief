@@ -296,9 +296,10 @@ a:hover {
 .topic-list thead th.num,
 .topic-list tbody td.num {
   text-align: center;
-  width: 82px;
+  width: 96px;
   color: var(--primary-medium);
-  font-size: 14px;
+  font-size: 13.5px;
+  white-space: nowrap;
 }
 
 .topic-list thead th.posters,
@@ -375,11 +376,109 @@ a:hover {
 
 .discourse-tag {
   color: var(--primary-medium);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
-.discourse-tag::before {
-  content: "";
+.discourse-tag + .discourse-tag::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--primary-low-mid);
+}
+
+/* Discourse classic Categories + Latest two-column view */
+.categories-and-latest {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.cat-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cat-table thead th {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--primary-medium);
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 3px solid var(--primary-low);
+}
+
+.cat-table thead th.num,
+.cat-table tbody td.num {
+  text-align: right;
+  width: 72px;
+  color: var(--primary-medium);
+  font-size: 13.5px;
+}
+
+.cat-row {
+  border-bottom: 1px solid var(--primary-low);
+}
+
+.cat-row td {
+  padding: 14px 10px;
+  vertical-align: top;
+}
+
+.cat-row-main {
+  border-left: 6px solid transparent;
+  padding-left: 14px !important;
+}
+
+.cat-row-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+
+.cat-row-title:hover {
+  color: var(--tertiary);
+}
+
+.cat-row-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--primary-medium);
+  line-height: 1.45;
+}
+
+.latest-mini-row {
+  display: flex;
+  gap: 12px;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--primary-low);
+  align-items: flex-start;
+}
+
+.latest-mini-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.latest-mini-title {
+  display: block;
+  color: var(--primary);
+  font-size: 15px;
+  line-height: 1.38;
+  margin-bottom: 3px;
+}
+
+.latest-mini-title:hover {
+  color: var(--tertiary);
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .categories-and-latest {
+    grid-template-columns: 1fr;
+  }
 }
 
 .pinned-excerpt {
@@ -655,6 +754,9 @@ a:hover {
   color: var(--primary-high);
   padding: 4px 0;
   line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .timeline-item.current {
