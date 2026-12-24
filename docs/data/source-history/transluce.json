@@ -1,0 +1,29 @@
+{
+  "source": {
+    "id": "transluce",
+    "group": "official",
+    "label": "Transluce Research",
+    "abbr": "TR",
+    "color": "#456a8a",
+    "url": "https://transluce.org/research",
+    "order": "研究页 · 近 14 天"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents",
+      "url": "https://transluce.org/investigations/department-of-labor-compromise",
+      "rank": 1,
+      "published_at": "2026-12-18",
+      "summary": "",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://transluce.org/investigations/department-of-labor-compromise",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    }
+  ]
+}

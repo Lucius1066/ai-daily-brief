@@ -1,0 +1,89 @@
+{
+  "source": {
+    "id": "metr",
+    "group": "official",
+    "label": "METR",
+    "abbr": "ME",
+    "color": "#58736b",
+    "url": "https://metr.org/blog/",
+    "order": "官方 RSS · 近 14 天"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "title": "Summary of METR's review of evidence regarding Amazon Ergo",
+      "url": "https://metr.org/blog/2026-12-22-amazon-ergo/",
+      "rank": 3,
+      "published_at": "2026-12-22T00:00:00-08:00",
+      "summary": "",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://metr.org/blog/2026-12-22-amazon-ergo",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+      "rank": 2,
+      "published_at": "2026-12-22T00:00:00-08:00",
+      "summary": "",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://metr.org/blog/2026-12-22-anthropic-alignment-assessment",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "rank": 1,
+      "published_at": "2026-12-22T00:00:00-08:00",
+      "summary": "",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://metr.org/blog/2026-12-22-anthropic-control-assessment",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Five Basic Questions About Reward Hacking on METR Tasks",
+      "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+      "rank": 4,
+      "published_at": "2026-12-19T00:00:00-08:00",
+      "summary": "",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Open-Source Agent Evaluation Platform",
+      "url": "https://metr.org/blog/2026-12-17-hawk/",
+      "rank": 5,
+      "published_at": "2026-12-17T00:00:00-08:00",
+      "summary": "",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://metr.org/blog/2026-12-17-hawk",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    }
+  ]
+}

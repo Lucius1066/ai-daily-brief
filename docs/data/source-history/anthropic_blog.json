@@ -1,0 +1,89 @@
+{
+  "source": {
+    "id": "anthropic_blog",
+    "group": "official",
+    "label": "Anthropic",
+    "abbr": "AN",
+    "color": "#d97757",
+    "url": "https://www.anthropic.com/news",
+    "order": "第三方 RSS 镜像 · 近 14 天"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "rank": 3,
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "summary": "More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Piloting a speed limit on AI self-improvement",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "rank": 2,
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "summary": "What we learned from holding a new frontier model back from capabilities research for 14 days.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://anthropic.com/news/piloting-a-speed-limit",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Updating Claude’s constitution",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "rank": 1,
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://anthropic.com/news/updating-claudes-constitution",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "rank": 4,
+      "published_at": "2026-12-18T00:00:00+00:00",
+      "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://anthropic.com/news/expanding-safeguards-ai-research",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Introducing Claude Conjectures",
+      "url": "https://www.anthropic.com/conjectures",
+      "rank": 5,
+      "published_at": "2026-12-17T00:00:00+00:00",
+      "summary": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://anthropic.com/conjectures",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    }
+  ]
+}

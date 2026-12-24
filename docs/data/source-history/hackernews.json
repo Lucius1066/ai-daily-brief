@@ -1,0 +1,311 @@
+{
+  "source": {
+    "id": "hackernews",
+    "group": "primary",
+    "label": "Hacker News",
+    "abbr": "HN",
+    "color": "#ff6600",
+    "url": "https://news.ycombinator.com/",
+    "order": "官方 Top Stories"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "title": "Samsung moves SmartThings API access behind paywall",
+      "url": "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
+      "rank": 3,
+      "published_at": "2026-12-24T08:12:25+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51034783",
+      "signal": "53 分 · 15 评论",
+      "github_url": "",
+      "id": "url:https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "rank": 1,
+      "published_at": "2026-12-24T06:01:58+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51033885",
+      "signal": "380 分 · 174 评论",
+      "github_url": "",
+      "id": "url:https://fermionresearch.com/research/neutrino-2",
+      "first_collected_at": "2026-12-24T08:27:00.150895+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "fermionresearch.com",
+          "url": "https://www.fermionresearch.com/research/neutrino-2/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51033885",
+          "kind": "discussion"
+        }
+      ],
+      "legacy": false
+    },
+    {
+      "id": "url:https://micjm.com/blog/opus-5.6-most-condescending",
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-23T23:53:32+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "micjm.com",
+          "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51030873",
+          "kind": "discussion"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "url:https://devin.ai/blog/neon-vs-opus",
+      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-23T23:51:07+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "devin.ai",
+          "url": "https://devin.ai/blog/neon-vs-opus",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51030851",
+          "kind": "discussion"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "url:https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+      "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-23T21:18:15+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "jamanetwork.com",
+          "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51029028",
+          "kind": "discussion"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "url:https://pagedout.institute/download/PagedOut_010.pdf",
+      "title": "Paged Out Issue #10 [pdf]",
+      "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-23T20:57:30+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "pagedout.institute",
+          "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51028780",
+          "kind": "discussion"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "url:https://adriankrebs.ch/hn-lab-sentiment",
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-23T17:46:50+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "adriankrebs.ch",
+          "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51026332",
+          "kind": "discussion"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "title": "Shellvetica",
+      "url": "https://eieio.games/shellvetica/",
+      "rank": 2,
+      "published_at": "2026-12-23T17:13:48+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51025885",
+      "signal": "1153 分 · 153 评论",
+      "github_url": "",
+      "id": "url:https://eieio.games/shellvetica",
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "eieio.games",
+          "url": "https://eieio.games/shellvetica/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51025885",
+          "kind": "discussion"
+        }
+      ],
+      "legacy": false
+    },
+    {
+      "id": "url:https://vectorware.com/blog/beating-cuda-with-ordinary-rust",
+      "title": "Beating optimized CUDA with ordinary Rust",
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-23T16:29:20+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "vectorware.com",
+          "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51025260",
+          "kind": "discussion"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "openai.com",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51032133",
+          "kind": "discussion"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "title": "New Inkling Interaction Model",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "rank": 5,
+      "published_at": "2026-12-22T19:03:56+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51011477",
+      "signal": "93 分 · 15 评论",
+      "github_url": "",
+      "id": "url:https://thinkingmachines.ai/news/inkling-interaction",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "We are entering the software singularity",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "rank": 4,
+      "published_at": "2026-12-22T00:22:44+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=50999769",
+      "signal": "739 分 · 1063 评论",
+      "github_url": "",
+      "id": "url:https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "source": {
+    "id": "huggingface",
+    "group": "primary",
+    "label": "Hugging Face Papers",
+    "abbr": "HF",
+    "color": "#d6a10a",
+    "url": "https://huggingface.co/papers",
+    "order": "Daily Papers 原始顺序"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
+      "url": "https://arxiv.org/abs/2612.39004",
+      "rank": 2,
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "summary": "Studies in economics and finance can use the same term for different quantities or agree on an estimate while sharing the assumption that governs its interpretation. The Economic and Financial Foundational Ontology (EFFO) connects economic propositions to their models, measurements and evidential warrants. It spans four foundations, eight core modules and 39 subject areas (1,905 classes, 493 object properties). An ex",
+      "discussion_url": "https://huggingface.co/papers/2612.39004",
+      "signal": "0 赞",
+      "github_url": "https://github.com/hichamelkaissi/effo",
+      "id": "arxiv:2612.39004",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+      "url": "https://arxiv.org/abs/2612.39690",
+      "rank": 4,
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "summary": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from ",
+      "discussion_url": "https://huggingface.co/papers/2612.39690",
+      "signal": "1 赞",
+      "github_url": "https://github.com/lsliwko/session-master-kit",
+      "id": "arxiv:2612.39690",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "rank": 5,
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. ",
+      "discussion_url": "https://huggingface.co/papers/2612.39766",
+      "signal": "28 赞",
+      "github_url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+      "id": "arxiv:2612.39766",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "id": "arxiv:2612.37438",
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "url": "https://arxiv.org/abs/2612.37438",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Roll-JEPA trains robot visual representations to predict future features from expert action chunks while also predicting actions from current and future observations. In a from-scratch ViT study on LIBERO, mean success rises from 88.78% to 92.95%, while effective rank falls from 234.28 to 49.85. The comparison covers 40 tasks and one run per variant; the token remains 384-dimensional.",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.37438",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.37438",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (teee000/roll-jepa)",
+          "domain": "github.com",
+          "url": "https://github.com/teee000/Roll-JEPA",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.37438",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.38446",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "url": "https://arxiv.org/abs/2612.38446",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "A robot-use agent achieves fast, text-free control by having a decision model answer eight multiple-choice questions about the next arm keyframe in one forward pass, with training via supervised learning and robot-use reinforcement learning.",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38446",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38446",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (aigeeksgroup/jevbot)",
+          "domain": "github.com",
+          "url": "https://github.com/AIGeeksGroup/JevBot",
+          "kind": "repo"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.38455",
+      "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+      "url": "https://arxiv.org/abs/2612.38455",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel primitives that amplify minor cross-view depth errors into double surfaces, floaters, and out-of-memory failures, whereas dense self-attention in la",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38455",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38455",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (ziplab/zpressor)",
+          "domain": "github.com",
+          "url": "https://github.com/ziplab/ZPressor",
+          "kind": "repo"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.38570",
+      "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+      "url": "https://arxiv.org/abs/2612.38570",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "MemAP represents an LLM agent's control policy as executable programs whose state is updated by interaction feedback, allowing memory to compute action values, enforce admissibility, and guide exploration for improved web-agent success and transfer.",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38570",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38570",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (memoryasprogram/memap-code)",
+          "domain": "github.com",
+          "url": "https://github.com/MemoryAsProgram/MemAP-code",
+          "kind": "repo"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.38632",
+      "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+      "url": "https://arxiv.org/abs/2612.38632",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "A single pose-and-geometry-pretrained latent scene memory, Memor, can be queried by task-specific decoders to perform 3D reconstruction, tracking, language grounding, navigation, and view synthesis, improving with scale.",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38632",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38632",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (facebookresearch/memor)",
+          "domain": "github.com",
+          "url": "https://github.com/facebookresearch/memor",
+          "kind": "repo"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.38982",
+      "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+      "url": "https://arxiv.org/abs/2612.38982",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Visual world models still believe in Platonic Forms. A latent state is treated as an Idea, an essence of its own (svabhāva), prior to and apart from the actions it serves. Yet we uncover a Rank--Control Paradox, where states with higher effective rank or linear probe R^2 can yield worse control, because control depends on how a state relates to action. The paradox points to Nāgārjuna, for whom nothing has an intrinsi",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38982",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38982",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (thrillcrazyer/sunyawm)",
+          "domain": "github.com",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.38982",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.39200",
+      "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+      "url": "https://arxiv.org/abs/2612.39200",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "AGI holds the promise of freeing people from the burden of work. Working agents offer a path toward that goal, but real work demands more than interpreting a single input or generating a fluent response. Agents must reconcile multiple materials, carry decisions across stages, and produce structured deliverables that satisfy professional requirements. We introduce See2Work, a benchmark of 120 visual working tasks acro",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39200",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39200",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (costaliya/see2work)",
+          "domain": "github.com",
+          "url": "https://github.com/CostaliyA/See2Work",
+          "kind": "repo"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.39322",
+      "title": "What Attention Attends to in Hyperbolic PDE Operator Learning with PITT",
+      "url": "https://arxiv.org/abs/2612.39322",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Intervening on attention in a lightweight grid-token Physics-Informed Token Transformer reveals characteristic-line backtracking on Burgers and variable-coefficient advection, but the effect is bounded, scenario-dependent, and does not improve accuracy over a parameter-matched convolution.",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39322",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39322",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:41:58.215190+00:00",
+      "last_observed_at": "2026-12-24T08:41:58.215190+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.39604",
+      "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+      "url": "https://arxiv.org/abs/2612.39604",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "A two-loop agent workflow edits videos by reconstructing them as executable 3D scene code, enabling instruction-guided changes with geometric and physical consistency and no video-editing training.",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39604",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39604",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.39740",
+      "title": "ALBUM: Asset Localization By Unified Matching",
+      "url": "https://arxiv.org/abs/2612.39740",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "ALBUM turns image-based room reconstructions into reusable object assets by matching a point-selected object across multiple views to a supplied asset library, then predicting the selected asset’s placement. Its shared representation supports both candidate matching and placement in a single forward pass. On 824 unseen-asset targets, exact-asset Top-1 reaches 72.21%, within the tested benchmark domains and candidate ",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39740",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39740",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (inception3d/album)",
+          "domain": "github.com",
+          "url": "https://github.com/Inception3D/ALBUM",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.39740",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "title": "Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer",
+      "url": "https://arxiv.org/abs/2612.37769",
+      "rank": 1,
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "summary": "Most models that forecast what a soccer player will do with the ball treat the players as interchangeable: two players in the same spot get the same forecast, whoever they are. Most of the few that take identity into account do it through a player ID. An ID adds one dimension per player, so it needs a lot of data for every one of them and overfits when a season or two is all there is; it also says nothing about a pla",
+      "discussion_url": "https://huggingface.co/papers/2612.37769",
+      "signal": "0 赞",
+      "github_url": "https://github.com/andreyshelopugin/WhoIsOnThePitch",
+      "id": "arxiv:2612.37769",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "id": "arxiv:2612.37079",
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "url": "https://arxiv.org/abs/2612.37079",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-21T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.37079",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.37079",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (ky-ji/oneflow)",
+          "domain": "github.com",
+          "url": "https://github.com/ky-ji/OneFlow",
+          "kind": "repo"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "title": "The Geometry of Identity: Geometry-Anchored Instance Segmentation for Every Gaussian",
+      "url": "https://arxiv.org/abs/2612.33904",
+      "rank": 3,
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "summary": "3D Gaussian Splatting delivers real-time, high-fidelity view synthesis but lacks explicit object-level decomposition, limiting its use in interactive applications requiring object manipulation. Existing methods address this by attaching learnable identity features to Gaussians and optimizing them through rendered 2D masks. However, this rendering-based formulation ties object identity to image-space supervision rathe",
+      "discussion_url": "https://huggingface.co/papers/2612.33904",
+      "signal": "1 赞",
+      "github_url": "https://github.com/SaintExup3ry/GAIN-GS",
+      "id": "arxiv:2612.33904",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "id": "arxiv:2612.34004",
+      "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+      "url": "https://arxiv.org/abs/2612.34004",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). Emb",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.34004",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.34004",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (meituan-longcat/embodigrade)",
+          "domain": "github.com",
+          "url": "https://github.com/meituan-longcat/EmbodiGrade",
+          "kind": "repo"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:41:58.215190+00:00",
+      "last_observed_at": "2026-12-24T08:41:58.215190+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.35478",
+      "title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+      "url": "https://arxiv.org/abs/2612.35478",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Deep 3D models provide remarkable global robustness, but direct regression acts as an information bottleneck that discards sub-pixel geometric constraints. Conversely, classical optimization achieves sub-pixel precision but fails to scale to dense correspondences and relies on heuristic, discrete track building. We present DMap, a framework that bridges frozen foundation representations with efficient dense optimizat",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.35478",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.35478",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (cvg/dmap)",
+          "domain": "github.com",
+          "url": "https://github.com/cvg/dmap",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.35478",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": {
+    "id": "machinelearning",
+    "group": "models",
+    "label": "r/MachineLearning",
+    "abbr": "RM",
+    "color": "#ff4500",
+    "url": "https://www.reddit.com/r/MachineLearning/",
+    "order": "Reddit 社区（暂不可自动采集）"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": []
+}

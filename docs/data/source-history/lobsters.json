@@ -1,0 +1,89 @@
+{
+  "source": {
+    "id": "lobsters",
+    "group": "engineering",
+    "label": "Lobsters",
+    "abbr": "LB",
+    "color": "#ac130d",
+    "url": "https://lobste.rs/",
+    "order": "Hottest"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "title": "Hundreds of papers include randomly generated data (follow-up)",
+      "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
+      "rank": 4,
+      "published_at": "2026-12-23T23:58:33.983-06:00",
+      "summary": "",
+      "discussion_url": "https://lobste.rs/s/w6ry5b/hundreds_papers_include_randomly",
+      "signal": "14 分 · 3 评论",
+      "github_url": "",
+      "id": "url:https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "The Shellvetica Font Operating System",
+      "url": "https://eieio.games/shellvetica/",
+      "rank": 1,
+      "published_at": "2026-12-23T14:00:34.756-06:00",
+      "summary": "",
+      "discussion_url": "https://lobste.rs/s/s1pwtn/shellvetica_font_operating_system",
+      "signal": "83 分 · 7 评论",
+      "github_url": "",
+      "id": "url:https://eieio.games/shellvetica",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Radicle 1.11.0",
+      "url": "https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+      "rank": 3,
+      "published_at": "2026-12-23T12:58:47.715-06:00",
+      "summary": "",
+      "discussion_url": "https://lobste.rs/s/q0miir/radicle_1_11_0",
+      "signal": "39 分 · 5 评论",
+      "github_url": "",
+      "id": "url:https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "What the hell happened to SkyMall's IP addresses?",
+      "url": "https://quin.fyi/posts/skymall.html",
+      "rank": 2,
+      "published_at": "2026-12-23T11:31:31.250-06:00",
+      "summary": "",
+      "discussion_url": "https://lobste.rs/s/92kjv2/what_hell_happened_skymall_s_ip_addresses",
+      "signal": "69 分 · 2 评论",
+      "github_url": "",
+      "id": "url:https://quin.fyi/posts/skymall.html",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Please just email me security reports",
+      "url": "https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports",
+      "rank": 5,
+      "published_at": "2026-12-23T08:38:59.012-06:00",
+      "summary": "Quick reminder. [My profile](https://lobste.rs/~pushcx#:~:text=E%2Dmail%20my%20first%20name%20@push.cx%20regarding%20site%20security) and our repo's [SECURITY.txt](https://github.com/lobsters/lobsters/blob/main/SECURITY.md) have said for years to email me to report potential security problems. Like every open source maintainer, I've seen a [sharp increase in reports](https://lobste.rs/c/c2z24c) this year. I take secu",
+      "discussion_url": "https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports",
+      "signal": "151 分 · 28 评论",
+      "github_url": "",
+      "id": "url:https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    }
+  ]
+}

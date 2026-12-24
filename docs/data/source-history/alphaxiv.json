@@ -1,0 +1,308 @@
+{
+  "source": {
+    "id": "alphaxiv",
+    "group": "primary",
+    "label": "alphaXiv",
+    "abbr": "αX",
+    "color": "#6366f1",
+    "url": "https://www.alphaxiv.org/",
+    "order": "Hot · 近 3 天"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "title": "KDA: Kernel Design Agents",
+      "url": "https://arxiv.org/abs/2612.38337",
+      "rank": 5,
+      "published_at": "2026-12-23T05:03:04.000Z",
+      "summary": "Tokens write faster kernels, and faster kernels produce more tokens. We envision a recursive improvement loop in which coding agents optimize the GPU kernels powering their own inference. We present Kernel Design Agents (KDA), built around three lessons from production kernel engineering: (1) implementation is cheap, but definition and evaluation are precious: KDA turns real workloads into executable task contracts r",
+      "discussion_url": "https://www.alphaxiv.org/abs/2612.38337",
+      "signal": "4 票",
+      "github_url": "https://github.com/NVlabs/kda",
+      "id": "arxiv:2612.38337",
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38337",
+          "kind": "primary"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.38337",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (nvlabs/kda)",
+          "domain": "github.com",
+          "url": "https://github.com/NVlabs/kda",
+          "kind": "repo"
+        }
+      ],
+      "legacy": false
+    },
+    {
+      "id": "arxiv:2612.37438",
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "url": "https://arxiv.org/abs/2612.37438",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Roll-JEPA trains robot visual representations to predict future features from expert action chunks while also predicting actions from current and future observations. In a from-scratch ViT study on LIBERO, mean success rises from 88.78% to 92.95%, while effective rank falls from 234.28 to 49.85. The comparison covers 40 tasks and one run per variant; the token remains 384-dimensional.",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.37438",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.37438",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (teee000/roll-jepa)",
+          "domain": "github.com",
+          "url": "https://github.com/teee000/Roll-JEPA",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.37438",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.38982",
+      "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+      "url": "https://arxiv.org/abs/2612.38982",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Visual world models still believe in Platonic Forms. A latent state is treated as an Idea, an essence of its own (svabhāva), prior to and apart from the actions it serves. Yet we uncover a Rank--Control Paradox, where states with higher effective rank or linear probe R^2 can yield worse control, because control depends on how a state relates to action. The paradox points to Nāgārjuna, for whom nothing has an intrinsi",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38982",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38982",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (thrillcrazyer/sunyawm)",
+          "domain": "github.com",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.38982",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "id": "arxiv:2612.39740",
+      "title": "ALBUM: Asset Localization By Unified Matching",
+      "url": "https://arxiv.org/abs/2612.39740",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "ALBUM turns image-based room reconstructions into reusable object assets by matching a point-selected object across multiple views to a supplied asset library, then predicting the selected asset’s placement. Its shared representation supports both candidate matching and placement in a single forward pass. On 824 unseen-asset targets, exact-asset Top-1 reaches 72.21%, within the tested benchmark domains and candidate ",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.39740",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.39740",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (inception3d/album)",
+          "domain": "github.com",
+          "url": "https://github.com/Inception3D/ALBUM",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.39740",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    },
+    {
+      "title": "INTELLECT-4: Technical Report",
+      "url": "https://arxiv.org/abs/2612.35428",
+      "rank": 1,
+      "published_at": "2026-12-22T18:56:49.000Z",
+      "summary": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GP",
+      "discussion_url": "https://www.alphaxiv.org/abs/2612.35428",
+      "signal": "128 票",
+      "github_url": "",
+      "id": "arxiv:2612.35428",
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.35428",
+          "kind": "primary"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.35428",
+          "kind": "paper"
+        }
+      ],
+      "legacy": false
+    },
+    {
+      "title": "Body-of-Thought: Benchmarking Agentic Programming with Whole-body Physical Reasoning",
+      "url": "https://arxiv.org/abs/2612.37604",
+      "rank": 4,
+      "published_at": "2026-12-22T18:00:12.000Z",
+      "summary": "While large language model (LLM)-based coding agents show promise in robotic manipulation, their whole-body physical reasoning capabilities remain poorly understood. We introduce Body-of-Thought (BoT), an integrated benchmark (BoTBench) and deployment framework (BoTSys) examining how coding agents rely on control abstractions at training time and adapt via real-world execution feedback at test time. BoTBench comprise",
+      "discussion_url": "https://www.alphaxiv.org/abs/2612.37604",
+      "signal": "1 票",
+      "github_url": "",
+      "id": "arxiv:2612.37604",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Decision Assistants",
+      "url": "https://www.alphaxiv.org/abs/2612.decision-assistants",
+      "rank": 3,
+      "published_at": "2026-12-22T00:00:00.000Z",
+      "summary": "As execution gets faster with AI agents, we are increasingly bottlenecked by our ability to decide what to do. Superintelligence should help us make better decisions. We take a step towards this vision by training language models to predict the consequences of any action in free-form natural language. Users can then decide which action to take based on their preferences. We curate personal, public, and scientific dec",
+      "discussion_url": "https://www.alphaxiv.org/abs/2612.decision-assistants",
+      "signal": "72 票",
+      "github_url": "https://github.com/shash42/decision-assistants",
+      "id": "url:https://alphaxiv.org/abs/2612.decision-assistants",
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/explore",
+          "kind": "primary"
+        },
+        {
+          "label": "GitHub 仓库 (shash42/decision-assistants)",
+          "domain": "github.com",
+          "url": "https://github.com/shash42/decision-assistants",
+          "kind": "repo"
+        }
+      ],
+      "legacy_id": "gh:shash42/decision-assistants",
+      "legacy": false
+    },
+    {
+      "title": "Martel: A Persistent 3D World Generator",
+      "url": "https://arxiv.org/abs/2612.35454",
+      "rank": 2,
+      "published_at": "2026-12-21T18:45:22.000Z",
+      "summary": "In 3D world generation, a conditioning image can be consistent with many possible 3D worlds. Generating a persistent world requires committing to just one of them, so that unseen views are correctly resolved. We introduce Martel, a generative model that turns a single image into an explicit, persistent 3D world. Starting from Atlas, an autoregressive diffusion model trained to generate posed images, we extend the sam",
+      "discussion_url": "https://www.alphaxiv.org/abs/2612.35454",
+      "signal": "61 票",
+      "github_url": "",
+      "id": "arxiv:2612.35454",
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.35454",
+          "kind": "primary"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.35454",
+          "kind": "paper"
+        }
+      ],
+      "legacy": false
+    },
+    {
+      "id": "arxiv:2612.35478",
+      "title": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+      "url": "https://arxiv.org/abs/2612.35478",
+      "discussion_url": "",
+      "github_url": "",
+      "summary": "Deep 3D models provide remarkable global robustness, but direct regression acts as an information bottleneck that discards sub-pixel geometric constraints. Conversely, classical optimization achieves sub-pixel precision but fails to scale to dense correspondences and relies on heuristic, discrete track building. We present DMap, a framework that bridges frozen foundation representations with efficient dense optimizat",
+      "signal": "",
+      "rank": null,
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.35478",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.35478",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (cvg/dmap)",
+          "domain": "github.com",
+          "url": "https://github.com/cvg/dmap",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.35478",
+          "kind": "paper"
+        }
+      ],
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T08:06:42.527497+00:00",
+      "legacy": true
+    }
+  ]
+}

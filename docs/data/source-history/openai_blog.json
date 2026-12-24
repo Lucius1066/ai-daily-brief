@@ -1,0 +1,109 @@
+{
+  "source": {
+    "id": "openai_blog",
+    "group": "official",
+    "label": "OpenAI",
+    "abbr": "OA",
+    "color": "#10a37f",
+    "url": "https://openai.com/news/",
+    "order": "RSS · 近 14 天"
+  },
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "title": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds",
+      "rank": 1,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://openai.com/index/animating-worlds",
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "openai.com",
+          "url": "https://openai.com/index/animating-worlds",
+          "kind": "primary"
+        }
+      ],
+      "legacy": false
+    },
+    {
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "rank": 2,
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [
+        {
+          "label": "原文链接",
+          "domain": "openai.com",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51032133",
+          "kind": "discussion"
+        }
+      ],
+      "legacy": false
+    },
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "rank": 3,
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://openai.com/index/chatgpt-financial-services-updates",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "rank": 4,
+      "published_at": "2026-12-22T12:00:00+00:00",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://openai.com/index/openai-safety-cases-update",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Opening an OpenAI Office in Canada",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "rank": 5,
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://openai.com/index/opening-an-openai-office-in-canada",
+      "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
+      "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    }
+  ]
+}

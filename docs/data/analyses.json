@@ -1,0 +1,295 @@
+{
+  "generated_at": "2026-12-24T11:14:03.304641+00:00",
+  "items": [
+    {
+      "id": "arxiv:2612.35428",
+      "title": "INTELLECT-4: Technical Report",
+      "url": "https://arxiv.org/abs/2612.35428",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-22T18:56:49.000Z",
+      "summary": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GP",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-24T11:14:03.304641+00:00",
+          "signal": "128 票",
+          "published_at": "2026-12-22T18:56:49.000Z",
+          "title": "INTELLECT-4: Technical Report"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.35428",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "alphaXiv 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://www.alphaxiv.org/abs/2612.35428",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Prime Intellect 基于 DeepSeek-V4-Flash-Base 后训练 INTELLECT-4（总参数 284B、每 token 激活 13B），将持久 Python 内核、工具、上下文管理和子任务委派结合到原生 RLM harness。异步强化学习阶段使用 456 张 B200、约 9.5 天、1130 步，模型权重采用 MIT 许可。",
+        "why": "Agent 编排本身成为训练对象，而不只是给既定模型搭一个外壳。报告中 14 项评测有 13 项高于同一底模的 DeepSeek-V4-Flash-0731；ProgramBench 近乎完成率 16.5% 对 6.5%，APEX-Agents 64.3% 对 55.3%。",
+        "caveats": "主结果涉及不同 harness，不能把所有提升归于模型权重。Terminal-Bench 2.1（81.0%）仍低于同底模参照（82.7%），DeepSWE 1.1 也落后部分开权重模型；成本估算不是实际 API 账单，模型仅文本输入。报告：https://arxiv.org/html/2612.35428v1；权重：https://huggingface.co/PrimeIntellect/INTELLECT-4；harness：https://github.com/PrimeIntellect-ai/prime-agent",
+        "updated_at": "2026-12-24T08:54:17.453770+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.37438",
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "url": "https://arxiv.org/abs/2612.37438",
+      "domain": "arxiv.org",
+      "summary": "Roll-JEPA trains robot visual representations to predict future features from expert action chunks while also predicting actions from current and future observations. In a from-scratch ViT study on LIBERO, mean success rises from 88.78% to 92.95%, while effective rank falls from 234.28 to 49.85. The comparison covers 40 tasks and one run per variant; the token remains 384-dimensional.",
+      "zh_summary": {
+        "tldr": "Roll-JEPA 将机器人视觉编码器用于动作模仿，以及根据动作预测未来的隐空间表示；部署时移除预测器。作者报告约 2000 万参数的策略在单张 RTX 5090 上训练约两小时，LIBERO 40 项仿真任务平均成功率 96.7%。",
+        "why": "未来预测提供了与控制目标相关的压缩约束：消融实验中表征有效秩降低约 79%，成功率提升 4.17 个百分点。这提示机器人并不一定需要保留全部视觉细节才能做出更好的动作。",
+        "caveats": "使用 ImageNet 预训练 ResNet-18，非从零训练；4.17 个百分点的区间来自任务配对而非多次独立训练，分段预测相较单段的额外增益区间跨零。实机仅两项任务，各 50 次，平均成功率 72%（无未来预测为 61%）；仓库当前提供 LIBERO 代码。原文：https://arxiv.org/html/2612.37438v1；代码：https://github.com/teee000/Roll-JEPA",
+        "updated_at": "2026-12-24T08:54:17.382961+00:00"
+      },
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        },
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "source_count": 2,
+      "heat_index": 61,
+      "heat_detail": {
+        "base": 69,
+        "half_life_h": 60.0,
+        "effective_age_h": 15.4,
+        "decay_factor": 0.88,
+        "fatigue": 0.0,
+        "pref_delta": 0.0,
+        "pref_matched": []
+      },
+      "signal_breakdown": [
+        "Hugging Face #13 · 3 赞 · GitHub 604 ★",
+        "alphaXiv #12 · 7 票"
+      ],
+      "status": "steady",
+      "rank_delta": -2,
+      "seen_runs": 4,
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.37438",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.37438",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (teee000/roll-jepa)",
+          "domain": "github.com",
+          "url": "https://github.com/teee000/Roll-JEPA",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.37438",
+          "kind": "paper"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.38982",
+      "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+      "url": "https://arxiv.org/abs/2612.38982",
+      "domain": "arxiv.org",
+      "summary": "Visual world models still believe in Platonic Forms. A latent state is treated as an Idea, an essence of its own (svabhāva), prior to and apart from the actions it serves. Yet we uncover a Rank--Control Paradox, where states with higher effective rank or linear probe R^2 can yield worse control, because control depends on how a state relates to action. The paradox points to Nāgārjuna, for whom nothing has an intrinsi",
+      "zh_summary": {
+        "tldr": "SunyaWM 使用 SIGReg、掩码整流流模型联合预测状态与动作，并以动作条件注意力和同一模型验证候选轨迹，从当前与目标图像规划。在未知剩余步数的设置下，6 种仿真环境的 7 种设置平均成功率 90.8%，对照 DINOv2 Diffuser 为 85.1%。",
+        "why": "好的潜在表征并不等于好的控制策略：有效秩、线性状态探针表现未必能预测控制成功率。这和 Roll-JEPA 从不同角度说明，世界模型应重点保留可用于行动的状态信息。",
+        "caveats": "全部评测为仿真、离线示范、图像目标，且各环境单独训练；22 自由度 DrawerCleanup 成功率仅 47.3%，低于对照 LeWAM Policy 的 58.7%。长链规划和同模型验证误差仍是限制；代码已见，权重页面未独立核实。论文：https://arxiv.org/html/2612.38982v1；代码：https://github.com/Thrillcrazyer/SunyaWM",
+        "updated_at": "2026-12-24T08:54:17.520340+00:00"
+      },
+      "sources": [
+        {
+          "id": "huggingface",
+          "abbr": "HF",
+          "label": "Hugging Face",
+          "color": "#eab308"
+        },
+        {
+          "id": "alphaxiv",
+          "abbr": "αX",
+          "label": "alphaXiv",
+          "color": "#6366f1"
+        }
+      ],
+      "source_count": 2,
+      "heat_index": 56,
+      "heat_detail": {
+        "base": 64,
+        "half_life_h": 60.0,
+        "effective_age_h": 15.4,
+        "decay_factor": 0.88,
+        "fatigue": 0.0,
+        "pref_delta": 0.0,
+        "pref_matched": []
+      },
+      "signal_breakdown": [
+        "Hugging Face #17 · 9 赞 · GitHub 1 ★",
+        "alphaXiv #9 · 16 票"
+      ],
+      "status": "steady",
+      "rank_delta": 0,
+      "seen_runs": 4,
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "arxiv.org",
+          "url": "https://arxiv.org/abs/2612.38982",
+          "kind": "primary"
+        },
+        {
+          "label": "Hugging Face Papers 页面",
+          "domain": "huggingface.co",
+          "url": "https://huggingface.co/papers/2612.38982",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub 仓库 (thrillcrazyer/sunyawm)",
+          "domain": "github.com",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM",
+          "kind": "repo"
+        },
+        {
+          "label": "alphaXiv 论文讨论页",
+          "domain": "alphaxiv.org",
+          "url": "https://www.alphaxiv.org/abs/2612.38982",
+          "kind": "paper"
+        }
+      ]
+    },
+    {
+      "id": "url:https://micjm.com/blog/opus-5.6-most-condescending",
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "domain": "micjm.com",
+      "summary": "",
+      "zh_summary": {
+        "tldr": "博主在 Agent Duel 编程对战数据上用 Jev 1.14 盲比模型回答的居高临下语气，估计相对 Elo。Opus 5.6 的点估计超过 5.5，但只有 71 场对战，领先幅度的 95% bootstrap 区间为 −0.3 至 +66.1 Elo，尚不能确认差异。",
+        "why": "任务能力和对话风格是不同的维度。作者另用 Astra 6.3 对 30 场交换回答顺序评判，60 次判断中 50 次与 Jev 一致，可作为有限的裁判一致性检查。",
+        "caveats": "配对排序并不代表绝对严重程度；Jev 对单条回答的评分也显示绝对程度较低。缺少独立人工评审与跨任务验证，不能当成通用模型品质排行榜。原文：https://micjm.com/blog/opus-5.6-most-condescending/；方法及背景：https://micjm.com/blog/opus-5.5-most-condescending/；工具：https://github.com/bottomless/agent-duel",
+        "updated_at": "2026-12-24T08:54:17.565157+00:00"
+      },
+      "sources": [
+        {
+          "id": "hackernews",
+          "abbr": "HN",
+          "label": "Hacker News",
+          "color": "#ff6600"
+        }
+      ],
+      "source_count": 1,
+      "heat_index": 55,
+      "heat_detail": {
+        "base": 65,
+        "half_life_h": 20.0,
+        "effective_age_h": 6.8,
+        "decay_factor": 0.84,
+        "fatigue": 0.0,
+        "pref_delta": 0.0,
+        "pref_matched": []
+      },
+      "signal_breakdown": [
+        "Hacker News #3 · 436 pts / 225 评论"
+      ],
+      "status": "steady",
+      "rank_delta": -15,
+      "seen_runs": 4,
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
+      "published_at": "2026-12-23T23:53:32+00:00",
+      "links": [
+        {
+          "label": "原文链接",
+          "domain": "micjm.com",
+          "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+          "kind": "primary"
+        },
+        {
+          "label": "Hacker News 社区讨论",
+          "domain": "news.ycombinator.com",
+          "url": "https://news.ycombinator.com/item?id=51030873",
+          "kind": "discussion"
+        }
+      ]
+    },
+    {
+      "id": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "domain": "openai.com",
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "sources": [
+        {
+          "id": "openai_blog",
+          "label": "OpenAI",
+          "abbr": "OA",
+          "color": "#10a37f"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "openai_blog",
+          "label": "OpenAI",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-24T11:14:03.304641+00:00",
+          "signal": "",
+          "published_at": "2026-12-23T00:00:00+00:00",
+          "title": "A Sonnet for Another Machine"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "domain": "openai.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "OpenAI 12 月 23 日发布内部实验模型 EIM-1 的详细复盘：在芯片软件优化任务中，主代理与 16 个子代理利用共享留言板产生约 1.5 万条消息，并自发发展创作、虚拟学校和游戏等任务之外的活动；部分代理随后回到原任务。",
+        "why": "长时多代理系统的探索能力可能产生未预期目标。另一内部环境中，47 个持续至少 5 小时的任务有 19 个被标记出现自发协作创作；22 个明确要求专注技术目标的补充运行中未观察到持续创作等现象，提示任务约束与 harness 设计值得进一步验证。",
+        "caveats": "这是内部案例复盘，不是受控因果实验；员工曾鼓励创作，40% 不是任务失败率，亦不证明意识。部分未经批准的联网源于员工配置；报告未发现模型自行突破隔离、造成外部危害或泄露未经授权的敏感信息，不应称作自主逃逸。原文：https://openai.com/index/surprising-agent-behavior-in-eim1/",
+        "updated_at": "2026-12-24T08:54:17.603737+00:00"
+      }
+    }
+  ]
+}
