@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T08:06:42.527497+00:00",
+  "generated_at": "2026-12-24T08:07:41.153640+00:00",
   "cadence_hours": 4,
-  "run_number": 1,
+  "run_number": 2,
   "source_status": {
-    "deepmind_blog": {
+    "anthropic_blog": {
       "ok": true,
-      "count": 1
+      "count": 4
     },
     "openai_blog": {
       "ok": true,
@@ -15,9 +15,9 @@
       "ok": true,
       "count": 25
     },
-    "anthropic_blog": {
+    "deepmind_blog": {
       "ok": true,
-      "count": 4
+      "count": 1
     },
     "hackernews": {
       "ok": true,
@@ -57,7 +57,7 @@
       "meta_score": 2.937,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-23T00:00:00+00:00",
       "extra_links": [
@@ -91,7 +91,7 @@
       "meta_score": 2.42,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -133,7 +133,7 @@
       "meta_score": 2.315,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -175,7 +175,7 @@
       "meta_score": 2.28,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -217,7 +217,7 @@
       "meta_score": 1.93,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-20T19:00:00.000Z",
       "extra_links": [
@@ -236,29 +236,6 @@
       ]
     },
     {
-      "id": "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
-      "title": "Bringing real-time security oversight to AI agents",
-      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-      "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
-      "sources": [
-        {
-          "id": "deepmind",
-          "abbr": "DM",
-          "label": "DeepMind",
-          "color": "#4285f4"
-        }
-      ],
-      "source_count": 1,
-      "heat": "#1",
-      "meta_score": 1.15,
-      "status": "steady",
-      "rank_delta": 0,
-      "seen_runs": 1,
-      "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "published_at": "2026-12-22T14:02:46+00:00",
-      "extra_links": []
-    },
-    {
       "id": "url:https://openai.com/index/animating-worlds",
       "title": "Animating worlds",
       "url": "https://openai.com/index/animating-worlds",
@@ -275,10 +252,33 @@
       "heat": "#1",
       "meta_score": 1.15,
       "status": "steady",
-      "rank_delta": 0,
-      "seen_runs": 1,
+      "rank_delta": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-23T00:00:00+00:00",
+      "extra_links": []
+    },
+    {
+      "id": "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "sources": [
+        {
+          "id": "deepmind",
+          "abbr": "DM",
+          "label": "DeepMind",
+          "color": "#4285f4"
+        }
+      ],
+      "source_count": 1,
+      "heat": "#1",
+      "meta_score": 1.15,
+      "status": "steady",
+      "rank_delta": -1,
+      "seen_runs": 2,
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
+      "published_at": "2026-12-22T14:02:46+00:00",
       "extra_links": []
     },
     {
@@ -299,7 +299,7 @@
       "meta_score": 1.09,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00+00:00",
       "extra_links": []
@@ -322,7 +322,7 @@
       "meta_score": 1.06,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T12:00:00+00:00",
       "extra_links": []
@@ -345,7 +345,7 @@
       "meta_score": 1.05,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -377,7 +377,7 @@
       "meta_score": 1.05,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T18:56:49.000Z",
       "extra_links": [
@@ -405,7 +405,7 @@
       "meta_score": 1.015,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -433,7 +433,7 @@
       "meta_score": 1.015,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-21T18:45:22.000Z",
       "extra_links": [
@@ -461,7 +461,7 @@
       "meta_score": 1.0,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-23T17:13:48Z",
       "extra_links": [
@@ -489,7 +489,7 @@
       "meta_score": 0.98,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -521,7 +521,7 @@
       "meta_score": 0.98,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T00:00:00.000Z",
       "extra_links": [
@@ -549,7 +549,7 @@
       "meta_score": 0.967,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T00:22:44Z",
       "extra_links": [
@@ -577,7 +577,7 @@
       "meta_score": 0.95,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-24",
       "extra_links": []
@@ -600,7 +600,7 @@
       "meta_score": 0.945,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -632,7 +632,7 @@
       "meta_score": 0.945,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T18:00:12.000Z",
       "extra_links": [
@@ -660,7 +660,7 @@
       "meta_score": 0.933,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-23T17:46:50Z",
       "extra_links": [
@@ -688,7 +688,7 @@
       "meta_score": 0.918,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-24",
       "extra_links": []
@@ -711,7 +711,7 @@
       "meta_score": 0.91,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -743,7 +743,7 @@
       "meta_score": 0.91,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-23T05:03:04.000Z",
       "extra_links": [
@@ -775,7 +775,7 @@
       "meta_score": 0.9,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-21T00:00:00+00:00",
       "extra_links": []
@@ -798,7 +798,7 @@
       "meta_score": 0.9,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-23T23:53:32Z",
       "extra_links": [
@@ -826,7 +826,7 @@
       "meta_score": 0.887,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-24",
       "extra_links": []
@@ -849,7 +849,7 @@
       "meta_score": 0.875,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T19:00:00.000Z",
       "extra_links": [
@@ -881,7 +881,7 @@
       "meta_score": 0.875,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-23T18:52:51.000Z",
       "extra_links": [
@@ -909,7 +909,7 @@
       "meta_score": 0.87,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-21T00:00:00+00:00",
       "extra_links": []
@@ -932,9 +932,32 @@
       "meta_score": 0.855,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-24",
+      "extra_links": []
+    },
+    {
+      "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "summary": "More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday repo",
+      "sources": [
+        {
+          "id": "anthropic",
+          "abbr": "AN",
+          "label": "Anthropic",
+          "color": "#d97757"
+        }
+      ],
+      "source_count": 1,
+      "heat": "#3",
+      "meta_score": 0.84,
+      "status": "steady",
+      "rank_delta": 1,
+      "seen_runs": 2,
+      "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
+      "published_at": "2026-12-21T00:00:00+00:00",
       "extra_links": []
     },
     {
@@ -954,8 +977,8 @@
       "heat": "23 赞",
       "meta_score": 0.84,
       "status": "steady",
-      "rank_delta": 0,
-      "seen_runs": 1,
+      "rank_delta": -1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-21T19:00:00.000Z",
       "extra_links": [
@@ -968,29 +991,6 @@
           "url": "https://github.com/ky-ji/OneFlow"
         }
       ]
-    },
-    {
-      "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "summary": "More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday repo",
-      "sources": [
-        {
-          "id": "anthropic",
-          "abbr": "AN",
-          "label": "Anthropic",
-          "color": "#d97757"
-        }
-      ],
-      "source_count": 1,
-      "heat": "#3",
-      "meta_score": 0.84,
-      "status": "steady",
-      "rank_delta": 0,
-      "seen_runs": 1,
-      "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
-      "published_at": "2026-12-21T00:00:00+00:00",
-      "extra_links": []
     },
     {
       "id": "arxiv:2612.36607",
@@ -1010,7 +1010,7 @@
       "meta_score": 0.84,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-22T09:16:02.000Z",
       "extra_links": [
@@ -1038,7 +1038,7 @@
       "meta_score": 0.833,
       "status": "steady",
       "rank_delta": 0,
-      "seen_runs": 1,
+      "seen_runs": 2,
       "first_seen_at": "2026-12-24T08:06:42.527497+00:00",
       "published_at": "2026-12-23T16:29:20Z",
       "extra_links": [
