@@ -16,7 +16,6 @@ import shutil
 import subprocess
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -303,73 +302,75 @@ def fetch_lobsters(source):
 
 
 def parse_github(raw: str) -> list:
-    articles = re.findall(r'<article[^>]*class="Box-row"[^>]*>(.*?)</article>', raw, re.S)
+    from bs4 import BeautifulSoup
+    page = BeautifulSoup(raw, "html.parser")
+    articles = page.select("article.Box-row")
     if not articles:
         raise ValueError("GitHub Trending list not found")
     result = []
-    for rank, block in enumerate(articles[:LIMIT], 1):
-        repo = re.search(r'<h2[^>]*>.*?href="/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)"', block, re.S)
-        if not repo:
+    for rank, article in enumerate(articles[:LIMIT], 1):
+        anchor = article.select_one("h2 a[href]")
+        path = anchor.get("href", "") if anchor else ""
+        if not re.fullmatch(r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", path):
             raise ValueError("GitHub Trending repository link missing")
-        desc = re.search(r'<p[^>]*class="col-9[^"]*"[^>]*>(.*?)</p>', block, re.S)
-        stars = re.search(r"([\d,]+)\s+stars\s+today", block, re.I)
-        url = "https://github.com/" + repo.group(1)
-        result.append(row(repo.group(1), url, rank, summary=desc.group(1) if desc else "",
+        repo = path.lstrip("/")
+        desc = article.select_one("p.col-9")
+        stars = re.search(r"([\d,]+)\s+stars\s+today", article.get_text(" ", strip=True), re.I)
+        result.append(row(repo, "https://github.com/" + repo, rank,
+                          summary=desc.get_text(" ", strip=True) if desc else "",
                           signal=f"今日 +{stars.group(1)} ★" if stars else "今日趋势"))
     return result
 
 
 def parse_feed(raw: bytes, now: datetime) -> list:
-    root = ET.fromstring(raw)
-    if root.tag == "rss" and root.find("channel") is not None:
-        entries, atom = root.findall("./channel/item"), False
-    elif root.tag == "{http://www.w3.org/2005/Atom}feed":
-        entries, atom = root.findall("{http://www.w3.org/2005/Atom}entry"), True
-    else:
+    import feedparser
+
+    feed = feedparser.parse(raw)
+    if not feed.version.startswith(("rss", "atom")):
         raise ValueError("Expected RSS or Atom feed")
+    # A partly repaired malformed feed is not a reliable successful observation.
+    if feed.bozo:
+        raise ValueError("Malformed RSS/Atom feed")
     result = []
     dated = 0
-    for node in entries:
-        def field(name):
-            key = "{http://www.w3.org/2005/Atom}" + name if atom else name
-            return node.findtext(key) or ""
-        link = field("link")
-        if atom:
-            links = node.findall("{http://www.w3.org/2005/Atom}link")
-            link = next((n.get("href", "") for n in links if n.get("rel", "alternate") == "alternate"), "")
-        date = parse_dt((field("published") or field("updated")) if atom else
-                        (field("pubDate") or node.findtext("{http://purl.org/dc/elements/1.1/}date")))
-        dated += bool(date)
-        # No date means we cannot promise this is new; do not backfill with old articles.
-        if not date or not now - timedelta(days=RSS_DAYS) <= date <= now + timedelta(hours=1):
+    for entry in feed.entries:
+        link = next((l.get("href", "") for l in entry.get("links", [])
+                     if l.get("rel", "alternate") == "alternate"), "")
+        date = entry.get("published_parsed") or entry.get("updated_parsed")
+        dt = datetime(*date[:6], tzinfo=timezone.utc) if date else None
+        dated += bool(dt)
+        # Do not invent publication dates or refill the list with old articles.
+        if not dt or not now - timedelta(days=RSS_DAYS) <= dt <= now + timedelta(hours=1):
             continue
-        result.append(row(field("title"), link, published_at=date.isoformat(),
-                          summary=field("summary") if atom else field("description")))
-    if entries and not dated:
+        result.append(row(entry.get("title"), link, published_at=dt.isoformat(),
+                          summary=entry.get("summary")))
+    if feed.entries and not dated:
         raise ValueError("RSS/Atom entries lack readable dates")
-    # A latest-articles feed is ordered by its actual timestamp, with original
-    # order retained among equal timestamps.
+    # Keep all actually observed recent RSS entries; LIMIT controls the preview
+    # and current candidates, NOT permanent source-history ingestion.
     result.sort(key=lambda r: parse_dt(r["published_at"]), reverse=True)
-    for rank, item in enumerate(result[:LIMIT], 1):
+    for rank, item in enumerate(result, 1):
         item["rank"] = rank
-    return result[:LIMIT]
+    return result
 
 
 def parse_transluce(raw: str, now: datetime) -> list:
-    # The official research listing has semantic article/h3/a cards with dates.
-    # No CSS class or private Next.js API dependency; fail closed on changed HTML.
-    articles = re.findall(r"<article\b[^>]*>(.*?)</article>", raw, re.S | re.I)
+    from bs4 import BeautifulSoup
+
+    # Semantic article/heading/link elements rather than one giant HTML regex.
+    page = BeautifulSoup(raw, "html.parser")
     result, parsed = [], 0
-    for article in articles:
-        heading = re.search(r"<h3\b[^>]*>\s*<a\b[^>]*href=['\"]([^'\"]+)['\"][^>]*>(.*?)</a>\s*</h3>", article, re.S | re.I)
-        date = DATE_RE.search(clean_text(article))
+    for article in page.select("article"):
+        heading = article.select_one("h3 a[href]")
+        date = DATE_RE.search(article.get_text(" ", strip=True))
         if not heading or not date:
             continue
         parsed += 1
         dt = datetime.strptime(date.group(), "%b %d, %Y").replace(tzinfo=timezone.utc)
         if not now - timedelta(days=RSS_DAYS) <= dt <= now + timedelta(hours=24):
             continue
-        result.append(row(heading.group(2), urljoin("https://transluce.org/research", html.unescape(heading.group(1))),
+        result.append(row(heading.get_text(" ", strip=True),
+                          urljoin("https://transluce.org/research", heading["href"]),
                           published_at=dt.date().isoformat()))
     if not parsed:
         raise ValueError("Transluce dated research cards not found")
@@ -379,21 +380,21 @@ def parse_transluce(raw: str, now: datetime) -> list:
     return result[:LIMIT]
 
 
+# Source-specific adapters retain their own ordering policy. Adding an RSS source
+# only requires its registry entry in SOURCES; it uses the default RSS adapter.
+SOURCE_ADAPTERS = {
+    "hackernews": lambda source, _now: fetch_hn(source),
+    "huggingface": lambda source, _now: fetch_hf(source),
+    "alphaxiv": lambda source, _now: fetch_alphaxiv(source),
+    "lobsters": lambda source, _now: fetch_lobsters(source),
+    "github_trending": lambda source, _now: parse_github(http_get(source["endpoint"]).decode("utf-8")),
+    "transluce": lambda source, now: parse_transluce(http_get(source["endpoint"]).decode("utf-8"), now),
+}
+
+
 def fetch_source(source, now):
-    sid = source["id"]
-    if sid == "hackernews":
-        return fetch_hn(source)
-    if sid == "huggingface":
-        return fetch_hf(source)
-    if sid == "alphaxiv":
-        return fetch_alphaxiv(source)
-    if sid == "lobsters":
-        return fetch_lobsters(source)
-    if sid == "github_trending":
-        return parse_github(http_get(source["endpoint"]).decode("utf-8"))
-    if sid == "transluce":
-        return parse_transluce(http_get(source["endpoint"]).decode("utf-8"), now)
-    return parse_feed(http_get(source["endpoint"]), now)
+    adapter = SOURCE_ADAPTERS.get(source["id"])
+    return adapter(source, now) if adapter else parse_feed(http_get(source["endpoint"]), now)
 
 
 def read_json(path, default):
@@ -425,13 +426,18 @@ def collect_boards(previous, now):
                     "error": REDDIT_DISABLED, "notice_url": REDDIT_NOTICE}
         try:
             items, observed_ids = [], set()
-            for item in fetch_source(source, now)[:LIMIT]:
+            rss = sid not in SOURCE_ADAPTERS
+            fetched = fetch_source(source, now)
+            for item in (fetched if rss else fetched[:LIMIT]):
                 cid = canonical_id(item["url"])
                 if cid in observed_ids:
                     continue
                 observed_ids.add(cid)
                 items.append({**item, "id": cid, "observed_at": now.isoformat()})
-            return {**base, "state": "fresh", "observed_at": now.isoformat(), "items": items}
+            board = {**base, "state": "fresh", "observed_at": now.isoformat(), "items": items[:LIMIT]}
+            if rss:
+                board["_history_items"] = items
+            return board
         except Exception as exc:
             old = prior.get(sid, {})
             at = parse_dt(old.get("observed_at"))
@@ -560,7 +566,7 @@ def update_source_history(boards, previous, old_queue, old_analyses, summaries, 
             # A one-time migration; old items have no reliable native rank.
             records.update({cid: r for (src, cid), r in legacy.items() if src == sid})
         if board["state"] == "fresh":
-            for r in board["items"]:
+            for r in board.get("_history_items", board["items"]):
                 old = records.get(r["id"], {})
                 # One specific legacy pattern: alphaXiv exclusive paper used a
                 # generic Explore URL and a repo ID. Upgrade to the verified paper
@@ -617,13 +623,8 @@ def history_detail(source, record):
                                             "signal": record.get("signal", "")}]}
 
 
-def export_live(boards, previous, now):
-    summaries = read_json(SUMMARIES_PATH, {"summaries": {}}).get("summaries") or {}
-    items = canonical_items(boards, summaries)
-    old_queue = read_json(QUEUE_PATH, {"items": {}})
-    queue = update_queue(old_queue, boards, items, now)
-    previous_analyses = read_json(ANALYSES_PATH, {"items": []})
-    histories = update_source_history(boards, previous, old_queue, previous_analyses, summaries, now)
+def build_analyses(summaries, previous, old_queue, queue, items, histories, previous_analyses):
+    """Make a canonical analysis projection without changing source observations."""
     available = {it["id"]: it for it in previous_analyses.get("items", [])}
     available.update({it["id"]: it for it in previous.get("items", [])})
     available.update({cid: entry["item"] for cid, entry in old_queue.get("items", {}).items()})
@@ -638,6 +639,42 @@ def export_live(boards, previous, now):
         item = available.get(cid) or (entry.get("item") if isinstance(entry, dict) else None)
         if item:
             analyses.append({**item, "zh_summary": summary_projection(entry)})
+    return analyses
+
+
+def project_summaries(now):
+    """Project approved summaries without a network request, rank change or new observation."""
+    summaries = read_json(SUMMARIES_PATH, {"summaries": {}}).get("summaries") or {}
+    live = read_json(LIVE_JSON_PATH, {"items": []})
+    queue = read_json(QUEUE_PATH, {"items": {}})
+    previous_analyses = read_json(ANALYSES_PATH, {"items": []})
+    histories = {path.stem: read_json(path, {"items": []}) for path in sorted(HISTORY_DIR.glob("*.json"))}
+    projected = [{**it, "zh_summary": summary_projection(summaries.get(it["id"]))}
+                 for it in live.get("items", [])]
+    items = {it["id"]: it for it in projected}
+    analyses = build_analyses(summaries, live, queue, queue, items, histories, previous_analyses)
+    # Projection is not a new observation. Preserve metadata of existing archive
+    # records and change only their analysis; full collection owns metadata updates.
+    saved = {it["id"]: it for it in previous_analyses.get("items", [])}
+    analyses = [{**saved.get(it["id"], it), "zh_summary": it["zh_summary"]} for it in analyses]
+    # Idempotent replays do not advance archive timestamps, much less the live clock.
+    if analyses != previous_analyses.get("items", []):
+        write_json(ANALYSES_PATH, {"generated_at": now.isoformat(), "items": analyses})
+    if projected != live.get("items", []):
+        write_json(LIVE_JSON_PATH, {**live, "items": projected})
+    return len(analyses)
+
+
+def export_live(boards, previous, now):
+    summaries = read_json(SUMMARIES_PATH, {"summaries": {}}).get("summaries") or {}
+    items = canonical_items(boards, summaries)
+    old_queue = read_json(QUEUE_PATH, {"items": {}})
+    queue = update_queue(old_queue, boards, items, now)
+    previous_analyses = read_json(ANALYSES_PATH, {"items": []})
+    histories = update_source_history(boards, previous, old_queue, previous_analyses, summaries, now)
+    analyses = build_analyses(summaries, previous, old_queue, queue, items, histories, previous_analyses)
+    # Keep full RSS harvests internal; the live board contract stays Top5.
+    boards = [{k: v for k, v in b.items() if k != "_history_items"} for b in boards]
     payload = {
         "schema_version": 2, "generated_at": now.isoformat(), "cadence_hours": 4,
         "run_number": int(previous.get("run_number") or 0) + 1,
@@ -662,11 +699,18 @@ def load_seen_ids():
 def main():
     parser = argparse.ArgumentParser(description="Fetch independent AI/engineering source boards.")
     parser.add_argument("--out", default="", help="Write a unique candidate list for the historical daily brief.")
-    parser.add_argument("--live", action="store_true", help="Update live boards, 48h queue and analysis archive.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true", help="Update live boards, 48h queue and analysis archive.")
+    mode.add_argument("--project-summaries", action="store_true", help="Project approved summaries only, without collecting sources.")
     parser.add_argument("--top", type=int, default=60, help="Maximum unique candidates in --out (presentation order).")
     parser.add_argument("--include-seen", action="store_true", help="Include IDs already covered by the daily brief.")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
+    if args.project_summaries:
+        if args.out:
+            parser.error("--project-summaries cannot be used with --out")
+        print(f"Projected {project_summaries(now)} approved analyses without collecting sources.")
+        return
     previous = read_json(LIVE_JSON_PATH, {"items": []})
     boards = collect_boards(previous, now)
     if args.live:
