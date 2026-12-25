@@ -8,37 +8,37 @@
     "url": "https://huggingface.co/papers",
     "order": "Daily Papers 当日原生热榜"
   },
-  "generated_at": "2026-12-25T15:46:36.652515+00:00",
+  "generated_at": "2026-12-25T21:21:05.165718+00:00",
   "items": [
     {
       "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
       "url": "https://arxiv.org/abs/2612.31967",
-      "rank": 2,
+      "rank": 3,
       "published_at": "2026-12-24T00:00:00.000Z",
       "summary": "General intelligence is reframed as a persistent, self-evolving organization of foundation-model agents that adapts roles, communication, shared memory, and safety rules, with evidence of gains over fixed pipelines and remaining challenges on complex tasks.",
       "discussion_url": "https://huggingface.co/papers/2612.31967",
-      "signal": "72 赞",
+      "signal": "77 赞",
       "github_url": "https://github.com/NoetixAI/awesome-org-agi",
       "source_date": "2026-12-25",
       "id": "arxiv:2612.31967",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
       "url": "https://arxiv.org/abs/2612.41291",
-      "rank": 1,
+      "rank": 2,
       "published_at": "2026-12-24T00:00:00.000Z",
       "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved",
       "discussion_url": "https://huggingface.co/papers/2612.41291",
-      "signal": "83 赞",
+      "signal": "95 赞",
       "github_url": "https://github.com/suyoumo/3DGameAgentBench",
       "source_date": "2026-12-25",
       "id": "arxiv:2612.41291",
       "first_collected_at": "2026-12-25T15:46:36.652515+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -55,6 +55,22 @@
       "id": "arxiv:2612.41443",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
       "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "rank": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "summary": "A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer.",
+      "discussion_url": "https://huggingface.co/papers/2612.41450",
+      "signal": "100 赞",
+      "github_url": "https://github.com/AgentExams/RSIBench",
+      "source_date": "2026-12-25",
+      "id": "arxiv:2612.41450",
+      "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -76,7 +92,7 @@
     {
       "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
       "url": "https://arxiv.org/abs/2612.39353",
-      "rank": 4,
+      "rank": 5,
       "published_at": "2026-12-23T00:00:00.000Z",
       "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting furth",
       "discussion_url": "https://huggingface.co/papers/2612.39353",
@@ -85,7 +101,7 @@
       "source_date": "2026-12-25",
       "id": "arxiv:2612.39353",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -688,7 +704,7 @@
     {
       "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
       "url": "https://arxiv.org/abs/2612.32186",
-      "rank": 3,
+      "rank": 4,
       "published_at": "2026-12-19T00:00:00.000Z",
       "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sin",
       "discussion_url": "https://huggingface.co/papers/2612.32186",
@@ -697,7 +713,7 @@
       "source_date": "2026-12-25",
       "id": "arxiv:2612.32186",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     }

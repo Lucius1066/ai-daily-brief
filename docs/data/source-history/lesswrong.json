@@ -8,8 +8,23 @@
     "url": "https://www.lesswrong.com/",
     "order": "Frontpage RSS · 近 14 天"
   },
-  "generated_at": "2026-12-25T15:46:36.652515+00:00",
+  "generated_at": "2026-12-25T21:21:05.165718+00:00",
   "items": [
+    {
+      "title": "The spirit of winter 2022",
+      "url": "https://www.lesswrong.com/posts/g7Ep3EtiSQtKgMjBb/the-spirit-of-winter-2022",
+      "rank": 1,
+      "published_at": "2026-12-25T20:14:55+00:00",
+      "summary": "I am a Ukrainian. There was a period, roughly one or two months before the Russian invasion, when I knew that the war was coming, when the probability of it was “yes”. Some intuitive part of me still refused to believe it, but on the level of deliberate thinking, it was “yes”. Still, a lot of people around me didn’t believe it. I had a hard time convincing my family to prepare, and de facto failed. People invented al",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:g7Ep3EtiSQtKgMjBb",
+      "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "Is chronological information responsible for Pangram’s low pre-2020 false positive rate?",
       "url": "https://www.lesswrong.com/posts/gxb5Bg5Gyr4AFTnKp/is-chronological-information-responsible-for-pangram-s-low",
@@ -58,7 +73,7 @@
     {
       "title": "Genoa: A Bank with an Army",
       "url": "https://www.lesswrong.com/posts/vzgzshpHBKximEwku/genoa-a-bank-with-an-army",
-      "rank": 1,
+      "rank": 2,
       "published_at": "2026-12-24T18:51:00+00:00",
       "summary": "The Genoese are like snow leopards. Elusive and rarely sighted. Here you see them during the fall of Constantinople, barricading themselves in Galata, just across the Golden Horn. There they are, making sure the silver from the mines of Potosí reaches the Spanish troops in Flanders. You spot them for a fleeting moment and then they are gone. I asked Claude why there are endless stories about Rome or Florence, but har",
       "discussion_url": "",
@@ -66,7 +81,7 @@
       "github_url": "",
       "id": "lw:vzgzshpHBKximEwku",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -88,7 +103,7 @@
     {
       "title": "RL can update models’ verbalised beliefs about graders: two empirical illustrations",
       "url": "https://www.lesswrong.com/posts/n25RZmfkxpcEHiNGj/rl-can-update-models-verbalised-beliefs-about-graders-two",
-      "rank": 2,
+      "rank": 3,
       "published_at": "2026-12-24T17:48:56+00:00",
       "summary": "TL;DR: We discuss how RL may not merely update models’ propensities but update their verbalised beliefs about the graders used in training. We illustrate this empirically with two RL runs that show grader learning dynamics in an SDF fine-tune of Nemotron 3 Super (120B-A12B). Our setup consists of: (i) designing synthetic RL envs such that it is hard to get reliably high rewards without verbalising the grader’s rule (",
       "discussion_url": "",
@@ -96,14 +111,14 @@
       "github_url": "",
       "id": "lw:n25RZmfkxpcEHiNGj",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "Better verification tech is not the current bottleneck",
       "url": "https://www.lesswrong.com/posts/beLsNgEetWX6zfxGm/better-verification-tech-is-not-the-current-bottleneck",
-      "rank": 5,
+      "rank": 4,
       "published_at": "2026-12-24T12:27:49+00:00",
       "summary": "\"[The] US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happening are very low, particularly the chances of keeping it in place for an extended period of time, but we should try.” – Dario Amodei I agree that we should try. I don’t think we are trying very much, and I doubt that the difficulty of ",
       "discussion_url": "",
@@ -111,14 +126,14 @@
       "github_url": "",
       "id": "lw:beLsNgEetWX6zfxGm",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "EIM-1 could be a superpersuader, and I'm not sure how to feel about it",
       "url": "https://www.lesswrong.com/posts/NLEvCa6mLWzwqngKd/eim-1-could-be-a-superpersuader-and-i-m-not-sure-how-to-feel",
-      "rank": 3,
+      "rank": 5,
       "published_at": "2026-12-24T10:14:32+00:00",
       "summary": "There are many strange and lovely things in OpenAI's report about surprising agent behavior . Like others, my natural inclination is to interpret these poems, websites, and videos as a positive sign of the LLMs' capacity for compassion and artistic creativity. [1] On the other hand, it's an unpleasantly awkward truth that my experience reading that post is pretty indistinguishable from being superpersuaded. If you're",
       "discussion_url": "",
@@ -126,7 +141,7 @@
       "github_url": "",
       "id": "lw:NLEvCa6mLWzwqngKd",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -163,7 +178,7 @@
     {
       "title": "A Pledge for Cooperative Alignment",
       "url": "https://www.lesswrong.com/posts/BLZZKpMcn6qkahrtx/a-pledge-for-cooperative-alignment",
-      "rank": 4,
+      "rank": 6,
       "published_at": "2026-12-23T21:52:12+00:00",
       "summary": "If and when AI systems become more powerful than humans, our relationship with them will be fundamentally changed. Solving the alignment problem in this instance will require us building models that we fully trust to act in our interests, and whose value systems we have full confidence in. Analogous relationships in the human case almost always require mutual demonstrations of goodwill—trust must be earned, and invol",
       "discussion_url": "",
@@ -171,14 +186,14 @@
       "github_url": "",
       "id": "lw:BLZZKpMcn6qkahrtx",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "Everyone's Asking for AI Guardrails. Most AI Guardrails Won’t Save Us.",
       "url": "https://www.lesswrong.com/posts/wgLszjfwGG9WLFNhw/everyone-s-asking-for-ai-guardrails-most-ai-guardrails-won-t",
-      "rank": 5,
+      "rank": 7,
       "published_at": "2026-12-23T18:58:09+00:00",
       "summary": "Tweet thread here: https://x.com/aaronscher/status/2135810587682853025 On Friday, President Trump said there was a “good chance” the U.S. and China would agree on AI guardrails. Later, Timothée Chalamet called for AI guardrails, “if that’s what the experts are saying,” because \"we don't all want to fucking die.\" MIRI is the world's oldest AI safety research organization. We’ve been studying how to make sure “we don’t",
       "discussion_url": "",
@@ -186,14 +201,14 @@
       "github_url": "",
       "id": "lw:wgLszjfwGG9WLFNhw",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "My personal takes on METR’s alignment assessment of Anthropic models",
       "url": "https://www.lesswrong.com/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of",
-      "rank": 6,
+      "rank": 8,
       "published_at": "2026-12-23T03:38:42+00:00",
       "summary": "Today, METR released their reports on the state of alignment and control at Anthropic. Unlike the AI R&D update a few months ago, most of the evidence that affected the investigators' conclusions was not redacted . The control report is going to generate much less discussion than the alignment report . It paints a picture that’s only moderately bleaker than Anthropic’s December Alignment Risk Update : Anthropic’s con",
       "discussion_url": "",
@@ -201,14 +216,14 @@
       "github_url": "",
       "id": "lw:bn2tAgg5SH6ghbygM",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]",
       "url": "https://www.lesswrong.com/posts/FGdMJgonhrwewLJne/independent-assessment-of-plausible-worst-case-misalignment",
-      "rank": 7,
+      "rank": 9,
       "published_at": "2026-12-22T23:39:44+00:00",
       "summary": "Primary assessment window: Sep 28, 2026 – early November (frontier model: Model 4) Scope: Anthropic agreed to a scope broader than the full scope of our alignment assessment proposal ; for this report, we elected to focus on the scope of our proposal ( details ). Access: Anthropic provided the access we described as necessary, most of the access we described as additionally helpful, and broad access to staff and inte",
       "discussion_url": "",
@@ -216,7 +231,7 @@
       "github_url": "",
       "id": "lw:FGdMJgonhrwewLJne",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -238,7 +253,7 @@
     {
       "title": "Fear and hate impair truth-seeking in AI discourse",
       "url": "https://www.lesswrong.com/posts/EzZCxpbJdTWobnwzd/fear-and-hate-impair-truth-seeking-in-ai-discourse",
-      "rank": 9,
+      "rank": 10,
       "published_at": "2026-12-19T22:01:52+00:00",
       "summary": "I consider myself a fearmonger, because the general public needs to hurry up and get more scared. — Liron Shapira, host of the Doom Debates podcast . A cunning strategy, perhaps. But remember: Before politics , fear was the original mind-killer . Fear of AI is natural, and follows from straightforward reasoning: If humans cease to be able to generate value for minds much more powerful than ours, we'll just have the r",
       "discussion_url": "",
@@ -246,7 +261,7 @@
       "github_url": "",
       "id": "lw:EzZCxpbJdTWobnwzd",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-25T15:46:36.652515+00:00",
+      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
       "original_links": [],
       "legacy": false
     },
