@@ -8,7 +8,7 @@
     "url": "https://www.anthropic.com/news",
     "order": "第三方 RSS 镜像 · 近 14 天"
   },
-  "generated_at": "2026-12-24T21:20:01.926587+00:00",
+  "generated_at": "2026-12-25T06:12:30.169725+00:00",
   "items": [
     {
       "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -36,7 +36,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/piloting-a-speed-limit",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -51,7 +51,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/updating-claudes-constitution",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -66,7 +66,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/expanding-safeguards-ai-research",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -81,7 +81,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/conjectures",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -96,7 +96,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/model-hardware-standard-arm",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -111,7 +111,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -126,7 +126,7 @@
       "github_url": "",
       "id": "url:https://anthropic.com/news/policy-principles-embedded-evaluators",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-24T21:20:01.926587+00:00",
+      "last_observed_at": "2026-12-25T06:12:30.169725+00:00",
       "original_links": [],
       "legacy": false
     }
