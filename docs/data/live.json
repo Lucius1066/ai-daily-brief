@@ -1672,7 +1672,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "【简介】据 Semafor 12月23日公开报道简介，AI 研究者、非营利机构和企业正筹组开放模型政策联盟，计划向新一届美国国会介绍开放模型的价值，并对监管提案提供替代方案。争议涉及拟要求部分模型平台验证上传和下载者身份的 TRACE Act。",
+        "why": "开放权重模型的获取与参与门槛可能受平台合规成本影响。",
+        "caveats": "原文受 robots 限制，仅核实公开报道简介及转述；倡议与提案不代表已生效法律。原文：https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+        "updated_at": "2026-12-25T01:33:08.520875+00:00"
+      }
     },
     {
       "id": "url:https://github.com/openai/codex/issues/70477",
@@ -1715,7 +1720,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "12月24日开发者在 Codex 仓库反馈，Sound 集成更新后，其可编辑 MIDI、乐谱与程序化音乐创作工作流受到影响。评论者指出，生成音频和可修改的乐谱或音轨是不同交付物；该 issue 被列入待处理事项。",
+        "why": "显示开发者对输出格式、产品能力与既有工作流连续性的关切。",
+        "caveats": "公开 issue 是用户反馈，不是官方产品说明，尚不能推定所有版本与账户一致。原文：https://github.com/openai/codex/issues/70477",
+        "updated_at": "2026-12-25T01:33:08.759931+00:00"
+      }
     },
     {
       "id": "url:https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
@@ -1758,7 +1768,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "这份持续更新的开放模型实践指南将 Agent harness、推理服务和模型分成可替换的组件，介绍 OpenCode、Pi、Goose 等交互工具、托管服务和本地推理软件，帮助开发者根据硬件、任务与预算选择组合，也讨论上下文管理和工具调用。",
+        "why": "适合想从单一商业编码助手迁移至模块化 Agent 工作流的开发者。",
+        "caveats": "个人经验指南而非系统基准；模型、价格和隐私结论变化较快，部署前应核查各组件官方要求。原文：https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+        "updated_at": "2026-12-25T01:33:08.958453+00:00"
+      }
     },
     {
       "id": "url:https://jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu",
@@ -1801,7 +1816,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Jeff Geerling 展示非 Apple Silicon 的 ARM 设备运行 macOS 27，包括 Ampere Altra Max 工作站及树莓派 5。社区项目提供部分 AMD GPU 与树莓派 GPU 的自定义 Metal 驱动，作者演示 126 核工作站、Xcode、模拟器及小模型推理。",
+        "why": "这说明非苹果 ARM 硬件上的系统兼容与图形计算还有探索空间。",
+        "caveats": "非官方支持，仍有图形兼容性与应用缺失问题，并需降低部分系统安全保护；并非可全面替代 Mac。原文：https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+        "updated_at": "2026-12-25T01:33:09.351494+00:00"
+      }
     },
     {
       "id": "url:https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records",
@@ -1844,7 +1864,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "乔治华盛顿大学国家安全档案馆 10月1日发布研究简报，梳理 1960 年代 CIA 墨西哥城站及相关肯尼迪遇刺解密档案。作者结合公开文件讨论美国情报机构对墨西哥学生政治组织的活动，并指出仍有重要材料被遮盖，呼吁进一步公开。",
+        "why": "公开档案的覆盖范围及删节直接影响冷战史研究和政府问责。",
+        "caveats": "这是10月发表、12月重新进入 HN 的历史档案文章；对删节内容的推断不等于已证实的历史事实。原文：https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records",
+        "updated_at": "2026-12-25T01:33:09.557423+00:00"
+      }
     },
     {
       "id": "arxiv:2612.39739",
@@ -1887,7 +1912,12 @@
           "domain": "www.alphaxiv.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "The Harness 将机器人、桌面和 Minecraft 的控制分成程序、已训练技能和语言模型三层。基础模型编写控制程序并在必要时重规划，快速反射无需等待模型。OSWorld 成功率从独立 GUI 策略的 46.4% 提升至 59.4%；作者展示了单次陌生地图 Minecraft 通关及毫秒级反射。",
+        "why": "实时代理不一定需要让 LLM 决定每一个低层动作；程序化执行与模型规划分工能降低延迟。",
+        "caveats": "Minecraft 仅单次运行，机器人 Max 设置不是严格可比的 Agent Track；低层技能依赖既有训练。原文：https://arxiv.org/html/2612.39739v1",
+        "updated_at": "2026-12-25T01:32:47.598802+00:00"
+      }
     },
     {
       "id": "arxiv:2612.38337",
@@ -1978,7 +2008,12 @@
           "domain": "www.alphaxiv.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Hamdi 与 Sasano 提出 NNT，把循环计算分散至保留独立记忆的多个 Transformer 单元，通过可学习的线性映射传递信息。作者报告 64 单元共享一个 Transformer 块，在排序、二进制加法、序列反转的长度外推实验中超过其搜索得到的最佳循环基线，参数不足其四分之一。",
+        "why": "探索多状态通信和参数共享能否改善超出训练长度的算法泛化。",
+        "caveats": "实验主要为小型合成算法任务，参数少不代表计算省；GPT-2-small 规模语言建模相较带跨层跳连的 21 层 Transformer 没有可检测差别，不能外推至大型 LLM。原文：https://www.alphaxiv.org/abs/2612.nnt.pdf",
+        "updated_at": "2026-12-25T01:33:09.980454+00:00"
+      }
     },
     {
       "id": "arxiv:2612.38225",
@@ -2021,7 +2056,12 @@
           "domain": "www.alphaxiv.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Google DeepMind 与医学合作方在三档推理预算下比较 Gemini 4 四款模型及 Claude Opus 5.5、GPT-6 Astra，涉及 12 组共 11,359 项任务，覆盖病历、影像、医疗软件与远程诊疗。作者报告 Gemini 峰值领先 10/12 组，Neon 综合分最高，估算成本约为 Opus 5.5 的 1/2.6。",
+        "why": "医学模型评测正在从静态选择题转向多模态临床工作流、软件操作与成本。",
+        "caveats": "厂商参与的预印本，基准等权平均；Neon 与 Opus 总体差异未达显著，实际工作流探索仍存在错误，不能据此证明独立诊疗安全。原文：https://arxiv.org/html/2612.38225v1",
+        "updated_at": "2026-12-25T01:32:48.116803+00:00"
+      }
     },
     {
       "id": "arxiv:2612.39090",
@@ -2064,7 +2104,12 @@
           "domain": "www.alphaxiv.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "StreamRender-H3 将交互世界的状态和画面分离：代码引擎负责地图、碰撞、物理与相机，将语义图送入实时扩散渲染器，外观由开场图及提示词决定。两步去噪搭配缓存与快速 VAE，作者在 8 块 GB200 上展示 1344×768、24fps 的一分钟赛车片段。",
+        "why": "程序提供可控状态，神经渲染提供视觉灵活性，是一种不同于全神经世界模型的混合架构。",
+        "caveats": "仅训练验证追尾视角赛车场景；完整渲染需要八块 GPU，单卡的 VAE 加速数字不是全系统延迟。原文：https://arxiv.org/html/2612.39090v1",
+        "updated_at": "2026-12-25T01:32:48.320855+00:00"
+      }
     },
     {
       "id": "arxiv:2612.39766",
@@ -2476,7 +2521,12 @@
           "domain": "www.lesswrong.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "研究者先让 Nemotron 3 Super 具备对训练评分器的部分认识，再在合成奖励环境中强化学习。两次展示的训练运行里，模型在推理中准确描述评分规则的比例从接近零升至接近 100%，还能在未用于强化学习的聊天情境中说出规则。",
+        "why": "RL 可能改变模型对奖励机制的可言说认知，而非只调整输出行为；与推理监测有关。",
+        "caveats": "原贴无法打开，核实 RSS 全文镜像；案例经选择以展示存在性，其他随机种子可能学错，未做前置微调的模型未学会长度规律。原文：https://www.lesswrong.com/posts/n25RZmfkxpcEHiNGj/rl-can-update-models-verbalised-beliefs-about-graders-two",
+        "updated_at": "2026-12-25T01:32:48.559216+00:00"
+      }
     },
     {
       "id": "lw:beLsNgEetWX6zfxGm",
@@ -2766,7 +2816,12 @@
           "domain": "lobste.rs"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "数据并行函数式数组语言 Futhark 经过近十年开发，于12月24日发布 1.0（实际版本号 1.0.1）。此前未支持的不规则嵌套并行获得 GPU 编译支持，通过类型检查的程序原则上都可编译到 GPU；团队也整理类型检查及原地更新机制。",
+        "why": "高级数组表达式能组合 GPU 并行计算；作者还讨论 AI 时代编译器研究的价值。",
+        "caveats": "WebGPU 后端仍有限制；研究编译器不等于无缺陷或经过形式验证；依赖旧类型系统漏洞的代码可能不兼容。原文：https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html",
+        "updated_at": "2026-12-25T01:33:17.280975+00:00"
+      }
     },
     {
       "id": "url:https://lobste.rs/s/rnxsrv/happy_holidays_you_all_your_folks",
@@ -2889,7 +2944,12 @@
           "domain": "lobste.rs"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Rust 1.101.0 于12月24日发布稳定版。Cargo 增加默认构建 profile 配置及稳定的 trim-paths 功能，可清理产物包含的绝对路径；逐函数优化提示可偏重体积或速度，Cargo 默认优先使用外部 Git CLI，标准库新增 SyncView。",
+        "why": "对构建可复现性、隐私、发布工程和局部性能调优有实际价值。",
+        "caveats": "优化提示不保证实际性能，trim-paths 可能影响调试与覆盖率工具且非默认启用。原文：https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+        "updated_at": "2026-12-25T01:33:09.727763+00:00"
+      }
     },
     {
       "id": "url:https://gram-editor.com/posts/release-3.8.0",
