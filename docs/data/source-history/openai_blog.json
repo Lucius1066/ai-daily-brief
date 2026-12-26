@@ -8,7 +8,7 @@
     "url": "https://openai.com/news/",
     "order": "RSS · 近 14 天"
   },
-  "generated_at": "2026-12-25T21:21:05.165718+00:00",
+  "generated_at": "2026-12-26T06:00:18.159285+00:00",
   "items": [
     {
       "title": "Animating worlds",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/animating-worlds",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -43,7 +43,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -71,7 +71,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/chatgpt-financial-services-updates",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -86,7 +86,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/openai-safety-cases-update",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -101,7 +101,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/opening-an-openai-office-in-canada",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -116,7 +116,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/voyager",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -131,7 +131,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/gpt-ada-physics",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -146,7 +146,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/next-generation-game-development",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -161,7 +161,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -176,7 +176,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/introducing-gpt-6-2-cyber",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -191,7 +191,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/human-oversight-of-ai-research",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -206,7 +206,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/how-we-built-intelligent-ui",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -221,7 +221,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/introducing-gpt-live-1-2",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -236,7 +236,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -251,7 +251,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/qodo",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -266,7 +266,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/faster-inference-with-etched",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -281,7 +281,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/market-beyond-your-means",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -296,7 +296,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/global-post-election-report",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -311,7 +311,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/perfectted",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -326,7 +326,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -341,7 +341,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/deutsche-telekom-iaw",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -356,7 +356,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/dynamic-weird-machine-programming",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -371,7 +371,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/the-judgement-bubble",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -386,7 +386,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/meesho-code-review-codex",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -401,7 +401,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/enterprise-ai-in-2027",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -416,7 +416,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/norad-tracks-santa-2026",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -431,7 +431,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/is-insurance-the-answer",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -446,7 +446,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/meet-skydive",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -461,7 +461,7 @@
       "github_url": "",
       "id": "url:https://openai.com/index/preserving-human-understanding",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -476,7 +476,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/coderabbit-design-production-codex",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -491,7 +491,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/mixi-codex",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -506,7 +506,7 @@
       "github_url": "",
       "id": "url:https://openai.com/business/customer-stories/ollive-ai-decisions-api",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },

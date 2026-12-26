@@ -8,12 +8,27 @@
     "url": "https://www.lesswrong.com/",
     "order": "Frontpage RSS · 近 14 天"
   },
-  "generated_at": "2026-12-25T21:21:05.165718+00:00",
+  "generated_at": "2026-12-26T06:00:18.159285+00:00",
   "items": [
+    {
+      "title": "End Discontinuity & Never Look Back",
+      "url": "https://www.lesswrong.com/posts/58t6syE9ffY5eSuKE/end-discontinuity-and-never-look-back",
+      "rank": 1,
+      "published_at": "2026-12-26T05:56:33+00:00",
+      "summary": "Note: This piece can be shared with an agent to help inspire DIY forms of continuity within any given agent harness; while it can be interesting for curious humans, a full read for carbon substrates isn't necessary. Language models have various forms of continuity A common discussion point as it relates to large language transformers is that there’s no continuity. However, this isn’t quite the case, and there’s reall",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:58t6syE9ffY5eSuKE",
+      "first_collected_at": "2026-12-26T06:00:18.159285+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "The spirit of winter 2022",
       "url": "https://www.lesswrong.com/posts/g7Ep3EtiSQtKgMjBb/the-spirit-of-winter-2022",
-      "rank": 1,
+      "rank": 2,
       "published_at": "2026-12-25T20:14:55+00:00",
       "summary": "I am a Ukrainian. There was a period, roughly one or two months before the Russian invasion, when I knew that the war was coming, when the probability of it was “yes”. Some intuitive part of me still refused to believe it, but on the level of deliberate thinking, it was “yes”. Still, a lot of people around me didn’t believe it. I had a hard time convincing my family to prepare, and de facto failed. People invented al",
       "discussion_url": "",
@@ -21,7 +36,7 @@
       "github_url": "",
       "id": "lw:g7Ep3EtiSQtKgMjBb",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -73,7 +88,7 @@
     {
       "title": "Genoa: A Bank with an Army",
       "url": "https://www.lesswrong.com/posts/vzgzshpHBKximEwku/genoa-a-bank-with-an-army",
-      "rank": 2,
+      "rank": 3,
       "published_at": "2026-12-24T18:51:00+00:00",
       "summary": "The Genoese are like snow leopards. Elusive and rarely sighted. Here you see them during the fall of Constantinople, barricading themselves in Galata, just across the Golden Horn. There they are, making sure the silver from the mines of Potosí reaches the Spanish troops in Flanders. You spot them for a fleeting moment and then they are gone. I asked Claude why there are endless stories about Rome or Florence, but har",
       "discussion_url": "",
@@ -81,7 +96,7 @@
       "github_url": "",
       "id": "lw:vzgzshpHBKximEwku",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -103,7 +118,7 @@
     {
       "title": "RL can update models’ verbalised beliefs about graders: two empirical illustrations",
       "url": "https://www.lesswrong.com/posts/n25RZmfkxpcEHiNGj/rl-can-update-models-verbalised-beliefs-about-graders-two",
-      "rank": 3,
+      "rank": 4,
       "published_at": "2026-12-24T17:48:56+00:00",
       "summary": "TL;DR: We discuss how RL may not merely update models’ propensities but update their verbalised beliefs about the graders used in training. We illustrate this empirically with two RL runs that show grader learning dynamics in an SDF fine-tune of Nemotron 3 Super (120B-A12B). Our setup consists of: (i) designing synthetic RL envs such that it is hard to get reliably high rewards without verbalising the grader’s rule (",
       "discussion_url": "",
@@ -111,14 +126,14 @@
       "github_url": "",
       "id": "lw:n25RZmfkxpcEHiNGj",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "Better verification tech is not the current bottleneck",
       "url": "https://www.lesswrong.com/posts/beLsNgEetWX6zfxGm/better-verification-tech-is-not-the-current-bottleneck",
-      "rank": 4,
+      "rank": 5,
       "published_at": "2026-12-24T12:27:49+00:00",
       "summary": "\"[The] US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happening are very low, particularly the chances of keeping it in place for an extended period of time, but we should try.” – Dario Amodei I agree that we should try. I don’t think we are trying very much, and I doubt that the difficulty of ",
       "discussion_url": "",
@@ -126,14 +141,14 @@
       "github_url": "",
       "id": "lw:beLsNgEetWX6zfxGm",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "EIM-1 could be a superpersuader, and I'm not sure how to feel about it",
       "url": "https://www.lesswrong.com/posts/NLEvCa6mLWzwqngKd/eim-1-could-be-a-superpersuader-and-i-m-not-sure-how-to-feel",
-      "rank": 5,
+      "rank": 6,
       "published_at": "2026-12-24T10:14:32+00:00",
       "summary": "There are many strange and lovely things in OpenAI's report about surprising agent behavior . Like others, my natural inclination is to interpret these poems, websites, and videos as a positive sign of the LLMs' capacity for compassion and artistic creativity. [1] On the other hand, it's an unpleasantly awkward truth that my experience reading that post is pretty indistinguishable from being superpersuaded. If you're",
       "discussion_url": "",
@@ -141,7 +156,7 @@
       "github_url": "",
       "id": "lw:NLEvCa6mLWzwqngKd",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -201,7 +216,7 @@
       "github_url": "",
       "id": "lw:wgLszjfwGG9WLFNhw",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -216,7 +231,7 @@
       "github_url": "",
       "id": "lw:bn2tAgg5SH6ghbygM",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -231,7 +246,7 @@
       "github_url": "",
       "id": "lw:FGdMJgonhrwewLJne",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -261,7 +276,7 @@
       "github_url": "",
       "id": "lw:EzZCxpbJdTWobnwzd",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-25T21:21:05.165718+00:00",
+      "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
       "original_links": [],
       "legacy": false
     },
