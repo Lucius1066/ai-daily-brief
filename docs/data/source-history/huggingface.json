@@ -8,7 +8,7 @@
     "url": "https://huggingface.co/papers",
     "order": "Daily Papers 当日原生热榜"
   },
-  "generated_at": "2026-12-26T20:10:25.342309+00:00",
+  "generated_at": "2026-12-26T23:43:03.136485+00:00",
   "items": [
     {
       "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
@@ -22,7 +22,7 @@
       "source_date": "2026-12-25",
       "id": "arxiv:2612.31967",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -38,7 +38,7 @@
       "source_date": "2026-12-25",
       "id": "arxiv:2612.41291",
       "first_collected_at": "2026-12-25T15:46:36.652515+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -70,7 +70,7 @@
       "source_date": "2026-12-25",
       "id": "arxiv:2612.41450",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -618,12 +618,12 @@
       "published_at": "2026-12-21T00:00:00.000Z",
       "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM percei",
       "discussion_url": "https://huggingface.co/papers/2612.35524",
-      "signal": "64 赞",
+      "signal": "65 赞",
       "github_url": "https://github.com/Omni-Verses/Omni-Agent",
       "source_date": "2026-12-25",
       "id": "arxiv:2612.35524",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -729,7 +729,7 @@
       "source_date": "2026-12-25",
       "id": "arxiv:2612.32186",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     }

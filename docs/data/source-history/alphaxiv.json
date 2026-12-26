@@ -8,7 +8,7 @@
     "url": "https://www.alphaxiv.org/",
     "order": "Hot · 近 3 天"
   },
-  "generated_at": "2026-12-26T20:10:25.342309+00:00",
+  "generated_at": "2026-12-26T23:43:03.136485+00:00",
   "items": [
     {
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
@@ -17,11 +17,11 @@
       "published_at": "2026-12-24T18:59:37.000Z",
       "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness change",
       "discussion_url": "https://www.alphaxiv.org/abs/2612.41450",
-      "signal": "16 票",
+      "signal": "17 票",
       "github_url": "",
       "id": "arxiv:2612.41450",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -32,11 +32,11 @@
       "published_at": "2026-12-24T18:56:31.000Z",
       "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradie",
       "discussion_url": "https://www.alphaxiv.org/abs/2612.41432",
-      "signal": "76 票",
+      "signal": "77 票",
       "github_url": "https://github.com/mbzuai-oryx/LoopedWSP",
       "id": "arxiv:2612.41432",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -47,11 +47,11 @@
       "published_at": "2026-12-24T18:52:48.000Z",
       "summary": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily available supervision, the signal-to-noise ratio is exceptionally low. We derive an optimal compute ",
       "discussion_url": "https://www.alphaxiv.org/abs/2612.41421",
-      "signal": "19 票",
+      "signal": "21 票",
       "github_url": "",
       "id": "arxiv:2612.41421",
       "first_collected_at": "2026-12-25T15:46:36.652515+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -66,7 +66,7 @@
       "github_url": "",
       "id": "arxiv:2612.41057",
       "first_collected_at": "2026-12-26T20:10:25.342309+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -77,11 +77,11 @@
       "published_at": "2026-12-24T00:00:00.000Z",
       "summary": "Transformers often fail to handle inputs longer than those seen in training, an ability called length generalisation. Looped Transformers improve this ability by reusing one block on a state carrying the whole computation. Inspired by brain areas that retain their own activity and share part of it, we ask whether distributing computation across communicating states improves length generalisation. We introduce the neu",
       "discussion_url": "https://www.alphaxiv.org/abs/2612.nnt",
-      "signal": "84 票",
+      "signal": "85 票",
       "github_url": "",
       "id": "url:https://alphaxiv.org/abs/2612.nnt",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },

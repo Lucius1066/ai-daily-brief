@@ -8,7 +8,7 @@
     "url": "https://github.com/trending?since=daily",
     "order": "Daily Trending"
   },
-  "generated_at": "2026-12-26T20:10:25.342309+00:00",
+  "generated_at": "2026-12-26T23:43:03.136485+00:00",
   "items": [
     {
       "title": "0x0funky/agent-sprite-forge",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "gh:0x0funky/agent-sprite-forge",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -36,7 +36,7 @@
       "github_url": "",
       "id": "gh:google/or-tools",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -51,7 +51,7 @@
       "github_url": "",
       "id": "gh:kalil0321/reverse-api-engineer",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -66,7 +66,7 @@
       "github_url": "",
       "id": "gh:thysrael/horizon",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -156,7 +156,7 @@
       "github_url": "",
       "id": "gh:nextlevelbuilder/ui-ux-pro-max-skill",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T23:43:03.136485+00:00",
       "original_links": [],
       "legacy": false
     },
