@@ -8,8 +8,53 @@
     "url": "https://news.ycombinator.com/",
     "order": "官方 Top Stories"
   },
-  "generated_at": "2026-12-26T14:56:10.765133+00:00",
+  "generated_at": "2026-12-26T20:10:25.342309+00:00",
   "items": [
+    {
+      "title": "Proxmox VE flaw lets container console users run commands as root on the host",
+      "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+      "rank": 4,
+      "published_at": "2026-12-26T17:35:31+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51063954",
+      "signal": "76 分 · 20 评论",
+      "github_url": "",
+      "id": "url:https://stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+      "first_collected_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "rank": 1,
+      "published_at": "2026-12-26T16:19:19+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51062875",
+      "signal": "464 分 · 182 评论",
+      "github_url": "",
+      "id": "url:https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "first_collected_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Tell HN: Everyone is building something and no one is using anything",
+      "url": "https://news.ycombinator.com/item?id=51061881",
+      "rank": 3,
+      "published_at": "2026-12-26T15:10:46+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51061881",
+      "signal": "807 分 · 583 评论",
+      "github_url": "",
+      "id": "url:https://news.ycombinator.com/item?id=51061881",
+      "first_collected_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "Ask HN: Why are phone networks not compromised yet?",
       "url": "https://news.ycombinator.com/item?id=51061126",
@@ -71,6 +116,21 @@
       "legacy": false
     },
     {
+      "title": "Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "url": "https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/",
+      "rank": 5,
+      "published_at": "2026-12-26T06:07:48+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51057952",
+      "signal": "91 分 · 8 评论",
+      "github_url": "",
+      "id": "url:https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece",
+      "first_collected_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
       "title": "Thin NbP wires outperform copper in computer chips",
       "url": "https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/",
       "rank": 3,
@@ -82,6 +142,21 @@
       "id": "url:https://asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips",
       "first_collected_at": "2026-12-26T06:00:18.159285+00:00",
       "last_observed_at": "2026-12-26T06:00:18.159285+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Pill designed to remove radioactive metals well tolerated in first human trial",
+      "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
+      "rank": 2,
+      "published_at": "2026-12-26T00:31:37+00:00",
+      "summary": "",
+      "discussion_url": "https://news.ycombinator.com/item?id=51055663",
+      "signal": "125 分 · 16 评论",
+      "github_url": "",
+      "id": "url:https://michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
+      "first_collected_at": "2026-12-26T20:10:25.342309+00:00",
+      "last_observed_at": "2026-12-26T20:10:25.342309+00:00",
       "original_links": [],
       "legacy": false
     },
