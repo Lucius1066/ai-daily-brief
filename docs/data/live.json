@@ -1672,7 +1672,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Freenet 运行一年后发布1.0：应用不必由开发者租服务器，用户节点共同提供带宽、存储和算力。群聊 River、论坛 Fora 和共享像素画布已在运行，发现目录 Atlas 收录逾180个条目。这次版本号最实在的含义是，后续更新承诺兼容已经部署的应用。",
+        "why": "它把网站由谁托管、谁承担扩容成本变成应用设计问题，已有可体验的作品。",
+        "caveats": "官方仍称网络有实验性；目录条目不是活跃用户数或大规模性能证明。发布说明：https://freenet.org/about/news/freenet-1-0/",
+        "updated_at": "2026-12-26T01:32:54.653486+00:00"
+      }
     },
     {
       "id": "url:https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2",
@@ -1715,7 +1720,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Tim Morgan 把业余做了六年的 Ruby 提前编译器 Natalie 交给 Codex/GPT-6，用 Rust 重写原来的 C++ 实现。如今能加载 Bundler、Rack 等库，也能把程序编成独立二进制。同一台机器上，12线程数素数快过 CRuby+YJIT，但递归 Fibonacci 明显更慢。",
+        "why": "作者保留反例：12线程素数测试119对357毫秒，递归测试却是1,525对227毫秒；可对照编译课里的运行时开销。",
+        "caveats": "这是作者在5900X、CRuby 4.0.10上的微基准，不是整套应用测试，也没隔离模型相对人工重写的净贡献。原文：https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+        "updated_at": "2026-12-26T01:32:54.961506+00:00"
+      }
     },
     {
       "id": "url:https://docs.inference.coop",
@@ -1758,7 +1768,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Inference Cooperative 让会员按能力缴费，共用聊天和 API 服务，并参与治理。它并非把会员电脑拼成一块 GPU，而是自营 LibreChat 和 LiteLLM 网关，把请求交给不同推理商；会员可选择侧重隐私隔离或可再生能源的线路。文档还分开列出网关、聊天记录与上游各自会留下什么。",
+        "why": "合作社管账户、额度和路由，并不等于自己运行所有模型。",
+        "caveats": "普通聊天记录会保存在聊天服务器；网关不落提示词日志，不代表上游一概不留数据。架构：https://docs.inference.coop/operations/infrastructure/",
+        "updated_at": "2026-12-26T01:32:55.299372+00:00"
+      }
     },
     {
       "id": "url:https://news.ycombinator.com/item?id=51053147",
@@ -1795,7 +1810,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "这次 Ask HN 绕开技术人的非虚构书单，问大家今年实际读了哪些小说。发帖人写到《双城记》《红与黑》，也坦白第三次没读下《尤利西斯》。回帖里既有《杀戮机器人日记》，也有人争论《Dungeon Crawler Carl》把游戏规则写进小说，究竟拖慢故事，还是让有声书格外过瘾。",
+        "why": "适合按阅读口味找下一本：相反意见和弃读理由有时比一长串书名更有用。",
+        "caveats": "这是读者自荐，不是统计排行榜；热评指讨论多，不代表多数人读过或喜欢。原帖：https://news.ycombinator.com/item?id=51053147",
+        "updated_at": "2026-12-26T01:32:55.630630+00:00"
+      }
     },
     {
       "id": "url:https://washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss",
@@ -1838,7 +1858,12 @@
           "domain": "news.ycombinator.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "12月24日，国际空间站两名宇航员出舱6小时20分钟，准备更换一条外部冷却回路的故障氨泵。他们拆开四个流体快接中的两个、断开五个电接头中的三个；因一处夹具卡住，地面团队让他们先做其余准备，把照片带回研究。此次完成的是维修第一步，泵还没换好。",
+        "why": "同一个「太空行走维修」标题，任务结束与冷却回路恢复是两件事，NASA 的任务记录能区分。",
+        "caveats": "另一条冷却回路仍正常，不能写成全站冷却失效；下一次出舱仍需依 NASA 更新。NASA 出舱记录：https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+        "updated_at": "2026-12-26T01:32:55.854750+00:00"
+      }
     },
     {
       "id": "arxiv:2612.38225",
@@ -2019,7 +2044,12 @@
           "domain": "www.alphaxiv.org"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "LeJEPA-WM 不直接拟合股票收益，而是预测下一15分钟市场状态的隐空间表征，再冻结预测器、用小网络决定仓位。作者以此前五年美股数据训练，逐年回测2015至2024年：流动性股票的平均年度15分钟净夏普指标为8.55，而冻结收益预测器为6.81、直接监督为7.43，且训练算力较低。",
+        "why": "有用的对照是让相同的预测器改学收益，而不只是拿两套架构比；这样能区分「先预测再决策」和「预测什么」的作用。",
+        "caveats": "12月24日预印本。十年是历史回测而非实盘；三种组合在2021年后增长均趋平，按十年日收益汇总的夏普并非世界模型最高。直接监督基线在最高预算仍明显改善。原文：https://arxiv.org/html/2612.41421v1",
+        "updated_at": "2026-12-26T01:32:27.093670+00:00"
+      }
     },
     {
       "id": "arxiv:2612.41450",
@@ -2090,7 +2120,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "模型权重不动，让代理看自己的做题记录，修改决定何时检查、重试和停止的 Pi 脚手架，再用改过的版本继续迭代。七个模型在四个领域共做100题。五轮后，50道未见题上的总分全部提高，但幅度从 GPT-5.5 的0.55个百分点到 Opus 5 的8.33个百分点不等；GPT-5.5 在科学训练题上进步，科学留出题反降8.33个百分点。",
+        "why": "Opus 给「提交后就停」加了一次逐项复查，发现程序把版本 v1.0.2 补成了 v1.0.2.0.0；另一模型要求验证预测是否有意义，实际只数行、查列名。",
+        "caveats": "12月24日预印本。主要实验每个模型与领域组合只进行一次五轮搜索，总分是这次搜索的点估计；不代表模型能力无限递增。原文：https://arxiv.org/html/2612.41450v1；讨论：https://huggingface.co/papers/2612.41450",
+        "updated_at": "2026-12-26T01:32:27.440257+00:00"
+      }
     },
     {
       "id": "arxiv:2612.41291",
@@ -2139,7 +2174,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "用户改了需求，旧测试不能全扔，也不能全部照跑。3DGameAgentBench 用65款网页游戏、529条用户请求，逐版记录哪些要求继续有效、哪些应改预期。1,525个同时接受新旧测试的交付版本中，53个通过全部末轮测试，其中25个仍不符合早期有效要求。一个例子是菜单文字变清晰了，玩家没按回车，背景场景却已经开始动。",
+        "why": "它把「交付时不符合旧要求」和「改新功能时弄坏旧功能」分开测：后一句必须拿早一版作证。查验20个失败的配置与测试组合，回放没有确认一次先对后错。",
+        "caveats": "12月24日预印本。主榜含模型裁判和未决项估计，不是纯确定性测试。引入旧要求后前两名次序互换，但领先仅0.52分，按游戏重采样的95%区间跨零。原文：https://arxiv.org/html/2612.41291v1；讨论：https://huggingface.co/papers/2612.41291",
+        "updated_at": "2026-12-26T01:32:27.766568+00:00"
+      }
     },
     {
       "id": "arxiv:2612.31967",
@@ -2188,7 +2228,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "多代理团队换了成员，原来的协作经验还在吗？这篇综述梳理210项代理架构与评测，把组织能否自行改角色、记忆和流程，与这些改动是否可核查分成两个维度。一个来自 Relic 的换员实验尤其直观：没有交接规则时，新成员行为合规率为25.4%；留下可读的文字规则升至34.6%，把规则接入运行流程则为41.2%。",
+        "why": "值得带走的不是「组织 AGI」这个名字，而是一个能复做的比较：同一条工程规则，放进文档让人读，与工作流执行时强制检查，是两种不同的干预。",
+        "caveats": "12月19日初稿、24日更新至v2。表格汇总不同论文已报告的数据，不是作者统一重跑210套系统；换员结果来自特定软件交付评测。原文：https://arxiv.org/html/2612.31967v2",
+        "updated_at": "2026-12-26T01:32:28.114121+00:00"
+      }
     },
     {
       "id": "arxiv:2612.32186",
@@ -2231,7 +2276,12 @@
           "domain": "huggingface.co"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "混合语言模型为省显存删掉历史注意力缓存，却保留循环层状态，结果可能反复生成同一段话。ReSink 发现，截断边界的第一个词需要从零状态计算，后面的词却应继承旧状态。只把这一步拆开，无须重训或额外缓存槽；在 Qwen3.8-27B 清空前缀缓存的 LongBench 问答测试中，F1 从1.53升至31.33。",
+        "why": "只清短卷积状态得2.47，只清循环状态得2.20，两者在边界词上一起清才大幅恢复。论文还区分「不再重复」与「能答对问题」。",
+        "caveats": "12月19日预印本。低于0.7%的额外延迟和最长百万 token 的稳定表现来自论文指定模型、负载及测试，不意味着压缩后保留了所有被删历史的内容。原文：https://arxiv.org/html/2612.32186v1",
+        "updated_at": "2026-12-26T01:32:28.364030+00:00"
+      }
     },
     {
       "id": "arxiv:2612.39353",
@@ -2280,7 +2330,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Multivac-RSI 把「提出修改、运行、评分」与实验设备接口拆开，让同一代理既能改脚手架，也能改模型权重。两种方式未必殊途同归：在四道化学预测开发样例上，改脚手架使可行预测从1道增至4道，改权重仍是1道；在30道虚拟桌面开发题上则相反，改脚手架仍为零，训练适配器后做成3道。",
+        "why": "适合和 RSIBench 对读：前者的平台贡献是换实验对象时不必重搭循环，后者的评测贡献是把训练时涨分与未见题上是否涨分拆开。",
+        "caveats": "12月23日预印本。都是小规模开发集结果；化学例子统计预测可行比例，不等于四题全答对。两种修改的轮数与消耗也不一致，不能据此判定哪种优化通常更强。原文：https://arxiv.org/html/2612.39353v1",
+        "updated_at": "2026-12-26T01:32:28.540995+00:00"
+      }
     },
     {
       "id": "lw:g7Ep3EtiSQtKgMjBb",
@@ -2433,7 +2488,12 @@
           "domain": "www.lesswrong.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "LessWrong 两位作者认为，全球前沿模型训练暂停的当前瓶颈不一定是验证技术本身，而是政治协议与现有手段的部署。他们用假设情境论证，可先用合规审查、内部运行记录、随机检查与举报制度提高秘密训练被发现的概率，再逐步研发更严格的隐私保护与算力验证方案。",
+        "why": "把立即可用的治理手段与长远技术研究区分开，避免把尚未完美的验证技术误当成所有政策行动的前置条件。",
+        "caveats": "这是政策论证而非实际验证试验，国家级规避行为、执法主体可信度和跨国协商仍是巨大难点；作者也自述并非验证领域研究者。原文：https://www.lesswrong.com/posts/beLsNgEetWX6zfxGm/better-verification-tech-is-not-the-current-bottleneck",
+        "updated_at": "2026-12-26T01:32:28.774128+00:00"
+      }
     },
     {
       "id": "lw:NLEvCa6mLWzwqngKd",
@@ -2728,7 +2788,12 @@
           "domain": "lobste.rs"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Josh Warwick 借「穴居开发者」的口吻写了一篇非官方续篇：模型几秒能写出初稿，剩下的边界条件却可能比重写更费时。他举的例子是一条小表上正确、千万行时出问题的查询。建议让模型帮写重复测试、解释旧代码，但人要能判断答案，还要检查测试究竟验了什么。",
+        "why": "评估 AI 编程不能只掐生成那几秒，还要把理解、审查和返工的时间算进去。",
+        "caveats": "原文发表于2025年8月14日，是个人随笔回流，不是对当前模型的对照实验；文中百分比不宜当基准数据。原文：https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+        "updated_at": "2026-12-26T01:32:56.620790+00:00"
+      }
     },
     {
       "id": "url:https://openwall.com/lists/oss-security/2026/12/24/12",
@@ -2931,7 +2996,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "Horizon 2.0 把同一套 AI 摘要拆成按文体选择的处理规则：新闻写变化和争议，长篇工程复盘写问题、做法和取舍。技术博客可从开头、中段和结尾合计抽取最多24,000个字符；用户用 Markdown 和 JSON 调整规则、阈值和配额，不用改 Python，再把入选内容发布成双语日报。",
+        "why": "聚合站可以保留各平台原生榜单，只借这套方法改善精选：发布公告找新增内容，复盘找失败细节。",
+        "caveats": "模型给的0–10分是个人筛选标尺，不是各来源原生热度；抽样长文仍不等于核过全文。12月24日版本说明：https://github.com/Thysrael/Horizon/releases/tag/v2.0.0",
+        "updated_at": "2026-12-26T01:32:56.161660+00:00"
+      }
     },
     {
       "id": "gh:ccch1mneyyy/dsh-go",
@@ -3047,7 +3117,12 @@
           "domain": "github.com"
         }
       ],
-      "zh_summary": null
+      "zh_summary": {
+        "tldr": "阿里 Open Code Review 把代码评审拆开：程序负责选全改动文件、把相关文件分组并匹配适用规则，模型负责补上下文、判断是否有缺陷，另有模块校准行号。12月25日的 v1.15.2 新增 DeepSeek Harness 集成，并修复任务排队后未重新检查 token 预算等问题。",
+        "why": "值得对照纯提示词的评审流程：覆盖哪些文件可以程序保证，评论是否指出了真正的问题则要另测。",
+        "caveats": "官方 AACR-Bench v2.1 由资深工程师复核标注，但评分使用 Sonnet 5.5，不能当独立验证。项目：https://github.com/alibaba/open-code-review；版本说明：https://github.com/alibaba/open-code-review/releases/tag/v1.15.2",
+        "updated_at": "2026-12-26T01:32:56.417896+00:00"
+      }
     },
     {
       "id": "gh:mlflow/mlflow",
