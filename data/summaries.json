@@ -4321,6 +4321,796 @@
           }
         ]
       }
+    },
+    "arxiv:2612.41421": {
+      "tldr": "LeJEPA-WM 不直接拟合股票收益，而是预测下一15分钟市场状态的隐空间表征，再冻结预测器、用小网络决定仓位。作者以此前五年美股数据训练，逐年回测2015至2024年：流动性股票的平均年度15分钟净夏普指标为8.55，而冻结收益预测器为6.81、直接监督为7.43，且训练算力较低。",
+      "why": "有用的对照是让相同的预测器改学收益，而不只是拿两套架构比；这样能区分「先预测再决策」和「预测什么」的作用。",
+      "caveats": "12月24日预印本。十年是历史回测而非实盘；三种组合在2021年后增长均趋平，按十年日收益汇总的夏普并非世界模型最高。直接监督基线在最高预算仍明显改善。原文：https://arxiv.org/html/2612.41421v1",
+      "updated_at": "2026-12-26T01:32:27.093670+00:00",
+      "item": {
+        "id": "arxiv:2612.41421",
+        "title": "Learning to Trade Efficiently with Financial World Models",
+        "url": "https://arxiv.org/abs/2612.41421",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-24T18:52:48.000Z",
+        "summary": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily available supervision, the signal-to-noise ratio is exceptionally low. We derive an optimal compute ",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "4 票",
+            "published_at": "2026-12-24T18:52:48.000Z",
+            "title": "Learning to Trade Efficiently with Financial World Models"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.41421",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.41421",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.41450": {
+      "tldr": "模型权重不动，让代理看自己的做题记录，修改决定何时检查、重试和停止的 Pi 脚手架，再用改过的版本继续迭代。七个模型在四个领域共做100题。五轮后，50道未见题上的总分全部提高，但幅度从 GPT-5.5 的0.55个百分点到 Opus 5 的8.33个百分点不等；GPT-5.5 在科学训练题上进步，科学留出题反降8.33个百分点。",
+      "why": "Opus 给「提交后就停」加了一次逐项复查，发现程序把版本 v1.0.2 补成了 v1.0.2.0.0；另一模型要求验证预测是否有意义，实际只数行、查列名。",
+      "caveats": "12月24日预印本。主要实验每个模型与领域组合只进行一次五轮搜索，总分是这次搜索的点估计；不代表模型能力无限递增。原文：https://arxiv.org/html/2612.41450v1；讨论：https://huggingface.co/papers/2612.41450",
+      "updated_at": "2026-12-26T01:32:27.440257+00:00",
+      "item": {
+        "id": "arxiv:2612.41450",
+        "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+        "url": "https://arxiv.org/abs/2612.41450",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-24T18:59:37.000Z",
+        "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness change",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          },
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "6 票",
+            "published_at": "2026-12-24T18:59:37.000Z",
+            "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+          },
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "100 赞",
+            "published_at": "2026-12-24T00:00:00.000Z",
+            "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.41450",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.41450",
+            "domain": "www.alphaxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.41450",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/AgentExams/RSIBench",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.41291": {
+      "tldr": "用户改了需求，旧测试不能全扔，也不能全部照跑。3DGameAgentBench 用65款网页游戏、529条用户请求，逐版记录哪些要求继续有效、哪些应改预期。1,525个同时接受新旧测试的交付版本中，53个通过全部末轮测试，其中25个仍不符合早期有效要求。一个例子是菜单文字变清晰了，玩家没按回车，背景场景却已经开始动。",
+      "why": "它把「交付时不符合旧要求」和「改新功能时弄坏旧功能」分开测：后一句必须拿早一版作证。查验20个失败的配置与测试组合，回放没有确认一次先对后错。",
+      "caveats": "12月24日预印本。主榜含模型裁判和未决项估计，不是纯确定性测试。引入旧要求后前两名次序互换，但领先仅0.52分，按游戏重采样的95%区间跨零。原文：https://arxiv.org/html/2612.41291v1；讨论：https://huggingface.co/papers/2612.41291",
+      "updated_at": "2026-12-26T01:32:27.766568+00:00",
+      "item": {
+        "id": "arxiv:2612.41291",
+        "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+        "url": "https://arxiv.org/abs/2612.41291",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-24T00:00:00.000Z",
+        "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "95 赞",
+            "published_at": "2026-12-24T00:00:00.000Z",
+            "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.41291",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.41291",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/suyoumo/3DGameAgentBench",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.31967": {
+      "tldr": "多代理团队换了成员，原来的协作经验还在吗？这篇综述梳理210项代理架构与评测，把组织能否自行改角色、记忆和流程，与这些改动是否可核查分成两个维度。一个来自 Relic 的换员实验尤其直观：没有交接规则时，新成员行为合规率为25.4%；留下可读的文字规则升至34.6%，把规则接入运行流程则为41.2%。",
+      "why": "值得带走的不是「组织 AGI」这个名字，而是一个能复做的比较：同一条工程规则，放进文档让人读，与工作流执行时强制检查，是两种不同的干预。",
+      "caveats": "12月19日初稿、24日更新至v2。表格汇总不同论文已报告的数据，不是作者统一重跑210套系统；换员结果来自特定软件交付评测。原文：https://arxiv.org/html/2612.31967v2",
+      "updated_at": "2026-12-26T01:32:28.114121+00:00",
+      "item": {
+        "id": "arxiv:2612.31967",
+        "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+        "url": "https://arxiv.org/abs/2612.31967",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-24T00:00:00.000Z",
+        "summary": "General intelligence is reframed as a persistent, self-evolving organization of foundation-model agents that adapts roles, communication, shared memory, and safety rules, with evidence of gains over fixed pipelines and remaining challenges on complex tasks.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "77 赞",
+            "published_at": "2026-12-24T00:00:00.000Z",
+            "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.31967",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.31967",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/NoetixAI/awesome-org-agi",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.32186": {
+      "tldr": "混合语言模型为省显存删掉历史注意力缓存，却保留循环层状态，结果可能反复生成同一段话。ReSink 发现，截断边界的第一个词需要从零状态计算，后面的词却应继承旧状态。只把这一步拆开，无须重训或额外缓存槽；在 Qwen3.8-27B 清空前缀缓存的 LongBench 问答测试中，F1 从1.53升至31.33。",
+      "why": "只清短卷积状态得2.47，只清循环状态得2.20，两者在边界词上一起清才大幅恢复。论文还区分「不再重复」与「能答对问题」。",
+      "caveats": "12月19日预印本。低于0.7%的额外延迟和最长百万 token 的稳定表现来自论文指定模型、负载及测试，不意味着压缩后保留了所有被删历史的内容。原文：https://arxiv.org/html/2612.32186v1",
+      "updated_at": "2026-12-26T01:32:28.364030+00:00",
+      "item": {
+        "id": "arxiv:2612.32186",
+        "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+        "url": "https://arxiv.org/abs/2612.32186",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-19T00:00:00.000Z",
+        "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sin",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "71 赞",
+            "published_at": "2026-12-19T00:00:00.000Z",
+            "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.32186",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.32186",
+            "domain": "huggingface.co"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39353": {
+      "tldr": "Multivac-RSI 把「提出修改、运行、评分」与实验设备接口拆开，让同一代理既能改脚手架，也能改模型权重。两种方式未必殊途同归：在四道化学预测开发样例上，改脚手架使可行预测从1道增至4道，改权重仍是1道；在30道虚拟桌面开发题上则相反，改脚手架仍为零，训练适配器后做成3道。",
+      "why": "适合和 RSIBench 对读：前者的平台贡献是换实验对象时不必重搭循环，后者的评测贡献是把训练时涨分与未见题上是否涨分拆开。",
+      "caveats": "12月23日预印本。都是小规模开发集结果；化学例子统计预测可行比例，不等于四题全答对。两种修改的轮数与消耗也不一致，不能据此判定哪种优化通常更强。原文：https://arxiv.org/html/2612.39353v1",
+      "updated_at": "2026-12-26T01:32:28.540995+00:00",
+      "item": {
+        "id": "arxiv:2612.39353",
+        "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+        "url": "https://arxiv.org/abs/2612.39353",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-23T00:00:00.000Z",
+        "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting furth",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "47 赞",
+            "published_at": "2026-12-23T00:00:00.000Z",
+            "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.39353",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.39353",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/biuboomc/Multivac-RSI",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "url:https://ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released": {
+      "tldr": "Ruby 4.1.0 于12月25日发布，下一代即时编译器 ZJIT 已可用于生产，垃圾回收改为按 Ractor 独立运行，Windows 新增 YJIT 和官方二进制。官方在 Rails 基准中报告内存占用 96 MB、比4.0低16%；16个并行工作者的 JSON 示例中，Ractor 用时由8.27秒降至0.96秒。",
+      "why": "动态语言的编译器、对象布局与并行垃圾回收都在持续演进，性能提升不只靠 JIT。HN 的版本讨论有272分、143条评论。",
+      "caveats": "官方基准不代表所有应用；ZJIT 在16个最接近真实应用的基准中平均比 YJIT 慢约3%，应逐应用实测。原文：https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/；讨论：https://news.ycombinator.com/item?id=51045612",
+      "updated_at": "2026-12-26T01:32:28.660978+00:00",
+      "item": {
+        "id": "url:https://ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released",
+        "title": "Ruby 4.1.0 Released",
+        "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+        "domain": "ruby-lang.org",
+        "published_at": "2026-12-25T13:10:21+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-25T15:46:36.652515+00:00",
+            "signal": "127 分 · 21 评论",
+            "published_at": "2026-12-25T13:10:21+00:00",
+            "title": "Ruby 4.1.0 Released"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+            "domain": "www.ruby-lang.org"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51049178",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "lw:beLsNgEetWX6zfxGm": {
+      "tldr": "LessWrong 两位作者认为，全球前沿模型训练暂停的当前瓶颈不一定是验证技术本身，而是政治协议与现有手段的部署。他们用假设情境论证，可先用合规审查、内部运行记录、随机检查与举报制度提高秘密训练被发现的概率，再逐步研发更严格的隐私保护与算力验证方案。",
+      "why": "把立即可用的治理手段与长远技术研究区分开，避免把尚未完美的验证技术误当成所有政策行动的前置条件。",
+      "caveats": "这是政策论证而非实际验证试验，国家级规避行为、执法主体可信度和跨国协商仍是巨大难点；作者也自述并非验证领域研究者。原文：https://www.lesswrong.com/posts/beLsNgEetWX6zfxGm/better-verification-tech-is-not-the-current-bottleneck",
+      "updated_at": "2026-12-26T01:32:28.774128+00:00",
+      "item": {
+        "id": "lw:beLsNgEetWX6zfxGm",
+        "title": "Better verification tech is not the current bottleneck",
+        "url": "https://www.lesswrong.com/posts/beLsNgEetWX6zfxGm/better-verification-tech-is-not-the-current-bottleneck",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-24T12:27:49+00:00",
+        "summary": "\"[The] US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happening are very low, particularly the chances of keeping it in place for an extended period of time, but we should try.” – Dario Amodei I agree that we should try. I don’t think we are trying very much, and I doubt that the difficulty of ",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "",
+            "published_at": "2026-12-24T12:27:49+00:00",
+            "title": "Better verification tech is not the current bottleneck"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/beLsNgEetWX6zfxGm/better-verification-tech-is-not-the-current-bottleneck",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
+    },
+    "url:https://freenet.org/about/news/freenet-1-0": {
+      "tldr": "Freenet 运行一年后发布1.0：应用不必由开发者租服务器，用户节点共同提供带宽、存储和算力。群聊 River、论坛 Fora 和共享像素画布已在运行，发现目录 Atlas 收录逾180个条目。这次版本号最实在的含义是，后续更新承诺兼容已经部署的应用。",
+      "why": "它把网站由谁托管、谁承担扩容成本变成应用设计问题，已有可体验的作品。",
+      "caveats": "官方仍称网络有实验性；目录条目不是活跃用户数或大规模性能证明。发布说明：https://freenet.org/about/news/freenet-1-0/",
+      "updated_at": "2026-12-26T01:32:54.653486+00:00",
+      "item": {
+        "id": "url:https://freenet.org/about/news/freenet-1-0",
+        "title": "Freenet 1.0",
+        "url": "https://freenet.org/about/news/freenet-1-0/",
+        "domain": "freenet.org",
+        "published_at": "2026-12-25T18:01:56+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "347 分 · 108 评论",
+            "published_at": "2026-12-25T18:01:56+00:00",
+            "title": "Freenet 1.0"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://freenet.org/about/news/freenet-1-0/",
+            "domain": "freenet.org"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51052051",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2": {
+      "tldr": "Tim Morgan 把业余做了六年的 Ruby 提前编译器 Natalie 交给 Codex/GPT-6，用 Rust 重写原来的 C++ 实现。如今能加载 Bundler、Rack 等库，也能把程序编成独立二进制。同一台机器上，12线程数素数快过 CRuby+YJIT，但递归 Fibonacci 明显更慢。",
+      "why": "作者保留反例：12线程素数测试119对357毫秒，递归测试却是1,525对227毫秒；可对照编译课里的运行时开销。",
+      "caveats": "这是作者在5900X、CRuby 4.0.10上的微基准，不是整套应用测试，也没隔离模型相对人工重写的净贡献。原文：https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+      "updated_at": "2026-12-26T01:32:54.961506+00:00",
+      "item": {
+        "id": "url:https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2",
+        "title": "I Built a Ruby Compiler",
+        "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+        "domain": "mpov.timmorgan.org",
+        "published_at": "2026-12-25T20:05:39+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "41 分 · 30 评论",
+            "published_at": "2026-12-25T20:05:39+00:00",
+            "title": "I Built a Ruby Compiler"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+            "domain": "mpov.timmorgan.org"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51053272",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://docs.inference.coop": {
+      "tldr": "Inference Cooperative 让会员按能力缴费，共用聊天和 API 服务，并参与治理。它并非把会员电脑拼成一块 GPU，而是自营 LibreChat 和 LiteLLM 网关，把请求交给不同推理商；会员可选择侧重隐私隔离或可再生能源的线路。文档还分开列出网关、聊天记录与上游各自会留下什么。",
+      "why": "合作社管账户、额度和路由，并不等于自己运行所有模型。",
+      "caveats": "普通聊天记录会保存在聊天服务器；网关不落提示词日志，不代表上游一概不留数据。架构：https://docs.inference.coop/operations/infrastructure/",
+      "updated_at": "2026-12-26T01:32:55.299372+00:00",
+      "item": {
+        "id": "url:https://docs.inference.coop",
+        "title": "Inference Cooperative",
+        "url": "https://docs.inference.coop/",
+        "domain": "docs.inference.coop",
+        "published_at": "2026-12-25T15:49:54+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "208 分 · 83 评论",
+            "published_at": "2026-12-25T15:49:54+00:00",
+            "title": "Inference Cooperative"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://docs.inference.coop/",
+            "domain": "docs.inference.coop"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51050669",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://news.ycombinator.com/item?id=51053147": {
+      "tldr": "这次 Ask HN 绕开技术人的非虚构书单，问大家今年实际读了哪些小说。发帖人写到《双城记》《红与黑》，也坦白第三次没读下《尤利西斯》。回帖里既有《杀戮机器人日记》，也有人争论《Dungeon Crawler Carl》把游戏规则写进小说，究竟拖慢故事，还是让有声书格外过瘾。",
+      "why": "适合按阅读口味找下一本：相反意见和弃读理由有时比一长串书名更有用。",
+      "caveats": "这是读者自荐，不是统计排行榜；热评指讨论多，不代表多数人读过或喜欢。原帖：https://news.ycombinator.com/item?id=51053147",
+      "updated_at": "2026-12-26T01:32:55.630630+00:00",
+      "item": {
+        "id": "url:https://news.ycombinator.com/item?id=51053147",
+        "title": "Ask HN: What fiction books have you been reading in 2026?",
+        "url": "https://news.ycombinator.com/item?id=51053147",
+        "domain": "news.ycombinator.com",
+        "published_at": "2026-12-25T19:53:20+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "19 分 · 36 评论",
+            "published_at": "2026-12-25T19:53:20+00:00",
+            "title": "Ask HN: What fiction books have you been reading in 2026?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://news.ycombinator.com/item?id=51053147",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss": {
+      "tldr": "12月24日，国际空间站两名宇航员出舱6小时20分钟，准备更换一条外部冷却回路的故障氨泵。他们拆开四个流体快接中的两个、断开五个电接头中的三个；因一处夹具卡住，地面团队让他们先做其余准备，把照片带回研究。此次完成的是维修第一步，泵还没换好。",
+      "why": "同一个「太空行走维修」标题，任务结束与冷却回路恢复是两件事，NASA 的任务记录能区分。",
+      "caveats": "另一条冷却回路仍正常，不能写成全站冷却失效；下一次出舱仍需依 NASA 更新。NASA 出舱记录：https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "updated_at": "2026-12-26T01:32:55.854750+00:00",
+      "item": {
+        "id": "url:https://washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss",
+        "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
+        "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
+        "domain": "washingtonpost.com",
+        "published_at": "2026-12-25T18:32:19+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "36 分 · 0 评论",
+            "published_at": "2026-12-25T18:32:19+00:00",
+            "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
+            "domain": "www.washingtonpost.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51052363",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "gh:thysrael/horizon": {
+      "tldr": "Horizon 2.0 把同一套 AI 摘要拆成按文体选择的处理规则：新闻写变化和争议，长篇工程复盘写问题、做法和取舍。技术博客可从开头、中段和结尾合计抽取最多24,000个字符；用户用 Markdown 和 JSON 调整规则、阈值和配额，不用改 Python，再把入选内容发布成双语日报。",
+      "why": "聚合站可以保留各平台原生榜单，只借这套方法改善精选：发布公告找新增内容，复盘找失败细节。",
+      "caveats": "模型给的0–10分是个人筛选标尺，不是各来源原生热度；抽样长文仍不等于核过全文。12月24日版本说明：https://github.com/Thysrael/Horizon/releases/tag/v2.0.0",
+      "updated_at": "2026-12-26T01:32:56.161660+00:00",
+      "item": {
+        "id": "gh:thysrael/horizon",
+        "title": "Thysrael/Horizon",
+        "url": "https://github.com/Thysrael/Horizon",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "今日 +1,026 ★",
+            "published_at": "",
+            "title": "Thysrael/Horizon"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/Thysrael/Horizon",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "gh:alibaba/open-code-review": {
+      "tldr": "阿里 Open Code Review 把代码评审拆开：程序负责选全改动文件、把相关文件分组并匹配适用规则，模型负责补上下文、判断是否有缺陷，另有模块校准行号。12月25日的 v1.15.2 新增 DeepSeek Harness 集成，并修复任务排队后未重新检查 token 预算等问题。",
+      "why": "值得对照纯提示词的评审流程：覆盖哪些文件可以程序保证，评论是否指出了真正的问题则要另测。",
+      "caveats": "官方 AACR-Bench v2.1 由资深工程师复核标注，但评分使用 Sonnet 5.5，不能当独立验证。项目：https://github.com/alibaba/open-code-review；版本说明：https://github.com/alibaba/open-code-review/releases/tag/v1.15.2",
+      "updated_at": "2026-12-26T01:32:56.417896+00:00",
+      "item": {
+        "id": "gh:alibaba/open-code-review",
+        "title": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "今日 +455 ★",
+            "published_at": "",
+            "title": "alibaba/open-code-review"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/alibaba/open-code-review",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "url:https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a": {
+      "tldr": "Josh Warwick 借「穴居开发者」的口吻写了一篇非官方续篇：模型几秒能写出初稿，剩下的边界条件却可能比重写更费时。他举的例子是一条小表上正确、千万行时出问题的查询。建议让模型帮写重复测试、解释旧代码，但人要能判断答案，还要检查测试究竟验了什么。",
+      "why": "评估 AI 编程不能只掐生成那几秒，还要把理解、审查和返工的时间算进去。",
+      "caveats": "原文发表于2025年8月14日，是个人随笔回流，不是对当前模型的对照实验；文中百分比不宜当基准数据。原文：https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+      "updated_at": "2026-12-26T01:32:56.620790+00:00",
+      "item": {
+        "id": "url:https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+        "title": "The Grug Brained AI-Developer: An LLM appendix",
+        "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+        "domain": "blog.remote-mcp.com",
+        "published_at": "2026-12-25T09:10:08.055-06:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-25T21:21:05.165718+00:00",
+            "signal": "23 分 · 8 评论",
+            "published_at": "2026-12-25T09:10:08.055-06:00",
+            "title": "The Grug Brained AI-Developer: An LLM appendix"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+            "domain": "blog.remote-mcp.com"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/uxh33q/grug_brained_ai_developer_llm_appendix",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
     }
   }
 }
