@@ -5111,6 +5111,672 @@
           }
         ]
       }
+    },
+    "arxiv:2612.41432": {
+      "tldr": "语言模型不替每个迷宫找路，而是写一段程序，把广度优先搜索的步骤编码成 Transformer 的权重。网络用同一组权重反复更新状态，19,936 个参数就在 1,000 个未见过的 30×30 迷宫上全部答对。同架构从随机权重用梯度训练，在作者的设置中得分为零。",
+      "why": "把模型解题和模型构造一个能重复解题的小网络分开了，后者可以用未见输入验证。",
+      "caveats": "这是已知算法、按任务专门构造的权重，不是通用推理模型；另一种经训练的架构同项可达99.8%，不能泛化为梯度训练无效。",
+      "updated_at": "2026-12-27T01:31:15.585359+00:00",
+      "item": {
+        "id": "arxiv:2612.41432",
+        "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+        "url": "https://arxiv.org/abs/2612.41432",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-25T00:00:00.000Z",
+        "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradie",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "77 票",
+            "published_at": "2026-12-25T00:00:00.000Z",
+            "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.41432",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.41432",
+            "domain": "www.alphaxiv.org"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/mbzuai-oryx/LoopedWSP",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.41057": {
+      "tldr": "异步强化学习中，负责采样的模型往往比正在训练的模型慢几步，还可能使用更低的推理精度。NPO 不再逐条计算新旧策略的概率比，而以缓慢更新的参考策略约束训练方向。在 Countdown 算术任务上，最高单次作答成功率从最强对照的 68.16% 提高到 83.98%。",
+      "why": "采样行为并非完全来自正在更新的模型，训练系统与算法存在实际耦合。",
+      "caveats": "主实验主要使用一个35B模型，每个配置只跑一次；最高值与最后一步不同，不能当成已验证的通用替代方案。",
+      "updated_at": "2026-12-27T01:31:15.783924+00:00",
+      "item": {
+        "id": "arxiv:2612.41057",
+        "title": "Nesterov Policy Optimization",
+        "url": "https://arxiv.org/abs/2612.41057",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-24T14:32:00.000Z",
+        "summary": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In thi",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "18 票",
+            "published_at": "2026-12-24T14:32:00.000Z",
+            "title": "Nesterov Policy Optimization"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.41057",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.41057",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.35524": {
+      "tldr": "Omni-Agent 不重新训练模型，而是改变它检查文件的方式：先核对文件实际存了什么，再用专门工具分步测量；若几次独立判断互相冲突，就重新取证，而不是简单投票。作者在覆盖71种模态的150道留出题上测试了10个底座，相比只给工具，最终答题成绩平均高8.8个百分点。",
+      "why": "工具能打开音视频，不等于模型知道该看哪一帧、听哪段；可独立评估感知层的作用。",
+      "caveats": "126是系统支持的模态数，不是实际测试数。这是工具调用框架，不是原生全双工模型；它也会用更多测量和推理。",
+      "updated_at": "2026-12-27T01:31:15.956515+00:00",
+      "item": {
+        "id": "arxiv:2612.35524",
+        "title": "Omni-Agent: Harnessing Agents for Any Modality",
+        "url": "https://arxiv.org/abs/2612.35524",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-21T00:00:00.000Z",
+        "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM percei",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "65 赞",
+            "published_at": "2026-12-21T00:00:00.000Z",
+            "title": "Omni-Agent: Harnessing Agents for Any Modality"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.35524",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.35524",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/Omni-Verses/Omni-Agent",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39768": {
+      "tldr": "MimicNow 让世界模型先预测人形机器人最容易在哪些动作上摔倒，再把这些片段交回模拟器重点练。作者报告在一张RTX 5090上约15分钟训成动作跟踪策略，十次训练的结果分别在BONES-SEED的129,514段动作上通过模拟测试；另选若干动作在 Unitree G1 上演示。",
+      "why": "世界模型不替代模拟器当裁判，而是替它挑下一批最值得练的样本。",
+      "caveats": "全覆盖针对这个动作库的模拟评估，不是十几万段全上真机，也不证明对任意新动作都能成功。",
+      "updated_at": "2026-12-27T01:31:16.129747+00:00",
+      "item": {
+        "id": "arxiv:2612.39768",
+        "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+        "url": "https://arxiv.org/abs/2612.39768",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-23T18:59:52.000Z",
+        "summary": "We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures. While recent trackers cover most motions, full coverage remains costly: SuperMimic requires 19.6 GPU-hours for zero failures, whereas existing methods trained for 15 minutes still fail on 18 to 496 clips on average. Closing these remaining fa",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-26T14:56:10.765133+00:00",
+            "signal": "19 票",
+            "published_at": "2026-12-23T18:59:52.000Z",
+            "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.39768",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.39768",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "lw:iq55dAWX7m2EYP6SZ": {
+      "tldr": "作者研究 Qwen3-32B 在短程序中识别缓冲区越界时，内部是否已有能辨认的信号。作者发现，生成的测试样本中安全行为表现改善较大，但在公开测试集的变体中增幅很小，落在随机对照波动范围内。结果提示内部可识别信号和实际可靠行为不是一回事。",
+      "why": "能读出模型知道某件事，不等于能让它在新题里更可靠地使用这份知识。",
+      "caveats": "独立作者、单模型、小规模短程序，部分材料由模型协助生成；不是安全能力全面提升的证据。",
+      "updated_at": "2026-12-27T01:31:16.374577+00:00",
+      "item": {
+        "id": "lw:iq55dAWX7m2EYP6SZ",
+        "title": "Is buffer overflow detection already clean in Qwen3-32B?",
+        "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-26T21:18:28+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "91 分 · 19 评论",
+            "published_at": "2026-12-26T21:18:28+00:00",
+            "title": "Is buffer overflow detection already clean in Qwen3-32B?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
+            "domain": "www.lesswrong.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51066798",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "lw:WdLXWnPEPEzbs4Cfa": {
+      "tldr": "【简介】David Gross 把新版 Claude 宪法当作讨论品格的文本来读：哪些美德被明确提倡，哪些只有在特定条件下才值得鼓励，又有哪些没有被点名？例如愿意坦诚说明自己的看法，与凡事都直截了当，未必要求助手作出同样答复。",
+      "why": "区分规范的表述、训练目标与模型最终实际行为。",
+      "caveats": "依据作者RSS摘要及Anthropic公告，原帖正文未能完整访问；个人文本解读，不是Anthropic实验。",
+      "updated_at": "2026-12-27T01:31:16.602739+00:00",
+      "item": {
+        "id": "lw:WdLXWnPEPEzbs4Cfa",
+        "title": "The virtues in Claude’s new Constitution",
+        "url": "https://www.lesswrong.com/posts/WdLXWnPEPEzbs4Cfa/the-virtues-in-claude-s-new-constitution",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-26T22:35:01+00:00",
+        "summary": "Claude’s Constitution is Anthropic’s description of the character, values, and behavior it wants its Claude models to internalize . This Constitution describes the target that model training aims at. It is also training material: after a model’s initial training, it is trained further on Claude-written documents about the Constitution, and on example conversations that model the sort of desirable character that the C",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "",
+            "published_at": "2026-12-26T22:35:01+00:00",
+            "title": "The virtues in Claude’s new Constitution"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/WdLXWnPEPEzbs4Cfa/the-virtues-in-claude-s-new-constitution",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
+    },
+    "url:https://epoch.ai/data-insights/laptop-open-models-eci-gap": {
+      "tldr": "Epoch AI 比较 2024 年以来不到 400 亿参数的开放权重模型与同期前沿模型，按综合能力指数 ECI 估算，小模型平均晚 11.2 个月达到同等分数。分开看，代码和技术推理约慢 5–7 个月，不联网的事实问答则慢 28.5 个月；团队也在 48GB MacBook Pro 上实际跑了一项代码任务。",
+      "why": "比「本地模型等于去年旗舰」更有用的是分任务看：哪些能力可以较快带到端侧，哪些依然依赖更大模型。",
+      "caveats": "11.2 个月是跨时期趋势均值，不是每项能力的承诺。HN 有使用者指出相近的综合分掩盖了工具调用稳定性、长上下文等差异。",
+      "updated_at": "2026-12-27T01:31:23.840705+00:00",
+      "item": {
+        "id": "url:https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+        "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+        "domain": "epoch.ai",
+        "published_at": "2026-12-26T16:19:19+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "695 分 · 296 评论",
+            "published_at": "2026-12-26T16:19:19+00:00",
+            "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+            "domain": "epoch.ai"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51062875",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://ukpirateradio.co.uk": {
+      "tldr": "这是英国民间电台史料档案，站方称收录约 1,400 家台，从早期海上广播到城市楼顶电台均可按名称、地点、DJ 或年代查找。站点还邀老听众用播音员报时、广告里的本地演出等线索，给当年只写了大致日期的录音带补上出处。",
+      "why": "录音不只是可播放的文件，日期、频率、地点和听众记忆也成了可以交叉核对的历史索引。",
+      "caveats": "已核实档案首页和栏目；收录量为站方口径，未抽查全部录音的来源或授权。",
+      "updated_at": "2026-12-27T01:31:24.083229+00:00",
+      "item": {
+        "id": "url:https://ukpirateradio.co.uk",
+        "title": "UK Pirate Radio – Archive of British pirate radio stations",
+        "url": "https://ukpirateradio.co.uk/",
+        "domain": "ukpirateradio.co.uk",
+        "published_at": "2026-12-26T20:44:20+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "104 分 · 25 评论",
+            "published_at": "2026-12-26T20:44:20+00:00",
+            "title": "UK Pirate Radio – Archive of British pirate radio stations"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://ukpirateradio.co.uk/",
+            "domain": "ukpirateradio.co.uk"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51066416",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial": {
+      "tldr": "密歇根大学医学团队与 SRI 报告口服螯合剂 HOPO 14-1 的首个人体一期试验：42 名健康成人接受一次给药并随访 14 天，没有观察到严重不良事件或限制剂量的毒性；较高剂量下多见腹泻、呕吐。试验测的是人体耐受性以及药物如何吸收和排出，并未测试受污染患者的疗效。",
+      "why": "目前针对某些体内放射性污染的疗法需要专业人员注射或雾化；能否开发成口服方案是值得继续验证的问题。",
+      "caveats": "单中心、非随机、健康成人单剂量试验，不能推出长期安全、临床清除效果或已获批准。",
+      "updated_at": "2026-12-27T01:31:24.277079+00:00",
+      "item": {
+        "id": "url:https://michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
+        "title": "Pill designed to remove radioactive metals well tolerated in first human trial",
+        "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
+        "domain": "michiganmedicine.org",
+        "published_at": "2026-12-26T00:31:37+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "226 分 · 52 评论",
+            "published_at": "2026-12-26T00:31:37+00:00",
+            "title": "Pill designed to remove radioactive metals well tolerated in first human trial"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
+            "domain": "www.michiganmedicine.org"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51055663",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://news.ycombinator.com/item?id=51061881": {
+      "tldr": "HN 发帖者提出一个矛盾：代码代理让小社区的成员都能造自己的工具，原本愿意试用和维护别人项目的人，却也忙着做自己的版本。他建议把一部分开发精力投向共同需求。评论区有人把今天比作早期录音机时代的尝鲜，也有人反驳：能解决自己过去根本不会动手处理的问题，已经是价值。",
+      "why": "这把「生成代码的成本下降」和「找到用户、组织协作的成本下降」分开，适合判断新工具到底该看发布量还是持续使用。",
+      "caveats": "这是社区观察和观点争论，没有安装量、留存或市场供需数据；热度反映共鸣与分歧，不能证明无人使用。",
+      "updated_at": "2026-12-27T01:31:24.399719+00:00",
+      "item": {
+        "id": "url:https://news.ycombinator.com/item?id=51061881",
+        "title": "Tell HN: Everyone is building something and no one is using anything",
+        "url": "https://news.ycombinator.com/item?id=51061881",
+        "domain": "news.ycombinator.com",
+        "published_at": "2026-12-26T15:10:46+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "1172 分 · 859 评论",
+            "published_at": "2026-12-26T15:10:46+00:00",
+            "title": "Tell HN: Everyone is building something and no one is using anything"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://news.ycombinator.com/item?id=51061881",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://alexwlchan.net/2026/static-git": {
+      "tldr": "作者把个人公开 Git 仓库做成静态网页：发布时预先生成 README、文件树、提交历史和文件页面，服务器只需分发静态文件，不用运行仓库浏览服务或加载前端 JavaScript。读者仍可克隆完整历史或下载最新快照；作者则用脚本跑发布流程，外部贡献走邮件。",
+      "why": "展示了哪些 Git 托管体验可以在发布时生成，而不是每次浏览都启动一套托管平台。",
+      "caveats": "作者明确以展示个人项目为目标，少有外部贡献；不等于能代替多人协作中的 PR、评审和权限管理。",
+      "updated_at": "2026-12-27T01:31:24.542404+00:00",
+      "item": {
+        "id": "url:https://alexwlchan.net/2026/static-git",
+        "title": "Publishing Git repos with a static site generator",
+        "url": "https://alexwlchan.net/2026/static-git/",
+        "domain": "alexwlchan.net",
+        "published_at": "2026-12-26T07:41:39.316-06:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "50 分 · 9 评论",
+            "published_at": "2026-12-26T07:41:39.316-06:00",
+            "title": "Publishing Git repos with a static site generator"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://alexwlchan.net/2026/static-git/",
+            "domain": "alexwlchan.net"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/12fja2/publishing_git_repos_with_static_site",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "url:https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic": {
+      "tldr": "作者发现，先按原数值排序再显示其立方根，列表偶尔看上去排错了。他将现象缩成一对非常接近的双精度数：在所测 glibc 实现中，较大输入的立方根计算值反而更小。文中对照库手册指出，单次浮点近似误差很小，不等于函数在所有相邻输入上都能保持顺序。",
+      "why": "这是数值库契约与数学直觉不一致的实物例子：若程序依赖排序性质，只测每一点的数值误差可能不够。",
+      "caveats": "核读的是带作者原文的转载（原站网页工具不可达）；特定实现的反例，不代表所有版本、精度和数学库都如此。",
+      "updated_at": "2026-12-27T01:31:24.685773+00:00",
+      "item": {
+        "id": "url:https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic",
+        "title": "Glibc cbrt is not monotonic",
+        "url": "https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic",
+        "domain": "nick-black.com",
+        "published_at": "2026-12-26T09:02:29.873-06:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "25 分 · 8 评论",
+            "published_at": "2026-12-26T09:02:29.873-06:00",
+            "title": "Glibc cbrt is not monotonic"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic",
+            "domain": "nick-black.com"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/h30ad1/glibc_cbrt_is_not_monotonic",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "gh:0x0funky/agent-sprite-forge": {
+      "tldr": "Agent Sprite Forge 把生成式图像和视频接进 2D 游戏素材流水线：先确认一张角色母图，再为走路、跑步等动作分别生成短片。脚本检查脚位、体型和配色是否漂移，去背景、对齐帧、挑选循环后，导出 PNG 图集、动画时长与引擎文件，而不只是交一张看起来像游戏的示意图。",
+      "why": "将生成媒体变成游戏资产的工作通常在生成之后：统一锚点、计时、透明通道和导出格式，才能真正接进引擎。",
+      "caveats": "示例与质量数字来自项目自测；外部生成服务受费用和能力限制，README 明确区分格式解析验证与在编辑器里实际导入。",
+      "updated_at": "2026-12-27T01:31:24.806344+00:00",
+      "item": {
+        "id": "gh:0x0funky/agent-sprite-forge",
+        "title": "0x0funky/agent-sprite-forge",
+        "url": "https://github.com/0x0funky/agent-sprite-forge",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2026-12-26T23:43:03.136485+00:00",
+            "signal": "今日 +519 ★",
+            "published_at": "",
+            "title": "0x0funky/agent-sprite-forge"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/0x0funky/agent-sprite-forge",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "url:https://namios.dev": {
+      "tldr": "nami 是用 Rust 写的声明式包管理器，在 Linux 和 macOS 上用同一份配置记录软件、开发工具、环境变量及服务。它可以取用 nixpkgs 的预编译包，也连接 Homebrew 等来源，不需要安装 Nix；每次修改留下一个版本，回滚时切换链接并恢复相应的配置与锁文件。",
+      "why": "HN 的争论很具体：难用的究竟是 Nix 语言，还是整个包生态和模块语义？统一配置入口和完整复现构建是两个不同承诺。",
+      "caveats": "官网标为 alpha；官方演示并非与 Nix 的系统性速度对比，也不能据此推断跨来源包都能可复现地重建。",
+      "updated_at": "2026-12-27T01:31:24.968349+00:00",
+      "item": {
+        "id": "url:https://namios.dev",
+        "title": "Simpler, Faster, Alternative to Nix",
+        "url": "https://namios.dev/#",
+        "domain": "namios.dev",
+        "published_at": "2026-12-26T13:08:10+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-26T14:56:10.765133+00:00",
+            "signal": "108 分 · 50 评论",
+            "published_at": "2026-12-26T13:08:10+00:00",
+            "title": "Simpler, Faster, Alternative to Nix"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://namios.dev/#",
+            "domain": "namios.dev"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51060641",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
     }
   }
 }
