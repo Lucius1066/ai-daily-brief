@@ -8,7 +8,7 @@
     "url": "https://huggingface.co/papers",
     "order": "Daily Papers 当日原生热榜"
   },
-  "generated_at": "2026-12-27T15:23:57.229797+00:00",
+  "generated_at": "2026-12-27T20:42:22.880058+00:00",
   "items": [
     {
       "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
@@ -17,12 +17,12 @@
       "published_at": "2026-12-24T00:00:00.000Z",
       "summary": "General intelligence is reframed as a persistent, self-evolving organization of foundation-model agents that adapts roles, communication, shared memory, and safety rules, with evidence of gains over fixed pipelines and remaining challenges on complex tasks.",
       "discussion_url": "https://huggingface.co/papers/2612.31967",
-      "signal": "59 赞",
+      "signal": "61 赞",
       "github_url": "https://github.com/NoetixAI/awesome-org-agi",
       "source_date": "2026-12-25",
       "id": "arxiv:2612.31967",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -33,12 +33,12 @@
       "published_at": "2026-12-24T00:00:00.000Z",
       "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved",
       "discussion_url": "https://huggingface.co/papers/2612.41291",
-      "signal": "227 赞",
+      "signal": "229 赞",
       "github_url": "https://github.com/suyoumo/3DGameAgentBench",
       "source_date": "2026-12-25",
       "id": "arxiv:2612.41291",
       "first_collected_at": "2026-12-25T15:46:36.652515+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -65,12 +65,12 @@
       "published_at": "2026-12-24T00:00:00.000Z",
       "summary": "A benchmark tests whether language-model agents can recursively revise their own harnesses and whether those improvements generalize to held-out tasks, revealing model-dependent and uneven transfer.",
       "discussion_url": "https://huggingface.co/papers/2612.41450",
-      "signal": "185 赞",
+      "signal": "186 赞",
       "github_url": "https://github.com/AgentExams/RSIBench",
       "source_date": "2026-12-25",
       "id": "arxiv:2612.41450",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -623,7 +623,7 @@
       "source_date": "2026-12-25",
       "id": "arxiv:2612.35524",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -729,7 +729,7 @@
       "source_date": "2026-12-25",
       "id": "arxiv:2612.32186",
       "first_collected_at": "2026-12-25T06:12:30.169725+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     }

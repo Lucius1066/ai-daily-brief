@@ -8,7 +8,7 @@
     "url": "https://github.com/trending?since=daily",
     "order": "Daily Trending"
   },
-  "generated_at": "2026-12-27T15:23:57.229797+00:00",
+  "generated_at": "2026-12-27T20:42:22.880058+00:00",
   "items": [
     {
       "title": "Panniantong/Agent-Reach",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "gh:panniantong/agent-reach",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -36,7 +36,7 @@
       "github_url": "",
       "id": "gh:sergebulaev/linkedin-skills",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -51,7 +51,7 @@
       "github_url": "",
       "id": "gh:0x0funky/agent-sprite-forge",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -66,7 +66,7 @@
       "github_url": "",
       "id": "gh:google/or-tools",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -96,7 +96,7 @@
       "github_url": "",
       "id": "gh:thysrael/horizon",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },

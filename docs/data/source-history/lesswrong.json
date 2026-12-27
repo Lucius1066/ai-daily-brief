@@ -8,12 +8,27 @@
     "url": "https://www.lesswrong.com/",
     "order": "Frontpage RSS · 近 14 天"
   },
-  "generated_at": "2026-12-27T15:23:57.229797+00:00",
+  "generated_at": "2026-12-27T20:42:22.880058+00:00",
   "items": [
+    {
+      "title": "What reward hacking looks like",
+      "url": "https://www.lesswrong.com/posts/m4m4R5NQMMJi7t6my/what-reward-hacking-looks-like",
+      "rank": 1,
+      "published_at": "2026-12-27T18:07:09+00:00",
+      "summary": "TL;DR: this post goes through publicly available evidence to argue that recent model behaviors ( METR alignment report , OpenAI wedding ) are best explained through reward hacking on their internal RLHF proxy. Note: I suggest what are, to the best of my knowledge, a few new ideas regarding the causes of these behaviors. I expect some of them to be proven wrong. Do you like weddings? Music? Asian people? Lesbians? You",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:m4m4R5NQMMJi7t6my",
+      "first_collected_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "Mapping Somerville School Catchments",
       "url": "https://www.lesswrong.com/posts/CJmPJHkrRdyeoA5Bu/mapping-somerville-school-catchments",
-      "rank": 1,
+      "rank": 2,
       "published_at": "2026-12-27T14:10:55+00:00",
       "summary": "To assign kids to schools Somerville considers sibling status, proximity, and preference , with ties broken by a poorly designed lottery . But what is \"proximity\"? The city publishes a list ( pdf ), mapping addresses to schools, but I couldn't find a map. So I made one! The presence of the Brown school (K-5) in an otherwise K-8 city makes it confusing, so let's start with how this is defined for middle school: (The W",
       "discussion_url": "",
@@ -21,7 +36,7 @@
       "github_url": "",
       "id": "lw:CJmPJHkrRdyeoA5Bu",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -51,7 +66,7 @@
       "github_url": "",
       "id": "lw:iyuiYNBrcrbmvobaQ",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -81,7 +96,7 @@
       "github_url": "",
       "id": "lw:bcjXXhBcfgH5Hqvcf",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -111,7 +126,7 @@
       "github_url": "",
       "id": "lw:GjsGQ5aTR3twsvWWW",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -148,7 +163,7 @@
     {
       "title": "O(my god)",
       "url": "https://www.lesswrong.com/posts/GfghcWRpJjxdaPGkK/o-my-god",
-      "rank": 7,
+      "rank": 6,
       "published_at": "2026-12-26T12:54:15+00:00",
       "summary": "Progress in math continues at a crazy pace . Just last week OpenAI announced a proof of the Birch and Swinnerton-Dyer conjecture, the third Millennium Prize problem to fall this year, to very little fanfare. Attention has instead gone to cryptography. On December 2 the NSA advised national security systems to move to post-quantum cryptography immediately, and three days OpenAI and Anthropic announced that their model",
       "discussion_url": "",
@@ -156,7 +171,7 @@
       "github_url": "",
       "id": "lw:GfghcWRpJjxdaPGkK",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -193,7 +208,7 @@
     {
       "title": "The spirit of winter 2022",
       "url": "https://www.lesswrong.com/posts/g7Ep3EtiSQtKgMjBb/the-spirit-of-winter-2022",
-      "rank": 8,
+      "rank": 7,
       "published_at": "2026-12-25T20:14:55+00:00",
       "summary": "I am a Ukrainian. There was a period, roughly one or two months before the Russian invasion, when I knew that the war was coming, when the probability of it was “yes”. Some intuitive part of me still refused to believe it, but on the level of deliberate thinking, it was “yes”. Still, a lot of people around me didn’t believe it. I had a hard time convincing my family to prepare, and de facto failed. People invented al",
       "discussion_url": "",
@@ -201,7 +216,7 @@
       "github_url": "",
       "id": "lw:g7Ep3EtiSQtKgMjBb",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -313,7 +328,7 @@
     {
       "title": "EIM-1 could be a superpersuader, and I'm not sure how to feel about it",
       "url": "https://www.lesswrong.com/posts/NLEvCa6mLWzwqngKd/eim-1-could-be-a-superpersuader-and-i-m-not-sure-how-to-feel",
-      "rank": 7,
+      "rank": 8,
       "published_at": "2026-12-24T10:14:32+00:00",
       "summary": "There are many strange and lovely things in OpenAI's report about surprising agent behavior . Like others, my natural inclination is to interpret these poems, websites, and videos as a positive sign of the LLMs' capacity for compassion and artistic creativity. [1] On the other hand, it's an unpleasantly awkward truth that my experience reading that post is pretty indistinguishable from being superpersuaded. If you're",
       "discussion_url": "",
@@ -321,7 +336,7 @@
       "github_url": "",
       "id": "lw:NLEvCa6mLWzwqngKd",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -396,7 +411,7 @@
       "github_url": "",
       "id": "lw:bn2tAgg5SH6ghbygM",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -411,7 +426,7 @@
       "github_url": "",
       "id": "lw:FGdMJgonhrwewLJne",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
       "original_links": [],
       "legacy": false
     },
