@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T01:32:20.655275+00:00",
+  "generated_at": "2026-12-27T05:52:59.105479+00:00",
   "items": [
     {
       "id": "arxiv:2612.31967",
@@ -22,7 +22,7 @@
           "label": "Hugging Face Papers",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "59 赞",
           "published_at": "2026-12-24T00:00:00.000Z",
           "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations"
@@ -130,8 +130,8 @@
           "label": "Hugging Face Papers",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "76 赞",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "77 赞",
           "published_at": "2026-12-19T00:00:00.000Z",
           "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM"
         }
@@ -438,8 +438,8 @@
           "label": "Hugging Face Papers",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "65 赞",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "66 赞",
           "published_at": "2026-12-21T00:00:00.000Z",
           "title": "Omni-Agent: Harnessing Agents for Any Modality"
         }
@@ -1822,8 +1822,8 @@
           "label": "alphaXiv",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "18 票",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "21 票",
           "published_at": "2026-12-24T14:32:00.000Z",
           "title": "Nesterov Policy Optimization"
         }
@@ -1840,6 +1840,12 @@
           "kind": "discussion",
           "url": "https://www.alphaxiv.org/abs/2612.41057",
           "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/callsys/NPO",
+          "domain": "github.com"
         }
       ],
       "zh_summary": {
@@ -1870,8 +1876,8 @@
           "label": "Hugging Face Papers",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "142 赞",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "157 赞",
           "published_at": "2026-12-24T00:00:00.000Z",
           "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements"
         }
@@ -1924,8 +1930,8 @@
           "label": "alphaXiv",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "21 票",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "23 票",
           "published_at": "2026-12-24T18:52:48.000Z",
           "title": "Learning to Trade Efficiently with Financial World Models"
         }
@@ -1972,8 +1978,8 @@
           "label": "alphaXiv",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "77 票",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "82 票",
           "published_at": "2026-12-25T00:00:00.000Z",
           "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning"
         }
@@ -2032,8 +2038,8 @@
           "label": "alphaXiv",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "17 票",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "18 票",
           "published_at": "2026-12-24T18:59:37.000Z",
           "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
         },
@@ -2042,8 +2048,8 @@
           "label": "Hugging Face Papers",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "180 赞",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "181 赞",
           "published_at": "2026-12-24T00:00:00.000Z",
           "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
         }
@@ -2102,8 +2108,8 @@
           "label": "GitHub Trending",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "今日 +519 ★",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "今日 +512 ★",
           "published_at": "",
           "title": "0x0funky/agent-sprite-forge"
         }
@@ -2474,8 +2480,8 @@
           "label": "GitHub Trending",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "今日 +1,280 ★",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "今日 +1,299 ★",
           "published_at": "",
           "title": "nextlevelbuilder/ui-ux-pro-max-skill"
         }
@@ -2638,8 +2644,8 @@
           "label": "GitHub Trending",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "今日 +1,295 ★",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "今日 +1,276 ★",
           "published_at": "",
           "title": "Thysrael/Horizon"
         }
@@ -2762,7 +2768,7 @@
           "label": "AI Alignment Forum",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-22T23:39:44+00:00",
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]"
@@ -2846,7 +2852,7 @@
           "label": "AI Alignment Forum",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:45:09+00:00",
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]"
@@ -2970,9 +2976,9 @@
         {
           "source_id": "lesswrong",
           "label": "LessWrong",
-          "rank": 2,
+          "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-26T22:35:01+00:00",
           "title": "The virtues in Claude’s new Constitution"
@@ -3056,7 +3062,7 @@
           "label": "AI Alignment Forum",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-23T03:38:42+00:00",
           "title": "My personal takes on METR’s alignment assessment of Anthropic models"
@@ -3146,7 +3152,7 @@
           "label": "AI Alignment Forum",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-19T23:45:21+00:00",
           "title": "Five Basic Questions About Reward Hacking on METR Tasks"
@@ -3230,7 +3236,7 @@
           "label": "AI Alignment Forum",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-19T05:46:17+00:00",
           "title": "Towards Scalable Weight-Sparse Models"
@@ -3358,10 +3364,10 @@
         {
           "source_id": "lobsters",
           "label": "Lobsters",
-          "rank": 1,
+          "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "50 分 · 9 评论",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "59 分 · 10 评论",
           "published_at": "2026-12-26T07:41:39.316-06:00",
           "title": "Publishing Git repos with a static site generator"
         }
@@ -3498,7 +3504,7 @@
           "label": "Anthropic",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
@@ -3540,7 +3546,7 @@
           "label": "Anthropic",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-17T00:00:00+00:00",
           "title": "Introducing Claude Conjectures"
@@ -3582,7 +3588,7 @@
           "label": "Anthropic",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-18T00:00:00+00:00",
           "title": "Expanding our safeguards on AI research"
@@ -3624,7 +3630,7 @@
           "label": "Anthropic",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Piloting a speed limit on AI self-improvement"
@@ -3666,7 +3672,7 @@
           "label": "Anthropic",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Updating Claude’s constitution"
@@ -3996,7 +4002,7 @@
           "label": "Google DeepMind",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-16T16:00:35+00:00",
           "title": "Advancing frontier cyber defense with Gemini Titanium"
@@ -4038,7 +4044,7 @@
           "label": "Google DeepMind",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-22T14:02:46+00:00",
           "title": "Bringing real-time security oversight to AI agents"
@@ -4080,7 +4086,7 @@
           "label": "Google DeepMind",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-15T17:53:30+00:00",
           "title": "How Gemini 4 is helping scientists accelerate their research"
@@ -4122,7 +4128,7 @@
           "label": "Google DeepMind",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-16T20:03:38+00:00",
           "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1"
@@ -4164,7 +4170,7 @@
           "label": "Google DeepMind",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-15T18:01:30+00:00",
           "title": "Lyria 4: Evolving music generation into co-production"
@@ -4370,8 +4376,8 @@
           "label": "Hacker News",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "695 分 · 296 评论",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "915 分 · 371 评论",
           "published_at": "2026-12-26T16:19:19+00:00",
           "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later"
         }
@@ -4794,7 +4800,7 @@
           "label": "METR",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-17T08:00:00+00:00",
           "title": "Open-Source Agent Evaluation Platform"
@@ -4836,7 +4842,7 @@
           "label": "METR",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Summary of METR's review of evidence regarding Amazon Ergo"
@@ -4878,7 +4884,7 @@
           "label": "METR",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models"
@@ -4920,7 +4926,7 @@
           "label": "METR",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems"
@@ -4962,7 +4968,7 @@
           "label": "METR",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-19T08:00:00+00:00",
           "title": "Five Basic Questions About Reward Hacking on METR Tasks"
@@ -5284,10 +5290,10 @@
         {
           "source_id": "lobsters",
           "label": "Lobsters",
-          "rank": 2,
+          "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
-          "signal": "25 分 · 8 评论",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "28 分 · 8 评论",
           "published_at": "2026-12-26T09:02:29.873-06:00",
           "title": "Glibc cbrt is not monotonic"
         }
@@ -5382,7 +5388,7 @@
           "label": "OpenAI",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "Animating worlds"
@@ -5424,7 +5430,7 @@
           "label": "OpenAI",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-22T19:00:00+00:00",
           "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra"
@@ -5466,7 +5472,7 @@
           "label": "OpenAI",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-22T12:00:00+00:00",
           "title": "An update on OpenAI’s approach to safety cases"
@@ -5508,7 +5514,7 @@
           "label": "OpenAI",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-22T00:00:00+00:00",
           "title": "Opening an OpenAI Office in Canada"
@@ -5550,7 +5556,7 @@
           "label": "OpenAI",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "A Sonnet for Another Machine"
@@ -5878,7 +5884,7 @@
           "label": "Transluce Research",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-26T23:43:03.136485+00:00",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
           "signal": "",
           "published_at": "2026-12-18",
           "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents"
