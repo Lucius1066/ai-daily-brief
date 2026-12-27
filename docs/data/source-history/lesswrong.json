@@ -8,8 +8,53 @@
     "url": "https://www.lesswrong.com/",
     "order": "Frontpage RSS · 近 14 天"
   },
-  "generated_at": "2026-12-27T05:52:59.105479+00:00",
+  "generated_at": "2026-12-27T15:23:57.229797+00:00",
   "items": [
+    {
+      "title": "Mapping Somerville School Catchments",
+      "url": "https://www.lesswrong.com/posts/CJmPJHkrRdyeoA5Bu/mapping-somerville-school-catchments",
+      "rank": 1,
+      "published_at": "2026-12-27T14:10:55+00:00",
+      "summary": "To assign kids to schools Somerville considers sibling status, proximity, and preference , with ties broken by a poorly designed lottery . But what is \"proximity\"? The city publishes a list ( pdf ), mapping addresses to schools, but I couldn't find a map. So I made one! The presence of the Brown school (K-5) in an otherwise K-8 city makes it confusing, so let's start with how this is defined for middle school: (The W",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:CJmPJHkrRdyeoA5Bu",
+      "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "The Irony of Interpretability",
+      "url": "https://www.lesswrong.com/posts/iXLkpmrAwEkaRpSFQ/the-irony-of-interpretability",
+      "rank": 2,
+      "published_at": "2026-12-27T13:01:00+00:00",
+      "summary": "As has been remarked by Ezra Klein and Elon Musk , one of the most underrated forces in the development of AI appears to be tragic irony : where someone's attempts to avoid a particular outcome inadvertently act as to bring it about. [1] Examples of this in AI abound: RLHF being designed as a safety technique, OpenAI leading a switch to closed models, writings on AI risk leading to the founding of multiple companies,",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:iXLkpmrAwEkaRpSFQ",
+      "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "A task AGI RSI plan",
+      "url": "https://www.lesswrong.com/posts/iyuiYNBrcrbmvobaQ/a-task-agi-rsi-plan",
+      "rank": 3,
+      "published_at": "2026-12-27T09:55:01+00:00",
+      "summary": "1. Introduction In this essay, I describe what I currently consider to be the best known practical-ish plan for technical AI alignment. [1] I challenge you to write up a better plan, especially if you're (at) an AGI lab. [2] In [many but not all] ways, this will just be an articulation and framing of the main technical alignment plan of AGI labs. [3] [4] I do not see this essay as contributing ≈any very exciting nove",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:iyuiYNBrcrbmvobaQ",
+      "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "Humanity has not already lost control",
       "url": "https://www.lesswrong.com/posts/uK3xxpiMfzXMiH5rz/humanity-has-not-already-lost-control",
@@ -26,6 +71,21 @@
       "legacy": false
     },
     {
+      "title": "The Wish Network",
+      "url": "https://www.lesswrong.com/posts/bcjXXhBcfgH5Hqvcf/the-wish-network",
+      "rank": 4,
+      "published_at": "2026-12-27T05:18:45+00:00",
+      "summary": "I like meeting new people. I would like to ask Claude \"find me cool people I'd like and introduce me to them\", but this doesn't work (yet). It's not because Claude is stupid. It's because the information isn't available. There's no way for Claude to find out that there's another artist-rationalist-Buddhist in Seattle who plays Age of Empires II at an 1100 elo. The information isn't posted anywhere. So I had an idea: ",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:bcjXXhBcfgH5Hqvcf",
+      "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
       "title": "Futurists Are Vulnerable To Catastrophic Cancellation",
       "url": "https://www.lesswrong.com/posts/4cCEX7dvGw7XYqpMS/futurists-are-vulnerable-to-catastrophic-cancellation",
       "rank": 2,
@@ -37,6 +97,21 @@
       "id": "lw:4cCEX7dvGw7XYqpMS",
       "first_collected_at": "2026-12-27T05:52:59.105479+00:00",
       "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "The FDA and Citizen's Petitions",
+      "url": "https://www.lesswrong.com/posts/GjsGQ5aTR3twsvWWW/the-fda-and-citizen-s-petitions",
+      "rank": 5,
+      "published_at": "2026-12-27T05:03:05+00:00",
+      "summary": "I deal with a lot of patients who report being ghosted when they ask the FDA for help. So I asked Claude to go through every single drug, devices, or biologics Citizen's Petition filed in the last 18 years. For context, A Citizen Petition is a formal request for the FDA to do something, or to stop doing something. It can ask the agency to write or change a rule, add a warning, withdraw a drug, or refuse to approve on",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:GjsGQ5aTR3twsvWWW",
+      "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -58,7 +133,7 @@
     {
       "title": "The virtues in Claude’s new Constitution",
       "url": "https://www.lesswrong.com/posts/WdLXWnPEPEzbs4Cfa/the-virtues-in-claude-s-new-constitution",
-      "rank": 4,
+      "rank": 6,
       "published_at": "2026-12-26T22:35:01+00:00",
       "summary": "Claude’s Constitution is Anthropic’s description of the character, values, and behavior it wants its Claude models to internalize . This Constitution describes the target that model training aims at. It is also training material: after a model’s initial training, it is trained further on Claude-written documents about the Constitution, and on example conversations that model the sort of desirable character that the C",
       "discussion_url": "",
@@ -66,14 +141,14 @@
       "github_url": "",
       "id": "lw:WdLXWnPEPEzbs4Cfa",
       "first_collected_at": "2026-12-26T23:43:03.136485+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "O(my god)",
       "url": "https://www.lesswrong.com/posts/GfghcWRpJjxdaPGkK/o-my-god",
-      "rank": 5,
+      "rank": 7,
       "published_at": "2026-12-26T12:54:15+00:00",
       "summary": "Progress in math continues at a crazy pace . Just last week OpenAI announced a proof of the Birch and Swinnerton-Dyer conjecture, the third Millennium Prize problem to fall this year, to very little fanfare. Attention has instead gone to cryptography. On December 2 the NSA advised national security systems to move to post-quantum cryptography immediately, and three days OpenAI and Anthropic announced that their model",
       "discussion_url": "",
@@ -81,7 +156,7 @@
       "github_url": "",
       "id": "lw:GfghcWRpJjxdaPGkK",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -118,7 +193,7 @@
     {
       "title": "The spirit of winter 2022",
       "url": "https://www.lesswrong.com/posts/g7Ep3EtiSQtKgMjBb/the-spirit-of-winter-2022",
-      "rank": 6,
+      "rank": 8,
       "published_at": "2026-12-25T20:14:55+00:00",
       "summary": "I am a Ukrainian. There was a period, roughly one or two months before the Russian invasion, when I knew that the war was coming, when the probability of it was “yes”. Some intuitive part of me still refused to believe it, but on the level of deliberate thinking, it was “yes”. Still, a lot of people around me didn’t believe it. I had a hard time convincing my family to prepare, and de facto failed. People invented al",
       "discussion_url": "",
@@ -126,7 +201,7 @@
       "github_url": "",
       "id": "lw:g7Ep3EtiSQtKgMjBb",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -321,7 +396,7 @@
       "github_url": "",
       "id": "lw:bn2tAgg5SH6ghbygM",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -336,7 +411,7 @@
       "github_url": "",
       "id": "lw:FGdMJgonhrwewLJne",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },

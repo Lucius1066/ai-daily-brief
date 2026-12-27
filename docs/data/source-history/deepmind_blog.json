@@ -8,12 +8,27 @@
     "url": "https://deepmind.google/blog/",
     "order": "RSS · 近 14 天"
   },
-  "generated_at": "2026-12-27T05:52:59.105479+00:00",
+  "generated_at": "2026-12-27T15:23:57.229797+00:00",
   "items": [
+    {
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "rank": 1,
+      "published_at": "2026-12-27T14:50:31+00:00",
+      "summary": "",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "url:https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+      "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "Bringing real-time security oversight to AI agents",
       "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-      "rank": 1,
+      "rank": 2,
       "published_at": "2026-12-22T14:02:46+00:00",
       "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
       "discussion_url": "",
@@ -21,7 +36,7 @@
       "github_url": "",
       "id": "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
       "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [
         {
           "label": "原文链接",
@@ -35,7 +50,7 @@
     {
       "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
       "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "rank": 2,
+      "rank": 3,
       "published_at": "2026-12-16T20:03:38+00:00",
       "summary": "",
       "discussion_url": "",
@@ -43,14 +58,14 @@
       "github_url": "",
       "id": "url:https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "Advancing frontier cyber defense with Gemini Titanium",
       "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-      "rank": 3,
+      "rank": 4,
       "published_at": "2026-12-16T16:00:35+00:00",
       "summary": "",
       "discussion_url": "",
@@ -58,14 +73,14 @@
       "github_url": "",
       "id": "url:https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "Lyria 4: Evolving music generation into co-production",
       "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-      "rank": 4,
+      "rank": 5,
       "published_at": "2026-12-15T18:01:30+00:00",
       "summary": "",
       "discussion_url": "",
@@ -73,14 +88,14 @@
       "github_url": "",
       "id": "url:https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "How Gemini 4 is helping scientists accelerate their research",
       "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-      "rank": 5,
+      "rank": 6,
       "published_at": "2026-12-15T17:53:30+00:00",
       "summary": "",
       "discussion_url": "",
@@ -88,14 +103,14 @@
       "github_url": "",
       "id": "url:https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "Gemini Decision 2: A frontier decision model",
       "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-      "rank": 6,
+      "rank": 7,
       "published_at": "2026-12-15T09:55:26+00:00",
       "summary": "",
       "discussion_url": "",
@@ -103,7 +118,7 @@
       "github_url": "",
       "id": "url:https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-27T05:52:59.105479+00:00",
+      "last_observed_at": "2026-12-27T15:23:57.229797+00:00",
       "original_links": [],
       "legacy": false
     },
