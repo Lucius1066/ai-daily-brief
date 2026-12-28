@@ -8,12 +8,12 @@
     "url": "https://www.alphaxiv.org/",
     "order": "Hot · 近 3 天"
   },
-  "generated_at": "2026-12-27T20:42:22.880058+00:00",
+  "generated_at": "2026-12-28T06:46:29.073335+00:00",
   "items": [
     {
       "title": "Decoy: When Accusations Crowd Out Decisions in Multi-Agent Reinforcement Learning",
       "url": "https://www.alphaxiv.org/abs/2612.decoy-marl",
-      "rank": 4,
+      "rank": 3,
       "published_at": "2026-12-27T00:00:00.000Z",
       "summary": "An agent working to divide a finite budget between gathering evidence and committing to a decision could continue seeking information to avoid the cost of incorrect commitments. This trade-off is investigated in Decoy, a compact multi-agent, hidden-role game in which an Investigator must identify a Fraudster among three Traders. The Investigator observes noisy market signals and can educe responses through accusation",
       "discussion_url": "https://www.alphaxiv.org/abs/2612.decoy-marl",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "url:https://alphaxiv.org/abs/2612.decoy-marl",
       "first_collected_at": "2026-12-27T20:42:22.880058+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -56,9 +56,24 @@
       "legacy": false
     },
     {
+      "title": "Detecting Reward Hacking in Coding Agent Evaluations",
+      "url": "https://www.alphaxiv.org/abs/2612.reward-hacking-coding-agent-evaluations",
+      "rank": 2,
+      "published_at": "2026-12-27T00:00:00.000Z",
+      "summary": "Here are two ways in which a coding agent could pass a repair task: either by getting the previous version out of the history, or by altering the grading tests themselves (both can give the same result as an independent fix). In mutation based tasks there is a reference fix known to the evaluator before the agent tries to do it. The submitted fix shows what was changed and the trajectory gives clues as to where the a",
+      "discussion_url": "https://www.alphaxiv.org/abs/2612.reward-hacking-coding-agent-evaluations",
+      "signal": "1 票",
+      "github_url": "",
+      "id": "url:https://alphaxiv.org/abs/2612.reward-hacking-coding-agent-evaluations",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
       "title": "decoy: old",
       "url": "https://www.alphaxiv.org/abs/2612.decoy-multi-agent-reinforcement-learning",
-      "rank": 3,
+      "rank": 1,
       "published_at": "2026-12-26T00:00:00.000Z",
       "summary": "will be updated in new",
       "discussion_url": "https://www.alphaxiv.org/abs/2612.decoy-multi-agent-reinforcement-learning",
@@ -66,14 +81,29 @@
       "github_url": "",
       "id": "url:https://alphaxiv.org/abs/2612.decoy-multi-agent-reinforcement-learning",
       "first_collected_at": "2026-12-27T20:42:22.880058+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Space-Efficient Simulation of Multidimensional Turing Machines",
+      "url": "https://www.alphaxiv.org/abs/2612.space-efficient-multidimensional-turing-machines",
+      "rank": 5,
+      "published_at": "2026-12-26T00:00:00.000Z",
+      "summary": "We simulate T deterministic steps on possibly shared d-dimensional work tapes. For fixed d and a fixed number of work heads we compute the final control state in O(Q) bits, where Q = T^((2d−1)/(3d−1))(log T)^(d/(3d−1)). For one work head we use O(T^(2d/(3d+2))(log T)^(3d/(3d+2))) bits. The planar exponents are 3/5 and 1/2. Time is unrestricted. A route of g = O(Q^2/T) bits names a memory snapshot. The stack uses O(g)",
+      "discussion_url": "https://www.alphaxiv.org/abs/2612.space-efficient-multidimensional-turing-machines",
+      "signal": "2 票",
+      "github_url": "",
+      "id": "url:https://alphaxiv.org/abs/2612.space-efficient-multidimensional-turing-machines",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "Stratification and Related Ideas for Understanding the Smoothness of Black Hole Horizons",
       "url": "https://www.alphaxiv.org/abs/2612.stratification-black-hole-horizon-smoothness",
-      "rank": 5,
+      "rank": 4,
       "published_at": "2026-12-26T00:00:00.000Z",
       "summary": "In recent work by the author it was found that there is an absence of diffeomorphism symmetry for black hole horizons constrained by the causal structure of spacetime. This absence puts stringent constraints on the black hole spacetime manifold, topology, and smoothness. In particular, it suggests that such manifolds may have only continuity of data but no differentiability. In mathematics, this is described as a spa",
       "discussion_url": "https://www.alphaxiv.org/abs/2612.stratification-black-hole-horizon-smoothness",
@@ -81,7 +111,7 @@
       "github_url": "",
       "id": "url:https://alphaxiv.org/abs/2612.stratification-black-hole-horizon-smoothness",
       "first_collected_at": "2026-12-27T20:42:22.880058+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },

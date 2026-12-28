@@ -8,7 +8,7 @@
     "url": "https://huggingface.co/papers",
     "order": "Daily Papers 当日原生热榜"
   },
-  "generated_at": "2026-12-27T20:42:22.880058+00:00",
+  "generated_at": "2026-12-28T06:46:29.073335+00:00",
   "items": [
     {
       "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
@@ -39,6 +39,22 @@
       "id": "arxiv:2612.41291",
       "first_collected_at": "2026-12-25T15:46:36.652515+00:00",
       "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+      "url": "https://arxiv.org/abs/2612.41334",
+      "rank": 4,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "summary": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework for",
+      "discussion_url": "https://huggingface.co/papers/2612.41334",
+      "signal": "11 赞",
+      "github_url": "https://github.com/FreedomIntelligence/NumericBridge",
+      "source_date": "2026-12-28",
+      "id": "arxiv:2612.41334",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -75,6 +91,38 @@
       "legacy": false
     },
     {
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "url": "https://arxiv.org/abs/2612.41456",
+      "rank": 1,
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "summary": "Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction by decoding per-frame depth and camera pose from hidden states while answering spatial questions and deciding when to respond, aided by a temporal vision encoder called StreamLink.",
+      "discussion_url": "https://huggingface.co/papers/2612.41456",
+      "signal": "42 赞",
+      "github_url": "https://github.com/H-EmbodVis/Uspace",
+      "source_date": "2026-12-28",
+      "id": "arxiv:2612.41456",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+      "url": "https://arxiv.org/abs/2612.37610",
+      "rank": 3,
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "summary": "Talk2Switch and SHINE let robots respond to spoken task revisions without resetting the environment, using shared scene memory and self-improvement to raise instruction and interaction success.",
+      "discussion_url": "https://huggingface.co/papers/2612.37610",
+      "signal": "12 赞",
+      "github_url": "",
+      "source_date": "2026-12-28",
+      "id": "arxiv:2612.37610",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
       "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
       "url": "https://arxiv.org/abs/2612.39004",
       "rank": 2,
@@ -86,6 +134,22 @@
       "id": "arxiv:2612.39004",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
       "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+      "url": "https://arxiv.org/abs/2612.39241",
+      "rank": 5,
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "summary": "A declarative temporal policy language with precomputed checks and corrective feedback steers LLM agents toward policy-compliant task completion, improving accuracy on benchmarks.",
+      "discussion_url": "https://huggingface.co/papers/2612.39241",
+      "signal": "11 赞",
+      "github_url": "https://github.com/uiuc-focal-lab/steergen",
+      "source_date": "2026-12-28",
+      "id": "arxiv:2612.39241",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -608,6 +672,22 @@
       "id": "arxiv:2612.33904",
       "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
       "last_observed_at": "2026-12-24T11:14:03.304641+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+      "url": "https://arxiv.org/abs/2612.34357",
+      "rank": 2,
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "summary": "Angle-Scheduled Muon replaces Muon's implicit step decay with an explicit angular-step schedule that scales updates relative to current weight norms, improving language modeling and image classification with minimal overhead.",
+      "discussion_url": "https://huggingface.co/papers/2612.34357",
+      "signal": "35 赞",
+      "github_url": "https://github.com/AMAP-ML/ASM",
+      "source_date": "2026-12-28",
+      "id": "arxiv:2612.34357",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },

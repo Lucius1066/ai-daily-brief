@@ -8,8 +8,53 @@
     "url": "https://www.lesswrong.com/",
     "order": "Frontpage RSS · 近 14 天"
   },
-  "generated_at": "2026-12-27T20:42:22.880058+00:00",
+  "generated_at": "2026-12-28T06:46:29.073335+00:00",
   "items": [
+    {
+      "title": "Contra Habryka on Banning Awful Dating Posts",
+      "url": "https://www.lesswrong.com/posts/cLaxyqSE6d2qpTqWv/contra-habryka-on-banning-awful-dating-posts",
+      "rank": 1,
+      "published_at": "2026-12-28T01:23:50+00:00",
+      "summary": "In a short moderator announcement , top-dog Oliver Habryka writes: I never really made an announcement of it because it hasn't come up since then, but this thread half a year ago mentioned an old moderation precedent from before my time about PUA-adjacent [1] content being off-topic for the site and while not necessarily strictly banned, is something that mods might choose to make arbitrarily hidden (like making a po",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:cLaxyqSE6d2qpTqWv",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "A fishy gamble: LLM agents do as their fellows say, not as they do",
+      "url": "https://www.lesswrong.com/posts/QfWsiQWnn3b4KFsJe/a-fishy-gamble-llm-agents-do-as-their-fellows-say-not-as",
+      "rank": 2,
+      "published_at": "2026-12-28T00:49:45+00:00",
+      "summary": "This started as a different project, investigating how emergent misalignment spreads through a community of agents, but the result turned out to be a null. The following is something interesting we stumbled upon instead. TL;DR: Eight villagers around a pond, fishing. They can gamble by casting for the golden fish, which would win them more money than catching a grey fish, but which is a bad bet on average. These vill",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:QfWsiQWnn3b4KFsJe",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Expected utility maximisation for halfer copies",
+      "url": "https://www.lesswrong.com/posts/rD6re7EEqEoKqPf92/expected-utility-maximisation-for-halfer-copies",
+      "rank": 3,
+      "published_at": "2026-12-27T22:12:41+00:00",
+      "summary": "Building on a comment from jessicata , I believe that: There is a simple well-defined extension of expected utility theory to \"halfer\" anthropic probability theories, as a combined utility function shared across all copies. This extension deals with selfish/indexical utilities, non-selfish utilities, the balance between the two, and the balance between the interests of the different copies. I also believe it is immun",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:rD6re7EEqEoKqPf92",
+      "first_collected_at": "2026-12-28T06:46:29.073335+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "What reward hacking looks like",
       "url": "https://www.lesswrong.com/posts/m4m4R5NQMMJi7t6my/what-reward-hacking-looks-like",
@@ -58,7 +103,7 @@
     {
       "title": "A task AGI RSI plan",
       "url": "https://www.lesswrong.com/posts/iyuiYNBrcrbmvobaQ/a-task-agi-rsi-plan",
-      "rank": 3,
+      "rank": 4,
       "published_at": "2026-12-27T09:55:01+00:00",
       "summary": "1. Introduction In this essay, I describe what I currently consider to be the best known practical-ish plan for technical AI alignment. [1] I challenge you to write up a better plan, especially if you're (at) an AGI lab. [2] In [many but not all] ways, this will just be an articulation and framing of the main technical alignment plan of AGI labs. [3] [4] I do not see this essay as contributing ≈any very exciting nove",
       "discussion_url": "",
@@ -66,7 +111,7 @@
       "github_url": "",
       "id": "lw:iyuiYNBrcrbmvobaQ",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -88,7 +133,7 @@
     {
       "title": "The Wish Network",
       "url": "https://www.lesswrong.com/posts/bcjXXhBcfgH5Hqvcf/the-wish-network",
-      "rank": 4,
+      "rank": 5,
       "published_at": "2026-12-27T05:18:45+00:00",
       "summary": "I like meeting new people. I would like to ask Claude \"find me cool people I'd like and introduce me to them\", but this doesn't work (yet). It's not because Claude is stupid. It's because the information isn't available. There's no way for Claude to find out that there's another artist-rationalist-Buddhist in Seattle who plays Age of Empires II at an 1100 elo. The information isn't posted anywhere. So I had an idea: ",
       "discussion_url": "",
@@ -96,7 +141,7 @@
       "github_url": "",
       "id": "lw:bcjXXhBcfgH5Hqvcf",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -118,7 +163,7 @@
     {
       "title": "The FDA and Citizen's Petitions",
       "url": "https://www.lesswrong.com/posts/GjsGQ5aTR3twsvWWW/the-fda-and-citizen-s-petitions",
-      "rank": 5,
+      "rank": 6,
       "published_at": "2026-12-27T05:03:05+00:00",
       "summary": "I deal with a lot of patients who report being ghosted when they ask the FDA for help. So I asked Claude to go through every single drug, devices, or biologics Citizen's Petition filed in the last 18 years. For context, A Citizen Petition is a formal request for the FDA to do something, or to stop doing something. It can ask the agency to write or change a rule, add a warning, withdraw a drug, or refuse to approve on",
       "discussion_url": "",
@@ -126,7 +171,7 @@
       "github_url": "",
       "id": "lw:GjsGQ5aTR3twsvWWW",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -163,7 +208,7 @@
     {
       "title": "O(my god)",
       "url": "https://www.lesswrong.com/posts/GfghcWRpJjxdaPGkK/o-my-god",
-      "rank": 6,
+      "rank": 7,
       "published_at": "2026-12-26T12:54:15+00:00",
       "summary": "Progress in math continues at a crazy pace . Just last week OpenAI announced a proof of the Birch and Swinnerton-Dyer conjecture, the third Millennium Prize problem to fall this year, to very little fanfare. Attention has instead gone to cryptography. On December 2 the NSA advised national security systems to move to post-quantum cryptography immediately, and three days OpenAI and Anthropic announced that their model",
       "discussion_url": "",
@@ -171,7 +216,7 @@
       "github_url": "",
       "id": "lw:GfghcWRpJjxdaPGkK",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -208,7 +253,7 @@
     {
       "title": "The spirit of winter 2022",
       "url": "https://www.lesswrong.com/posts/g7Ep3EtiSQtKgMjBb/the-spirit-of-winter-2022",
-      "rank": 7,
+      "rank": 8,
       "published_at": "2026-12-25T20:14:55+00:00",
       "summary": "I am a Ukrainian. There was a period, roughly one or two months before the Russian invasion, when I knew that the war was coming, when the probability of it was “yes”. Some intuitive part of me still refused to believe it, but on the level of deliberate thinking, it was “yes”. Still, a lot of people around me didn’t believe it. I had a hard time convincing my family to prepare, and de facto failed. People invented al",
       "discussion_url": "",
@@ -216,7 +261,7 @@
       "github_url": "",
       "id": "lw:g7Ep3EtiSQtKgMjBb",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -411,7 +456,7 @@
       "github_url": "",
       "id": "lw:bn2tAgg5SH6ghbygM",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -426,7 +471,7 @@
       "github_url": "",
       "id": "lw:FGdMJgonhrwewLJne",
       "first_collected_at": "2026-12-24T21:20:01.926587+00:00",
-      "last_observed_at": "2026-12-27T20:42:22.880058+00:00",
+      "last_observed_at": "2026-12-28T06:46:29.073335+00:00",
       "original_links": [],
       "legacy": false
     },
