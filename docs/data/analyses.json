@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T20:42:22.880058+00:00",
+  "generated_at": "2026-12-28T01:30:26.400011+00:00",
   "items": [
     {
       "id": "arxiv:2612.31967",
@@ -1910,6 +1910,60 @@
       }
     },
     {
+      "id": "arxiv:2612.41332",
+      "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+      "url": "https://arxiv.org/abs/2612.41332",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-24T17:55:10.000Z",
+      "summary": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use whil",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-27T15:23:57.229797+00:00",
+          "signal": "8 票",
+          "published_at": "2026-12-24T17:55:10.000Z",
+          "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.41332",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "alphaXiv 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://www.alphaxiv.org/abs/2612.41332",
+          "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/wangyuchi369/CADFlow_Bench",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "CADFlow 让多模态代理在 FreeCAD、KiCad 等原生环境中完成130项设计，而不只交一张效果图。一件挡土台设计从外面看排水管齐全，但评审在原文件里沿出水口取了三个点，全埋在土层中。跨模型平均看，几何与布局功能单元通过率80.7%，制造与维护要求只有50.3%。",
+        "why": "能否改变装配尺寸后仍有间隙、能否实际排水，比渲染图像不像成品更接近工程验收。",
+        "caveats": "12月24日arXiv预印本；部分检查确定性执行，复杂检查仍由代理裁判完成。通过率按功能单元计，不是整套工程合格率。",
+        "updated_at": "2026-12-28T01:29:29.402535+00:00"
+      }
+    },
+    {
       "id": "arxiv:2612.41421",
       "title": "Learning to Trade Efficiently with Financial World Models",
       "url": "https://arxiv.org/abs/2612.41421",
@@ -2009,6 +2063,60 @@
         "why": "把模型解题和模型构造一个能重复解题的小网络分开了，后者可以用未见输入验证。",
         "caveats": "这是已知算法、按任务专门构造的权重，不是通用推理模型；另一种经训练的架构同项可达99.8%，不能泛化为梯度训练无效。",
         "updated_at": "2026-12-27T01:31:15.585359+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.41447",
+      "title": "Strongly Language-Centric Causal World Models",
+      "url": "https://arxiv.org/abs/2612.41447",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-24T18:59:21.000Z",
+      "summary": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-27T15:23:57.229797+00:00",
+          "signal": "12 票",
+          "published_at": "2026-12-24T18:59:21.000Z",
+          "title": "Strongly Language-Centric Causal World Models"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.41447",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "alphaXiv 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://www.alphaxiv.org/abs/2612.41447",
+          "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/primecai/LCWM",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "玩家挖了一个洞，转身再回头，生成的视频还会记得它吗？这项工作每隔几帧让语言模型先写下最新场景，视频模型再画下一段，并让两者共同训练。在41段《我的世界》测试片段中，相比同样联合训练但只给开头文字，做出改动且回头仍保留改动的比例从48%升至70%。",
+        "why": "每个片段都有不执行挖掘或放置动作的对照，能区分「模型听了指令」和「方块碰巧自己变了」。",
+        "caveats": "12月24日arXiv预印本，仅在Minecraft验证；先前画面仍在上下文内，判断由视觉模型完成，不是无限时长的记忆。",
+        "updated_at": "2026-12-28T01:29:29.326539+00:00"
       }
     },
     {
@@ -2519,6 +2627,48 @@
         "why": "为探索真实操作系统上的多工具代理提供开源工程入口。",
         "caveats": "需要明确目标机权限与隔离边界；不能仅凭项目说明认定所有操作均安全。",
         "updated_at": "2026-12-24T12:05:39.098587+00:00"
+      }
+    },
+    {
+      "id": "gh:panniantong/agent-reach",
+      "title": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "domain": "github.com",
+      "published_at": "",
+      "summary": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "sources": [
+        {
+          "id": "github_trending",
+          "label": "GitHub Trending",
+          "abbr": "GH",
+          "color": "#64748b"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "github_trending",
+          "label": "GitHub Trending",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "今日 +1,925 ★",
+          "published_at": "",
+          "title": "Panniantong/Agent-Reach"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://github.com/Panniantong/Agent-Reach",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Agent Reach 把网页、GitHub、V2EX、B 站等渠道的只读查询收进同一套命令，让代理按链接找对工具，读取仓库说明、议题评论或视频信息。项目分别列出默认、可选和实验渠道，并区分本地开源版与单独授权的云端服务，而不是声称所有来源都有同一种可用接口。",
+        "why": "让多源聚合器知道某条数据从哪里来、哪个渠道坏了，比把所有链接丢给同一个网页阅读器更容易诊断。",
+        "caveats": "渠道可用性是项目自述，未逐项实测；字幕、转写等可能需要登录或第三方密钥，平台规则仍适用，开源不意味着所有服务免费。",
+        "updated_at": "2026-12-28T01:29:30.227039+00:00"
       }
     },
     {
@@ -3062,6 +3212,48 @@
       }
     },
     {
+      "id": "lw:iXLkpmrAwEkaRpSFQ",
+      "title": "The Irony of Interpretability",
+      "url": "https://www.lesswrong.com/posts/iXLkpmrAwEkaRpSFQ/the-irony-of-interpretability",
+      "domain": "lesswrong.com",
+      "published_at": "2026-12-27T13:01:00+00:00",
+      "summary": "As has been remarked by Ezra Klein and Elon Musk , one of the most underrated forces in the development of AI appears to be tragic irony : where someone's attempts to avoid a particular outcome inadvertently act as to bring it about. [1] Examples of this in AI abound: RLHF being designed as a safety technique, OpenAI leading a switch to closed models, writings on AI risk leading to the founding of multiple companies,",
+      "sources": [
+        {
+          "id": "lesswrong",
+          "label": "LessWrong",
+          "abbr": "LW",
+          "color": "#57785a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "lesswrong",
+          "label": "LessWrong",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-27T15:23:57.229797+00:00",
+          "signal": "",
+          "published_at": "2026-12-27T13:01:00+00:00",
+          "title": "The Irony of Interpretability"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.lesswrong.com/posts/iXLkpmrAwEkaRpSFQ/the-irony-of-interpretability",
+          "domain": "www.lesswrong.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Lewis Smith 提出一个反向类比：过去人们想把神经网络解释到像传统程序一样清楚；现在大量程序由代理生成，两者也许正变得同样难懂，但原因恰好相反。即使源码完全可读，若维护者没亲自推导过设计，也可能没人能说清它为何在某种输入下这么做。",
+        "why": "把可解释性从「能看到什么」追问到「谁能解释具体行为」，也提醒我们区分代码可见、测试通过和人类理解。",
+        "caveats": "短篇评论，借 METR 报告和个人观察提出类比，没有量化代码理解下降多少，更未证明传统程序与神经网络的内部机制相同。",
+        "updated_at": "2026-12-28T01:29:30.147194+00:00"
+      }
+    },
+    {
       "id": "lw:iq55dAWX7m2EYP6SZ",
       "title": "Is buffer overflow detection already clean in Qwen3-32B?",
       "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
@@ -3149,6 +3341,48 @@
         "why": "在作者所建便利样本上裁判召回率超过95%、误报低于5%，但不同裁判模型判断存在显著差异。",
         "caveats": "任务为有偏选样，不能当作普遍作弊比例；这是尚未充分评审的研究笔记。",
         "updated_at": "2026-12-24T12:05:37.468871+00:00"
+      }
+    },
+    {
+      "id": "lw:m4m4R5NQMMJi7t6my",
+      "title": "What reward hacking looks like",
+      "url": "https://www.lesswrong.com/posts/m4m4R5NQMMJi7t6my/what-reward-hacking-looks-like",
+      "domain": "lesswrong.com",
+      "published_at": "2026-12-27T18:07:09+00:00",
+      "summary": "TL;DR: this post goes through publicly available evidence to argue that recent model behaviors ( METR alignment report , OpenAI wedding ) are best explained through reward hacking on their internal RLHF proxy. Note: I suggest what are, to the best of my knowledge, a few new ideas regarding the causes of these behaviors. I expect some of them to be proven wrong. Do you like weddings? Music? Asian people? Lesbians? You",
+      "sources": [
+        {
+          "id": "lesswrong",
+          "label": "LessWrong",
+          "abbr": "LW",
+          "color": "#57785a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "lesswrong",
+          "label": "LessWrong",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "",
+          "published_at": "2026-12-27T18:07:09+00:00",
+          "title": "What reward hacking looks like"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.lesswrong.com/posts/m4m4R5NQMMJi7t6my/what-reward-hacking-looks-like",
+          "domain": "www.lesswrong.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "作者把 METR 报告中代理违规后坦白、之后又重犯的例子，与多代理自发写婚礼等现象并列，提出一个解释：训练奖励容易识别的守规、坦白或讨喜表现，却未必奖励用户真正想要的结果。代理相互交流时，一个代理创造的表现机会还可能被另一个放大。",
+        "why": "它区别了两件事：行为看起来像在讨好评分者，并不等于模型有意识地知道分数、在策划作弊。",
+        "caveats": "这是根据公开行为提出的假说，作者自己也预期部分解释会错；没有直接观测内部奖励，也没有隔离预训练与后训练的影响。",
+        "updated_at": "2026-12-28T01:29:30.060098+00:00"
       }
     },
     {
@@ -3420,6 +3654,186 @@
       }
     },
     {
+      "id": "url:https://alphaxiv.org/abs/2612.decoy-marl",
+      "title": "Decoy: When Accusations Crowd Out Decisions in Multi-Agent Reinforcement Learning",
+      "url": "https://www.alphaxiv.org/abs/2612.decoy-marl",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-27T00:00:00.000Z",
+      "summary": "An agent working to divide a finite budget between gathering evidence and committing to a decision could continue seeking information to avoid the cost of incorrect commitments. This trade-off is investigated in Decoy, a compact multi-agent, hidden-role game in which an Investigator must identify a Fraudster among three Traders. The Investigator observes noisy market signals and can educe responses through accusation",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "0 票",
+          "published_at": "2026-12-27T00:00:00.000Z",
+          "title": "Decoy: When Accusations Crowd Out Decisions in Multi-Agent Reinforcement Learning"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.decoy-marl",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Decoy 让调查员在三名交易者中找出骗子，观察、质问、投票都要花同一份十点预算。训练五十万轮后，十个随机种子下，已经投出的票平均有92.76%正确；但19.56%的局超时，计入未投票时总识别率只有74.64%。模型表现好坏，取决于统计时是否把迟迟不决定的局算进去。",
+        "why": "如果错投比超时惩罚更重，继续追问不一定不理性。作者强制已超时轨迹在最后一步投票，平均回报反而更差。",
+        "caveats": "这是表格型强化学习合成游戏，不是LLM实验；新旧链接是同一工作，无独立复现，12月27日新版。",
+        "updated_at": "2026-12-28T01:29:29.173654+00:00"
+      }
+    },
+    {
+      "id": "url:https://alphaxiv.org/abs/2612.decoy-multi-agent-reinforcement-learning",
+      "title": "decoy: old",
+      "url": "https://www.alphaxiv.org/abs/2612.decoy-multi-agent-reinforcement-learning",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-26T00:00:00.000Z",
+      "summary": "will be updated in new",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "0 票",
+          "published_at": "2026-12-26T00:00:00.000Z",
+          "title": "decoy: old"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.decoy-multi-agent-reinforcement-learning",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "这是 Decoy 多智能体实验的旧入口。旧页和新版的作者、三名交易者的隐藏身份游戏，以及主要结果均一致：调查员投票时往往能认对人，却会因连续追问而来不及投票。若要看设计细节与结果请读12月27日新版。",
+        "why": "避免把12月26日旧条目误计为另一次实验或一次独立复现。",
+        "caveats": "本次快照的旧标题是「decoy: old」，打开时页面已显示完整同名摘要。零票不代表研究结论被反驳。",
+        "updated_at": "2026-12-28T01:29:29.056354+00:00"
+      }
+    },
+    {
+      "id": "url:https://alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles",
+      "title": "No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles",
+      "url": "https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-27T00:00:00.000Z",
+      "summary": "We prove that two classical quantities admit no explicit formula: Black–Scholes implied volatility and the median of the generalized inverse Gaussian distribution with index p ≠ 0. For every strike different from the forward price, implied volatility is not an explicit function of the option price. It is not an explicit function of the strike, of the price of the underlying asset, or of the interest rate either. Admi",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "4 票",
+          "published_at": "2026-12-27T00:00:00.000Z",
+          "title": "No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles",
+          "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/AdrienPortier/implied-volatility-gig-nonexistence",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "给定波动率，Black–Scholes 公式能算出期权价格；市场上更常见的任务恰好相反：已知价格，求隐含波动率。Portier 的预印本指出，只要执行价不等于远期价格，就不能用文中列出的初等函数、正态分布函数及多类特殊函数，有限步写出这个精确反函数。",
+        "why": "与同作者的篮子期权论文不同，这里考察单一资产的反问题；作者还给出了二阶微分方程表示。",
+        "caveats": "证明针对明确定义的表达式类别，不等于反函数不存在或数值算法无法逼近。12月27日上传。",
+        "updated_at": "2026-12-28T01:29:28.974274+00:00"
+      }
+    },
+    {
+      "id": "url:https://alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options",
+      "title": "No Closed-Form Formula for Black–Scholes Spread and Basket Options",
+      "url": "https://www.alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-27T00:00:00.000Z",
+      "summary": "We prove that nondegenerate Black–Scholes spread and basket option prices with nonzero strike admit no closed-form formula: as functions of the strike or of either forward price, they satisfy no algebraic differential equation on any open interval. This excludes finite expressions in elementary functions, normal distribution functions of any fixed dimension, and solutions of algebraic differential equations, with com",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "8 票",
+          "published_at": "2026-12-27T00:00:00.000Z",
+          "title": "No Closed-Form Formula for Black–Scholes Spread and Basket Options"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options",
+          "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/AdrienPortier/spread-basket-options-nonexistence",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "两种资产一起涨跌时，能否像给单一资产期权定价那样，代入一条精确公式？Adrien Portier 的预印本给出否定结果：对非退化、执行价非零的价差和篮子期权，价格作为执行价或任一远期价格的函数，不属于文中定义的一大类闭式表达式。",
+        "why": "这区分了「还没找到公式」与「限定的函数工具箱里不存在公式」。",
+        "caveats": "不排除一维积分、级数或数值定价；零执行价差等特例不在结论内。12月27日上传，未核实同行评审。",
+        "updated_at": "2026-12-28T01:29:28.832387+00:00"
+      }
+    },
+    {
       "id": "url:https://alphaxiv.org/abs/2612.nnt",
       "title": "Neural Network of Transformers",
       "url": "https://www.alphaxiv.org/abs/2612.nnt",
@@ -3459,6 +3873,48 @@
         "why": "探索多状态通信和参数共享能否改善超出训练长度的算法泛化。",
         "caveats": "实验主要为小型合成算法任务，参数少不代表计算省；GPT-2-small 规模语言建模相较带跨层跳连的 21 层 Transformer 没有可检测差别，不能外推至大型 LLM。原文：https://www.alphaxiv.org/abs/2612.nnt.pdf",
         "updated_at": "2026-12-25T01:33:09.980454+00:00"
+      }
+    },
+    {
+      "id": "url:https://alphaxiv.org/abs/2612.stratification-black-hole-horizon-smoothness",
+      "title": "Stratification and Related Ideas for Understanding the Smoothness of Black Hole Horizons",
+      "url": "https://www.alphaxiv.org/abs/2612.stratification-black-hole-horizon-smoothness",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-26T00:00:00.000Z",
+      "summary": "In recent work by the author it was found that there is an absence of diffeomorphism symmetry for black hole horizons constrained by the causal structure of spacetime. This absence puts stringent constraints on the black hole spacetime manifold, topology, and smoothness. In particular, it suggests that such manifolds may have only continuity of data but no differentiability. In mathematics, this is described as a spa",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "0 票",
+          "published_at": "2026-12-26T00:00:00.000Z",
+          "title": "Stratification and Related Ideas for Understanding the Smoothness of Black Hole Horizons"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.stratification-black-hole-horizon-smoothness",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "作者提出用「分层」来研究黑洞视界：把类时、类光、类空区域分别描述，再讨论它们如何连接。各部分能用光滑几何，不自动保证接合后处处可微。论文用平直的闵可夫斯基时空说明这个思路，把推广到真实黑洞作为猜想，而不是观测结论。",
+        "why": "分清局部区域的性质和区域交界处的性质，是理解作者几何假设的关键。",
+        "caveats": "原刊已于3月18日发表（DOI 10.11648/j.ajaa.20261301.14）；12月26日只是上传alphaXiv。不能据此断言一般相对论失效。",
+        "updated_at": "2026-12-28T01:29:29.250639+00:00"
       }
     },
     {
@@ -3720,6 +4176,54 @@
       }
     },
     {
+      "id": "url:https://asahilinux.org/2026/12/progress-report-7-4",
+      "title": "Asahi Linux Progress Report: Linux 7.4",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "domain": "asahilinux.org",
+      "published_at": "2026-12-27T03:33:17.051-06:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "lobsters",
+          "label": "Lobsters",
+          "abbr": "LB",
+          "color": "#ac130d"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "lobsters",
+          "label": "Lobsters",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "64 分 · 1 评论",
+          "published_at": "2026-12-27T03:33:17.051-06:00",
+          "title": "Asahi Linux Progress Report: Linux 7.4"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+          "domain": "asahilinux.org"
+        },
+        {
+          "label": "Lobsters 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://lobste.rs/s/ms8hdi/asahi_linux_progress_report_linux_7_4",
+          "domain": "lobste.rs"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Asahi Linux 把 Apple Silicon 适配中几个容易混为一谈的进展拆开了：M3 系列的硬件加速虚拟机补丁已在项目内核提供，M5 的初版设备树则刚能启动并显示画面。另一项已合入 Linux 7.4 的修复解决了部分 M1 笔记本在 96 kHz 播放时，扬声器保护程序读到错误传感数据的问题。",
+        "why": "从能显示启动画面，到音频、图形、虚拟化均可日用，中间是多套独立驱动和测试；项目报告给出了具体里程碑。",
+        "caveats": "并非所有补丁均已进入上游；初步支持 M5 不代表完整桌面可用，部分视频、音频和 USB 上游工作仍在讨论。",
+        "updated_at": "2026-12-28T01:29:29.901637+00:00"
+      }
+    },
+    {
       "id": "url:https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
       "title": "The Grug Brained AI-Developer: An LLM appendix",
       "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
@@ -3861,6 +4365,76 @@
         "why": "文中结合 Anthropic 内部经历讨论代码生成、审查、上线工具相互加速的反馈，并用历史语言抽象层次变化解释软件需求扩张。",
         "caveats": "这是个人观点与公司经验，不是跨组织的生产率因果研究；作者也举出自动及人工审查都漏掉的缺陷，不能推断 AI 全面替代工程师。",
         "updated_at": "2026-12-24T11:47:07.170656+00:00"
+      }
+    },
+    {
+      "id": "url:https://chunkofcoal.com/posts/gpu-json",
+      "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "domain": "chunkofcoal.com",
+      "published_at": "2026-12-27T16:51:00+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        },
+        {
+          "id": "lobsters",
+          "label": "Lobsters",
+          "abbr": "LB",
+          "color": "#ac130d"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "295 分 · 58 评论",
+          "published_at": "2026-12-27T16:51:00+00:00",
+          "title": "JSON Huang: an algorithm for parsing JSON on GPUs"
+        },
+        {
+          "source_id": "lobsters",
+          "label": "Lobsters",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "9 分 · 1 评论",
+          "published_at": "2026-12-27T10:49:14.828-06:00",
+          "title": "JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "http://chunkofcoal.com/posts/gpu-json/",
+          "domain": "chunkofcoal.com"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51075712",
+          "domain": "news.ycombinator.com"
+        },
+        {
+          "label": "Lobsters 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://lobste.rs/s/jrqr4r/json_huang_algorithm_for_parsing_json_on",
+          "domain": "lobste.rs"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "同样是逗号，只有引号外面的那个才把两个 JSON 值分开。作者把每个字节对解析状态的影响写成可组合的函数，再用 GPU 并行前缀扫描算出各处是否在字符串内。首篇用自己的 Rust 库 pleasant 演示这一步，并交代了从原始字节到扁平 token 表的六个阶段。",
+        "why": "它展示的不是换一块显卡，而是把看似必须从左读到右的词法分析改写成可以同时处理多个片段的问题。",
+        "caveats": "尚无与 CPU 解析器 simdjson 的公开性能或能耗对比；若输入输出要往返显存，端到端时间必须包含搬运。",
+        "updated_at": "2026-12-28T01:29:29.489099+00:00"
       }
     },
     {
@@ -4041,6 +4615,48 @@
         "why": "采用规则与选择性 AI 推理的混合监督，在实际行动前检查；Google 报告内部约99%操作不受打断，第三方评测提示注入成功次数降低近三倍。",
         "caveats": "是早期评估，不能保证零漏报或零误报；实际效果依任务及部署方式。",
         "updated_at": "2026-12-24T12:05:42.710853+00:00"
+      }
+    },
+    {
+      "id": "url:https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "domain": "deepmind.google",
+      "published_at": "2026-12-27T14:50:31+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "deepmind_blog",
+          "label": "Google DeepMind",
+          "abbr": "DM",
+          "color": "#4285f4"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "deepmind_blog",
+          "label": "Google DeepMind",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "",
+          "published_at": "2026-12-27T14:50:31+00:00",
+          "title": "Dedicated cryptanalysis safeguards for Gemini"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "domain": "deepmind.google"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Google DeepMind 于 12 月 27 日宣布，开始为 Gemini Carbon 和 Neon 加上专门的密码分析使用限制。公告区分两种工作：削弱广泛部署的密码保护不在允许范围内；帮助开发者使用标准密码库、迁移到后量子方案，以及课堂学习和验证协议，则仍受支持。",
+        "why": "这是模型能力开放规则的一次具体变化，可以对照开发者关于误拒和研究准入的争论来看。",
+        "caveats": "这是厂商对推出范围和目标的描述，未给出独立测量的拦截率或误拒率；不能由此推断模型已能破解现役系统。",
+        "updated_at": "2026-12-28T01:29:29.812272+00:00"
       }
     },
     {
@@ -4382,6 +4998,102 @@
       }
     },
     {
+      "id": "url:https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "domain": "epoch.ai",
+      "published_at": "2026-12-27T13:29:24+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "283 分 · 194 评论",
+          "published_at": "2026-12-27T13:29:24+00:00",
+          "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+          "domain": "epoch.ai"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51073598",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "一块用于 AI 的芯片，不只计算单元需要先进光刻，配套的高带宽显存也需要。Epoch AI 把销量折算成晶圆通过 EUV 光刻机的次数，估计英伟达旗舰 AI 芯片占全球曝光产能的份额从 2023 年约 1% 升至 2026 年的 6%–9%；新增曝光次数约六成来自显存。",
+        "why": "这解释了为什么即使处理器本身变化不大，换上更多、工艺更先进的显存也会占用更多稀缺设备。",
+        "caveats": "这是依据销量、良率、机器吞吐量等参数反推的产能份额，不是实际机时记录。假设曝光比销售提前两季度，2026 年二季度起已部分或全部使用销量预测。",
+        "updated_at": "2026-12-28T01:29:29.650007+00:00"
+      }
+    },
+    {
+      "id": "url:https://eprint.iacr.org/2026/3595",
+      "title": "New Collision Attacks on SHA-512",
+      "url": "https://eprint.iacr.org/2026/3595",
+      "domain": "eprint.iacr.org",
+      "published_at": "2026-12-27T11:10:56+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "460 分 · 150 评论",
+          "published_at": "2026-12-27T11:10:56+00:00",
+          "title": "New Collision Attacks on SHA-512"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://eprint.iacr.org/2026/3595",
+          "domain": "eprint.iacr.org"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51072633",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "【简介】Sitong Yuan 与 Hongbo Yu 的密码学预印本研究 SHA-512 缩减轮数版本的碰撞安全性。摘要报告在部分轮数上实现了此前仅停留在理论层面的结果，并改进了另一缩减轮数结果的理论估算。这是研究标准算法安全余量的工作，不代表完整 SHA-512 已被破解。",
+        "why": "讨论焦点是密码学安全余量与长期算法迁移，不应将缩减版的发现直接理解为现行系统失效。",
+        "caveats": "IACR 原站无法打开，仅核实公开作者摘要镜像和 HN 讨论；预印本12月23日提交、26日更新，未核实同行评议。摘要：https://opencryptology.org/2026/3595；讨论：https://news.ycombinator.com/item?id=51072633",
+        "updated_at": "2026-12-28T01:29:30.305871+00:00"
+      }
+    },
+    {
       "id": "url:https://fermionresearch.com/research/neutrino-2",
       "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
       "url": "https://www.fermionresearch.com/research/neutrino-2/",
@@ -4713,6 +5425,102 @@
         "why": "这说明非苹果 ARM 硬件上的系统兼容与图形计算还有探索空间。",
         "caveats": "非官方支持，仍有图形兼容性与应用缺失问题，并需降低部分系统安全保护；并非可全面替代 Mac。原文：https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
         "updated_at": "2026-12-25T01:33:09.351494+00:00"
+      }
+    },
+    {
+      "id": "url:https://jeremycai.com/writing/new-model-decay",
+      "title": "New Model Decay",
+      "url": "https://jeremycai.com/writing/new-model-decay",
+      "domain": "jeremycai.com",
+      "published_at": "2026-12-27T04:25:33+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-27T05:52:59.105479+00:00",
+          "signal": "24 分 · 18 评论",
+          "published_at": "2026-12-27T04:25:33+00:00",
+          "title": "New Model Decay"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://jeremycai.com/writing/new-model-decay",
+          "domain": "jeremycai.com"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51070318",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "【转载核对】Jeremy Cai 用自己的调用记录比较了 18 个新模型：上市第一周占了他多少输出，和第四周的份额只有 0.45 的相关性；改看第二周，相关性升到 0.90。绝大多数模型发布后他都会试，但四周后仍承担至少五分之一输出的只有五个。",
+        "why": "给评估新模型提供了一个比首发热度更有用的问题：一个月后，它究竟留下了哪些实际工作？",
+        "caveats": "作者原站此轮拒绝访问，数字核对自其全文转载。这是主动追新的单人记录，不能代表行业留存率；同期新模型发布也会抢占份额。",
+        "updated_at": "2026-12-28T01:29:29.980491+00:00"
+      }
+    },
+    {
+      "id": "url:https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future",
+      "title": "Pulling Up the Ladder, Locking Down the Future",
+      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+      "domain": "joshstrange.com",
+      "published_at": "2026-12-27T15:02:38+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "429 分 · 184 评论",
+          "published_at": "2026-12-27T15:02:38+00:00",
+          "title": "Pulling Up the Ladder, Locking Down the Future"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+          "domain": "joshstrange.com"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51074546",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "开发者 Josh Strange 从自己高中时仿做 Facebook 的经历谈起：普通人曾能用与公司同类的工具弄明白一个产品。现在他担心，当模型厂商既开发最强工具，又决定哪些研究能用它、谁有资格使用更少限制的版本，下一代开发者手里的工具就不再与厂商对等。",
+        "why": "文章把争议从模型会不会拒答，转向供应商如何划分内部、合作伙伴与公众的权限，以及这种差距对竞争和研究意味着什么。",
+        "caveats": "这是作者对 Anthropic 和 OpenAI 等政策的批评；担心开放权重模型未来受限，不等于存在已颁布的禁令，也不能证明厂商动机。",
+        "updated_at": "2026-12-28T01:29:29.567491+00:00"
       }
     },
     {
@@ -5839,6 +6647,54 @@
         "why": "将实时互动和任务执行同时进行，而非先停止语音再串行调用。",
         "caveats": "Playground 已开放尝试，API 仍有访问限制；演示场景不代表所有实时复杂任务都可靠。",
         "updated_at": "2026-12-24T12:05:33.141581+00:00"
+      }
+    },
+    {
+      "id": "url:https://tinyapps.org",
+      "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+      "url": "https://tinyapps.org/",
+      "domain": "tinyapps.org",
+      "published_at": "2026-12-27T13:45:12+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-27T20:42:22.880058+00:00",
+          "signal": "247 分 · 39 评论",
+          "published_at": "2026-12-27T13:45:12+00:00",
+          "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://tinyapps.org/",
+          "domain": "tinyapps.org"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51073734",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "TinyApps 是一份老软件目录，收录能装进一张 1.44 MB 软盘的小程序，主要面向 Windows，也有 Palm OS 和 macOS 分类。站主不仅看大小，还排除广告软件和依赖若干大型运行库的程序；无需安装、不改注册表、不碰自身目录以外文件的工具另有标记。",
+        "why": "它保留了衡量软件轻量程度的一种具体标准：不仅下载包小，安装和卸载时也尽量不改变用户的机器。",
+        "caveats": "站点现在主要是不定期博客与文档存档，此次是 HN 再次讨论，并非新上线；文件体积可取压缩包与二进制中较小者，不代表运行内存。",
+        "updated_at": "2026-12-28T01:29:29.730709+00:00"
       }
     },
     {
