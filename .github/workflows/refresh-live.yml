@@ -1,7 +1,13 @@
 name: Refresh 4h Live Feed
 
 on:
-  # Paused at owner's request (2026-12-29). Manual runs remain available.
+  schedule:
+    # Avoid GitHub's top-of-hour congestion; UTC 00:17/04:17/... -> Beijing 08:17/12:17/...
+    - cron: "17 */4 * * *"
+  push:
+    branches: [main]
+    paths:
+      - data/summaries.json
   workflow_dispatch:
     inputs:
       summary_only:
