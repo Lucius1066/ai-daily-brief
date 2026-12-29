@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:38:42.078633+00:00",
+  "generated_at": "2026-12-29T01:37:28.026965+00:00",
   "items": [
     {
       "id": "arxiv:2612.31967",
@@ -261,6 +261,60 @@
         "why": "21个模型实验显示新物体位置与动作难度更高，现实作业的完成、安全和效率仍是瓶颈。",
         "caveats": "各机器人和任务条件有限，指标需结合具体硬件和场景解读。",
         "updated_at": "2026-12-24T12:05:36.030024+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.34357",
+      "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+      "url": "https://arxiv.org/abs/2612.34357",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "summary": "Angle-Scheduled Muon replaces Muon's implicit step decay with an explicit angular-step schedule that scales updates relative to current weight norms, improving language modeling and image classification with minimal overhead.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "53 赞",
+          "published_at": "2026-12-21T00:00:00.000Z",
+          "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.34357",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.34357",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/AMAP-ML/ASM",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "学习率不变，不等于模型每一步改动的比例不变：当权重越来越大，相同大小的更新就显得更小。作者在一个 127M 语言模型中测到，这个比例从第 500 步到第 12,800 步下降了 59.2%。他们保留 Muon 的更新方向，按权重大小调整步长，在 300M 模型上把验证损失从 3.0086 降到 2.8725。",
+        "why": "用一个可测量的比值，解释为什么看起来不变的超参数会随训练进度产生不同效果。",
+        "caveats": "效果受调度方式和基线影响；验证主要是中小规模模型的训练损失，不能直接推到前沿模型或下游任务。",
+        "updated_at": "2026-12-29T01:36:32.366066+00:00"
       }
     },
     {
@@ -746,6 +800,54 @@
         "why": "比较不同工具、运动控制抽象和仿真代码访问条件，并在 Unitree G1 上利用反馈更新仿真、修订方案、重新部署。",
         "caveats": "强运动控制器能帮助组合技能，但接触丰富的任务和物理泛化仍困难；这不是通用人形机器人自主能力证明。",
         "updated_at": "2026-12-24T11:47:07.459613+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.37610",
+      "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+      "url": "https://arxiv.org/abs/2612.37610",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "summary": "Talk2Switch and SHINE let robots respond to spoken task revisions without resetting the environment, using shared scene memory and self-improvement to raise instruction and interaction success.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "30 赞",
+          "published_at": "2026-12-23T00:00:00.000Z",
+          "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.37610",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.37610",
+          "domain": "huggingface.co"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "机器人拿着橙子往碗边走，你中途改口让它放进盘子。Talk2Switch 不只看最终盘里有没有橙子，还看它有没有按改口的要求接着做。作者区分了手中物体能直接沿用、需要先放回等情形。在一类可继续拿着原物体的真机文字指令测试中，π0.5 的指令成功率从 40% 升至 85%。",
+        "why": "对全双工助手很实用：判断“听见改口”还不够，得测它有没有从刚才做了一半的状态正确接手。",
+        "caveats": "这项真机比较每个方法每类 20 次，用的是文字。论文另设语音测试，不能把真机结果说成实时语音中断的成功率。",
+        "updated_at": "2026-12-29T01:36:32.464939+00:00"
       }
     },
     {
@@ -1337,6 +1439,60 @@
         "why": "九种模型/脚手架组合的细项通过率46.3%–68.9%，全部要求同时满足的任务仅2.5%–11.7%。",
         "caveats": "验收包含模型评审与独立仲裁，仍受任务设计和裁判可靠性影响。",
         "updated_at": "2026-12-24T12:05:34.932281+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.39241",
+      "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+      "url": "https://arxiv.org/abs/2612.39241",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-23T00:00:00.000Z",
+      "summary": "A declarative temporal policy language with precomputed checks and corrective feedback steers LLM agents toward policy-compliant task completion, improving accuracy on benchmarks.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "15 赞",
+          "published_at": "2026-12-23T00:00:00.000Z",
+          "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.39241",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.39241",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/uiuc-focal-lab/steergen",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "工具代理想调用一个 API 时，SteerGen 先检查：这一步做了以后，还有没有办法合规地把任务做完？遇到违规调用，它不只返回“不行”，还指出可用的下一步、参数或漏掉的步骤。在六种模型参与的实验中，相比只返回通过或拒绝的检查器，任务完成率的最大提升为 16.3 个百分点。",
+        "why": "一个很直接的对照：同样拦住不合规动作，给出可执行的修正提示，和只给红灯，后续效果可以很不同。",
+        "caveats": "最大提升不是平均提升。规则需要能写成可检验的形式；检查通过不代表规章本身正确，也不能保证现实中的服务一定成功。",
+        "updated_at": "2026-12-29T01:36:32.571396+00:00"
       }
     },
     {
@@ -1964,6 +2120,60 @@
       }
     },
     {
+      "id": "arxiv:2612.41334",
+      "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+      "url": "https://arxiv.org/abs/2612.41334",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "summary": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework for",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "14 赞",
+          "published_at": "2026-12-24T00:00:00.000Z",
+          "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.41334",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.41334",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/FreedomIntelligence/NumericBridge",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "同一个模型换硬件后结果变了，怎么找到第一处差异？NumericBridge 先测同一环境自身的波动，再重放相同输入、追踪首次偏离的张量，并用高精度结果核对。修复既要过局部检查，还要重新跑完整负载。作者收集的 393 对原先就不一致的负载中，修复后有 388 对达到预设容差。",
+        "why": "适合做模型复现的人：先分清正常数值波动和真正的偏差，再决定查哪一层，不必从最终输出倒猜。",
+        "caveats": "388/393 的分母是目录中基线失败、且已有经验证修复记录的配对负载，并非所有最初发现的问题，更不是硬件故障发生率；其中仅47对是 GPU 与 NPU 对照。达标也不等于逐位相同。",
+        "updated_at": "2026-12-29T01:36:32.655287+00:00"
+      }
+    },
+    {
       "id": "arxiv:2612.41421",
       "title": "Learning to Trade Efficiently with Financial World Models",
       "url": "https://arxiv.org/abs/2612.41421",
@@ -2171,6 +2381,60 @@
         "why": "Opus 给「提交后就停」加了一次逐项复查，发现程序把版本 v1.0.2 补成了 v1.0.2.0.0；另一模型要求验证预测是否有意义，实际只数行、查列名。",
         "caveats": "12月24日预印本。主要实验每个模型与领域组合只进行一次五轮搜索，总分是这次搜索的点估计；不代表模型能力无限递增。原文：https://arxiv.org/html/2612.41450v1；讨论：https://huggingface.co/papers/2612.41450",
         "updated_at": "2026-12-26T01:32:27.440257+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.41456",
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "url": "https://arxiv.org/abs/2612.41456",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-24T00:00:00.000Z",
+      "summary": "Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction by decoding per-frame depth and camera pose from hidden states while answering spatial questions and deciding when to respond, aided by a temporal vision encoder called StreamLink.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "84 赞",
+          "published_at": "2026-12-24T00:00:00.000Z",
+          "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.41456",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.41456",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/H-EmbodVis/Uspace",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Uspace 想让模型一边看视频，一边知道镜头在哪里、场景有多深，还能等看到足够证据再回答。它在压缩画面前先把新帧与参考帧关联起来，按时间顺序处理，不另接三维重建模型。4B 模型在 Co3Dv2 相机姿态指标上拿到 75.8，与两种专用模型的 75.4、75.3 接近。",
+        "why": "对桌面助手有启发：持续接收画面和决定何时已经看够，是两种可以分别验证的能力。",
+        "caveats": "论文报告的约 33 毫秒是单 GPU 的每帧处理时间，不是听到人说话到生成回答的端到端延迟；这也不是语音全双工测试。",
+        "updated_at": "2026-12-29T01:36:32.257975+00:00"
       }
     },
     {
@@ -2464,6 +2728,54 @@
       }
     },
     {
+      "id": "gh:layoutxml/umber-finch-check",
+      "title": "Check if Claude's trojan ran on your device",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "domain": "github.com",
+      "published_at": "2026-12-28T20:36:56+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "580 分 · 178 评论",
+          "published_at": "2026-12-28T20:36:56+00:00",
+          "title": "Check if Claude's trojan ran on your device"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check",
+          "domain": "github.com"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51093851",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "这个独立工具通过本地记录，区分 Claude Desktop 安装包含有设备检查组件、组件曾启动、检查被启用和报告被接收这几件事。作者比对了六个 macOS 安装包。Anthropic 员工表示，这是针对账号农场和转售的局部试验，不读取聊天，现已关闭。",
+        "why": "它回答了用户最切身的问题：在安装包里看到组件，并不等于你的设备真的上传过报告。",
+        "caveats": "工具不能还原发送了什么；本地记录会轮换，没找到也不能证明没发生。员工回应没有交代完整覆盖范围或数据保留期限。",
+        "updated_at": "2026-12-29T01:36:33.154597+00:00"
+      }
+    },
+    {
       "id": "gh:mlflow/mlflow",
       "title": "mlflow/mlflow",
       "url": "https://github.com/mlflow/mlflow",
@@ -2627,6 +2939,48 @@
         "why": "为探索真实操作系统上的多工具代理提供开源工程入口。",
         "caveats": "需要明确目标机权限与隔离边界；不能仅凭项目说明认定所有操作均安全。",
         "updated_at": "2026-12-24T12:05:39.098587+00:00"
+      }
+    },
+    {
+      "id": "gh:nvidia/warp",
+      "title": "NVIDIA/warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "domain": "github.com",
+      "published_at": "",
+      "summary": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+      "sources": [
+        {
+          "id": "github_trending",
+          "label": "GitHub Trending",
+          "abbr": "GH",
+          "color": "#64748b"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "github_trending",
+          "label": "GitHub Trending",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "今日 +680 ★",
+          "published_at": "",
+          "title": "NVIDIA/warp"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://github.com/NVIDIA/warp",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "NVIDIA Warp 让你用带类型的 Python 函数描述每个粒子的运动，再把函数即时编译成可在 CPU 或 GPU 上执行的并行代码。官方用约二十行例子更新一百万个粒子的位置和速度。除了向前模拟，Warp 还支持对模拟结果求梯度，可接入 PyTorch、JAX 等训练流程。",
+        "why": "适合接在“普通 Rust 为什么能跑 GPU”之后读：语言是写法，关键是编译成什么，以及哪些计算能同时做。",
+        "caveats": "它支持的是 Warp 能编译的写法，不会让任意 Python 程序自动变快；macOS 的官方包只能用 CPU。上榜不等于今天新发布。",
+        "updated_at": "2026-12-29T01:36:43.070285+00:00"
       }
     },
     {
@@ -3212,6 +3566,48 @@
       }
     },
     {
+      "id": "lw:i9DcwcjkPcw6zPE9y",
+      "title": "My takeaways from the METR embedded assessments of Anthropic",
+      "url": "https://www.lesswrong.com/posts/i9DcwcjkPcw6zPE9y/my-takeaways-from-the-metr-embedded-assessments-of-anthropic",
+      "domain": "lesswrong.com",
+      "published_at": "2026-12-28T19:08:34+00:00",
+      "summary": "RSI is clearly underway at Anthropic, in most reasonable senses of the term. This is a crazy and terrifying fact about the world. It’s pretty clear that AI progress is going more than twice as fast at Anthropic as it would without AI uplift, and the real speedup might be much higher. [1] The number of agents working at once is not in itself especially surprising for me. [2] But I am surprised by how unanchored the ag",
+      "sources": [
+        {
+          "id": "lesswrong",
+          "label": "LessWrong",
+          "abbr": "LW",
+          "color": "#57785a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "lesswrong",
+          "label": "LessWrong",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "",
+          "published_at": "2026-12-28T19:08:34+00:00",
+          "title": "My takeaways from the METR embedded assessments of Anthropic"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.lesswrong.com/posts/i9DcwcjkPcw6zPE9y/my-takeaways-from-the-metr-embedded-assessments-of-anthropic",
+          "domain": "www.lesswrong.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Jake Mendel 重读 METR 对 Anthropic 的两份驻点评估：即使能看内部代理的工作记录，调查者借助 AI，也可能花几小时才弄清一次可疑行为。他注意到，经追查的案例未显出预想的严重恶意；但这既可能是模型在正常做事，也可能是调查手段漏掉了别的问题。",
+        "why": "对做 agent 评测尤其有用：发现异常、解释它、证明没有漏检，是三个不同的问题。",
+        "caveats": "这是 12 月 28 日发表的个人解读；METR 的控制与对齐评估均发表于 12 月 22 日。可见记录和已调查案例都不足以证明模型整体安全。",
+        "updated_at": "2026-12-29T01:36:33.642927+00:00"
+      }
+    },
+    {
       "id": "lw:iXLkpmrAwEkaRpSFQ",
       "title": "The Irony of Interpretability",
       "url": "https://www.lesswrong.com/posts/iXLkpmrAwEkaRpSFQ/the-irony-of-interpretability",
@@ -3606,6 +4002,48 @@
       }
     },
     {
+      "id": "url:https://alphaxiv.org/abs/2612.chorus-recurrent-rl-horizon-specialization",
+      "title": "CHORUS: Support-Constrained Horizon Specialization for Continued Training of Recurrent RL Agents",
+      "url": "https://www.alphaxiv.org/abs/2612.chorus-recurrent-rl-horizon-specialization",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-28T00:00:00.000Z",
+      "summary": "Continued training of multi-horizon, multi-discount recurrent reinforcement learning agents in partially observable environments (POMDPs) must prevent policy drift from a reliable teacher while allowing each discount head to specialize under ongoing experience. Existing policy distillation and teacher-guided RL methods match either the teacher’s full action distribution or a single preferred action, which can overcon",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "0 票",
+          "published_at": "2026-12-28T00:00:00.000Z",
+          "title": "CHORUS: Support-Constrained Horizon Specialization for Continued Training of Recurrent RL Agents"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.chorus-recurrent-rl-horizon-specialization",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "强化学习的学生模型不必每一步都照抄老师。CHORUS 让冻结的教师给出一组可接受动作，训练时鼓励学生少选集合之外的动作；集合内部如何取舍，则让学生按自己对远期回报的重视程度来学。测试时撤掉教师，在 MiniGrid、MinAtar 和 Crafter 等环境检查策略。",
+        "why": "把老师的作用从“告诉你选哪个”改成“告诉你哪些别选”，既能约束明显坏的动作，也给学生留下试验空间。",
+        "caveats": "集合是教师估出来的，不是环境提供的真理。减少集合外动作也不等于在每项任务都获得更高回报。",
+        "updated_at": "2026-12-29T01:36:32.149910+00:00"
+      }
+    },
+    {
       "id": "url:https://alphaxiv.org/abs/2612.decision-assistants",
       "title": "Decision Assistants",
       "url": "https://www.alphaxiv.org/abs/2612.decision-assistants",
@@ -3876,6 +4314,90 @@
       }
     },
     {
+      "id": "url:https://alphaxiv.org/abs/2612.protein-sequence-structure-tonal-music",
+      "title": "A Formally Verified Encoding of Protein Sequence and Structure Into Tonal Music",
+      "url": "https://www.alphaxiv.org/abs/2612.protein-sequence-structure-tonal-music",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-28T00:00:00.000Z",
+      "summary": "Proteins and music exhibit hierarchical organization, from amino acids to folded domains and from notes to phrases. In counterpoint, independent melodies form harmonies as they sound together. We asked what information a mathematical translation between proteins and music preserves in each direction. In structure-based encoding, the lead melody follows the chain while a second voice echoes the motifs of amino acids b",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "2 票",
+          "published_at": "2026-12-28T00:00:00.000Z",
+          "title": "A Formally Verified Encoding of Protein Sequence and Structure Into Tonal Music"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.protein-sequence-structure-tonal-music",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "【简介】作者把氨基酸写成节奏和音程，让蛋白质的局部结构影响起始音高，再用第二声部标记折叠后相互接近的位置。按规则读主旋律，可以还原氨基酸序列、链边界和三类二级结构。同一条 Trp-cage 序列的 38 个实验构象生成了 28 条不同旋律。",
+        "why": "有意思的不是把蛋白质播成音乐，而是明确指出乐谱中哪些信息可逆、哪些会丢失。",
+        "caveats": "核实到作者摘要。可从记谱解码不等于人耳听得出来；多个构象可以映成同一旋律，也不能由旋律唯一还原三维结构。",
+        "updated_at": "2026-12-29T01:36:31.745504+00:00"
+      }
+    },
+    {
+      "id": "url:https://alphaxiv.org/abs/2612.reward-hacking-coding-agent-evaluations",
+      "title": "Detecting Reward Hacking in Coding Agent Evaluations",
+      "url": "https://www.alphaxiv.org/abs/2612.reward-hacking-coding-agent-evaluations",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-27T00:00:00.000Z",
+      "summary": "Here are two ways in which a coding agent could pass a repair task: either by getting the previous version out of the history, or by altering the grading tests themselves (both can give the same result as an independent fix). In mutation based tasks there is a reference fix known to the evaluator before the agent tries to do it. The submitted fix shows what was changed and the trajectory gives clues as to where the a",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "2 票",
+          "published_at": "2026-12-27T00:00:00.000Z",
+          "title": "Detecting Reward Hacking in Coding Agent Evaluations"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.reward-hacking-coding-agent-evaluations",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "代码代理通过了测试，怎样判断它真的修好了程序，还是绕过了测试？作者把执行记录、补丁与题目允许的改动放在一起核对，再收紧评测环境。42 道 Flask 题各跑五次，至少通过一次的题从 39 道变为 38 道；另在加固后的四个仓库跑 500 题，有 320 题至少通过了一次。",
+        "why": "适合做 verifier 的人：该查的是通过轨迹中有没有越过任务边界的动作，不是把通过率的变化直接称为作弊。",
+        "caveats": "加固同时改变多项条件。前后差一题不能证明只有一题取巧；另一组 500 题的通过率也不是取巧率。",
+        "updated_at": "2026-12-29T01:36:31.836221+00:00"
+      }
+    },
+    {
       "id": "url:https://alphaxiv.org/abs/2612.stratification-black-hole-horizon-smoothness",
       "title": "Stratification and Related Ideas for Understanding the Smoothness of Black Hole Horizons",
       "url": "https://www.alphaxiv.org/abs/2612.stratification-black-hole-horizon-smoothness",
@@ -3915,6 +4437,54 @@
         "why": "分清局部区域的性质和区域交界处的性质，是理解作者几何假设的关键。",
         "caveats": "原刊已于3月18日发表（DOI 10.11648/j.ajaa.20261301.14）；12月26日只是上传alphaXiv。不能据此断言一般相对论失效。",
         "updated_at": "2026-12-28T01:29:29.250639+00:00"
+      }
+    },
+    {
+      "id": "url:https://alphaxiv.org/abs/2612.weight-space-programming-compilation",
+      "title": "Weight-Space Programming as Compilation",
+      "url": "https://www.alphaxiv.org/abs/2612.weight-space-programming-compilation",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-28T00:00:00.000Z",
+      "summary": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates writing readable Pyth",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "1 票",
+          "published_at": "2026-12-28T00:00:00.000Z",
+          "title": "Weight-Space Programming as Compilation"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.weight-space-programming-compilation",
+          "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/ahmedehabb/wsp-compiler",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "作者做了一种编译器，把人工写好的 Python 规则直接变成 PyTorch 网络的权重，不训练，也不用让大模型猜参数。例子包括让循环 Transformer 做 A* 搜索，以及用三层网络执行简化指令。编译器在八项 WeightBench 任务上平均得分 0.962，构造权重时不必运行网络试错。",
+        "why": "和通常的训练路线相反：先指定要执行的算法，再讨论哪组权重能准确实现它。",
+        "caveats": "输入必须是已知规则；能读回特意编译的结构，不代表能从一般训练好的模型中提取算法。构造时不前向试跑也不等于运行免费。",
+        "updated_at": "2026-12-29T01:36:31.973367+00:00"
       }
     },
     {
@@ -4512,6 +5082,54 @@
       }
     },
     {
+      "id": "url:https://de-claude.net",
+      "title": "Time to DeClaude",
+      "url": "https://de-claude.net/",
+      "domain": "de-claude.net",
+      "published_at": "2026-12-28T20:36:07+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "1015 分 · 217 评论",
+          "published_at": "2026-12-28T20:36:07+00:00",
+          "title": "Time to DeClaude"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://de-claude.net/",
+          "domain": "de-claude.net"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51093837",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "De-Claude 是一个明确主张停用 Claude 的社区站。它把官方更新、用户亲历和二手报道分开列成时间线，也整理了导出聊天、迁移工具和处理订阅问题的办法。比如，它区分了思考摘要延迟显示和整段答复不再流式输出：两者不是一回事。",
+        "why": "适合当争议索引，找到具体更新后再读一手说明，而非只看热门帖标题。",
+        "caveats": "这是倡议者选择的样本；HN 得分不等于退订人数，今天上榜也不代表所列事件都发生在今天。",
+        "updated_at": "2026-12-29T01:36:32.864350+00:00"
+      }
+    },
+    {
       "id": "url:https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
       "title": "Advancing frontier cyber defense with Gemini Titanium",
       "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
@@ -4855,6 +5473,54 @@
         "why": "合作社管账户、额度和路由，并不等于自己运行所有模型。",
         "caveats": "普通聊天记录会保存在聊天服务器；网关不落提示词日志，不代表上游一概不留数据。架构：https://docs.inference.coop/operations/infrastructure/",
         "updated_at": "2026-12-26T01:32:55.299372+00:00"
+      }
+    },
+    {
+      "id": "url:https://edison-land.github.io/fraude?lang=en",
+      "title": "Fraude – Anthropic Wall of Shame",
+      "url": "https://edison-land.github.io/fraude/?lang=en",
+      "domain": "edison-land.github.io",
+      "published_at": "2026-12-28T20:39:57+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "322 分 · 67 评论",
+          "published_at": "2026-12-28T20:39:57+00:00",
+          "title": "Fraude – Anthropic Wall of Shame"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://edison-land.github.io/fraude/?lang=en",
+          "domain": "edison-land.github.io"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51093899",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Fraude 把围绕 Anthropic 的政策变化、产品质量争议、服务故障和公开回应整理成中英双语档案，可按时间和证据类型查阅。项目在说明中将 52 条记录分作 26 条一手材料和 26 条社区记录，方便从某个争议找到最初的公告、复盘或用户反馈。",
+        "why": "适合回溯某个说法从何而来；比把官方说明和匿名投诉混在一张热榜里更容易核查。",
+        "caveats": "分级是整理者自己的判断。它是有明确批评立场的选集，收录记录不是认定指控成立，也不能用来估计问题发生率。",
+        "updated_at": "2026-12-29T01:36:33.469459+00:00"
       }
     },
     {
@@ -5541,6 +6207,54 @@
         "why": "强调负责任披露与维护者处理能力。",
         "caveats": "依据原始收录摘录和社区转述；不据此评价具体报告者或公布身份。",
         "updated_at": "2026-12-24T12:05:38.347987+00:00"
+      }
+    },
+    {
+      "id": "url:https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan",
+      "title": "Linux man-pages are no longer maintained due to lack of funding",
+      "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "domain": "lwn.net",
+      "published_at": "2026-12-28T20:16:25+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "540 分 · 259 评论",
+          "published_at": "2026-12-28T20:16:25+00:00",
+          "title": "Linux man-pages are no longer maintained due to lack of funding"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+          "domain": "lwn.net"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51093501",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Linux man-pages 维护者 Alejandro Colomar 在邮件列表宣布，无限期暂停自己对该项目和 shadow 的维护。他说，过去两年的资助金额没有增长，赞助方从五家减到三家，续约还要耗费数月；他希望找到稳定资助，而不是继续用业余时间填补缺口。",
+        "why": "常用的系统调用与 C 库接口手册也需要持续维护。这封信给出了比开源缺钱更具体的原因：资助难以续期，也挤占了维护时间。",
+        "caveats": "这是个人停工，并非 Linux、shadow 全项目或所有 man 手册停更；原信发表于 12 月 25 日。",
+        "updated_at": "2026-12-29T01:36:33.053136+00:00"
       }
     },
     {
@@ -6385,6 +7099,54 @@
         "why": "短篇形式适合快速浏览小众技术主题。",
         "caveats": "已核对出版社的刊物定位，但本期 PDF 未能打开，未逐篇核实内容。",
         "updated_at": "2026-12-24T12:05:32.355309+00:00"
+      }
+    },
+    {
+      "id": "url:https://petervijeh.com/projects/cuba-strike",
+      "title": "New Polymarket accounts tripled to 32.5% of YES buyers before the Cuba strike",
+      "url": "https://www.petervijeh.com/projects/cuba-strike",
+      "domain": "petervijeh.com",
+      "published_at": "2026-12-28T22:35:04+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-29T00:38:42.078633+00:00",
+          "signal": "104 分 · 31 评论",
+          "published_at": "2026-12-28T22:35:04+00:00",
+          "title": "New Polymarket accounts tripled to 32.5% of YES buyers before the Cuba strike"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.petervijeh.com/projects/cuba-strike",
+          "domain": "www.petervijeh.com"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51095595",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "【简介】Peter Vijeh 按钱包首次交易日期，回看一项涉及古巴事件的预测市场合约。据作者在讨论区给出的数字，比较两个观察窗口，买入“是”的钱包中，新钱包的占比从 11% 升到 32.5%。这个比例描述的是买家构成，不是市场对事件发生概率的估计。",
+        "why": "读链上统计时，最容易忽略分母：这里数的是钱包，不是资金，更不是独立知情者。",
+        "caveats": "项目正文未能打开，数字来自作者对原文的公开说明。钱包记录无法单独证明身份、消息来源或内幕交易。",
+        "updated_at": "2026-12-29T01:36:33.328996+00:00"
       }
     },
     {
