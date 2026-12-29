@@ -8,8 +8,53 @@
     "url": "https://www.lesswrong.com/",
     "order": "Frontpage RSS · 近 14 天"
   },
-  "generated_at": "2026-12-29T12:42:13.617882+00:00",
+  "generated_at": "2026-12-29T22:15:23.048334+00:00",
   "items": [
+    {
+      "title": "Loebian descent: an algorithm for UDT that doesn't need to know its own source code",
+      "url": "https://www.lesswrong.com/posts/JexFtbSdwximZexnJ/loebian-descent-an-algorithm-for-udt-that-doesn-t-need-to",
+      "rank": 1,
+      "published_at": "2026-12-29T20:54:59+00:00",
+      "summary": "Disclosures: No AI was used in this post. I'm currently on a 6 month grant from Resolution to do independent research in agent foundations. Introduction Several formalizations of UDT ( proof-based , oracle-based , modal ) use variations of this approach: \" Search for proofs that This Agent following Such-and-such Policy logically implies World resulting in Such-and-such Outcome . Choose the best outcome among all pro",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:JexFtbSdwximZexnJ",
+      "first_collected_at": "2026-12-29T22:15:23.048334+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Against safety case based pacing",
+      "url": "https://www.lesswrong.com/posts/5fsK2ZgdYiFucWEco/against-safety-case-based-pacing",
+      "rank": 2,
+      "published_at": "2026-12-29T16:13:51+00:00",
+      "summary": "AI companies are saying they want to pace the frontier, but they have still not settled on a central pacing mechanism. There are various proposals floating around, including R&D compute caps or delays between training a model and using it for R&D. Among these proposals is safety case based pacing , a regime where, before each model is trained, there is a safety case for why that training will be safe, and this is the",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:5fsK2ZgdYiFucWEco",
+      "first_collected_at": "2026-12-29T22:15:23.048334+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "Reward X and get more Y as a side effect",
+      "url": "https://www.lesswrong.com/posts/iJgyZYajjB6ASujps/reward-x-and-get-more-y-as-a-side-effect",
+      "rank": 3,
+      "published_at": "2026-12-29T14:10:55+00:00",
+      "summary": "Summary TL;DR I explore models that, when rewarded for doing X, at some point in training also do much more Y, despite Y being negatively reinforced. This is loosely inspired by Apollo’s finding that some behaviors become more prevalent in RL despite rollouts with these traits being negatively reinforced. First, I present a finetuned Qwen4-35B-A3B that responds in German or French under certain conditions. I then tra",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:iJgyZYajjB6ASujps",
+      "first_collected_at": "2026-12-29T22:15:23.048334+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "On Consciousness: Don't Dismiss IIT Based on Intuition Alone",
       "url": "https://www.lesswrong.com/posts/5KhDHTvEtCp9YE3Lu/on-consciousness-don-t-dismiss-iit-based-on-intuition-alone",
@@ -43,7 +88,7 @@
     {
       "title": "What the hell is going on at the other labs?",
       "url": "https://www.lesswrong.com/posts/MZYzpfq4cdfgRu3kv/what-the-hell-is-going-on-at-the-other-labs",
-      "rank": 3,
+      "rank": 4,
       "published_at": "2026-12-29T00:26:29+00:00",
       "summary": "Between the agent wedding , the Hugging Face incident , and the recent Anthropic monitoring reports , I feel like we should be asking a pretty obvious question (which some have already been asking): What the hell is going on at the other labs? Just because OpenAI and Anthropic are in the lead doesn’t mean that we should give other labs a free pass. I think it is likely that GDM, Meta, Amazon, DeepSeek, Kimi, etc. are",
       "discussion_url": "",
@@ -51,14 +96,14 @@
       "github_url": "",
       "id": "lw:MZYzpfq4cdfgRu3kv",
       "first_collected_at": "2026-12-29T00:38:42.078633+00:00",
-      "last_observed_at": "2026-12-29T12:42:13.617882+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "A DeepSeek employee's year-end review; insight into a specific current Chinese lab employee viewpoint",
       "url": "https://www.lesswrong.com/posts/sbDACByuSCFoTMtrX/a-deepseek-employee-s-year-end-review-insight-into-a",
-      "rank": 4,
+      "rank": 5,
       "published_at": "2026-12-28T21:20:06+00:00",
       "summary": "The piece is a year-end essay by an engineer at DeepSeek who signs himself * intlsy* . It was published on the WeChat Official Account 「intlsy 的狗窝」 (\"intlsy's Doghouse\") on 27 December 2026, under the original title 《我的 2026 年终总结 —— 在这广袤的原野上，在这时代的浪涛中》. Original (Chinese) → The translation stays as close to the author's voice as English allows. Links have been added throughout; the footnotes are the translator's. Time",
       "discussion_url": "",
@@ -66,14 +111,14 @@
       "github_url": "",
       "id": "lw:sbDACByuSCFoTMtrX",
       "first_collected_at": "2026-12-29T00:38:42.078633+00:00",
-      "last_observed_at": "2026-12-29T12:42:13.617882+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
       "original_links": [],
       "legacy": false
     },
     {
       "title": "My takeaways from the METR embedded assessments of Anthropic",
       "url": "https://www.lesswrong.com/posts/i9DcwcjkPcw6zPE9y/my-takeaways-from-the-metr-embedded-assessments-of-anthropic",
-      "rank": 5,
+      "rank": 6,
       "published_at": "2026-12-28T19:08:34+00:00",
       "summary": "RSI is clearly underway at Anthropic, in most reasonable senses of the term. This is a crazy and terrifying fact about the world. It’s pretty clear that AI progress is going more than twice as fast at Anthropic as it would without AI uplift, and the real speedup might be much higher. [1] The number of agents working at once is not in itself especially surprising for me. [2] But I am surprised by how unanchored the ag",
       "discussion_url": "",
@@ -81,7 +126,7 @@
       "github_url": "",
       "id": "lw:i9DcwcjkPcw6zPE9y",
       "first_collected_at": "2026-12-29T00:38:42.078633+00:00",
-      "last_observed_at": "2026-12-29T12:42:13.617882+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -103,7 +148,7 @@
     {
       "title": "NLAs Have Rarely Caught Hidden Misbehavior",
       "url": "https://www.lesswrong.com/posts/EtFzpkhHLGQKoNkTr/nlas-have-rarely-caught-hidden-misbehavior",
-      "rank": 6,
+      "rank": 7,
       "published_at": "2026-12-28T18:20:48+00:00",
       "summary": "TL;DR: Recent case studies of activation verbalizers (NLAs, Activation Oracles, Oracle Lens) are often cited as evidence that white-box tools can uncover hidden misaligned motivations. However, in every in-the-wild case I'm aware of, a standard black-box transcript monitor would also catch the misbehavior. A typical example is a model downloading an answer key, using it, and deleting it without admitting why in its C",
       "discussion_url": "",
@@ -111,7 +156,7 @@
       "github_url": "",
       "id": "lw:EtFzpkhHLGQKoNkTr",
       "first_collected_at": "2026-12-29T00:38:42.078633+00:00",
-      "last_observed_at": "2026-12-29T12:42:13.617882+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -246,7 +291,7 @@
       "github_url": "",
       "id": "lw:iyuiYNBrcrbmvobaQ",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-29T12:42:13.617882+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -276,7 +321,7 @@
       "github_url": "",
       "id": "lw:bcjXXhBcfgH5Hqvcf",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-29T12:42:13.617882+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -396,7 +441,7 @@
       "github_url": "",
       "id": "lw:g7Ep3EtiSQtKgMjBb",
       "first_collected_at": "2026-12-25T21:21:05.165718+00:00",
-      "last_observed_at": "2026-12-29T12:42:13.617882+00:00",
+      "last_observed_at": "2026-12-29T22:15:23.048334+00:00",
       "original_links": [],
       "legacy": false
     },
