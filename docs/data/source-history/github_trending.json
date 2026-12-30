@@ -8,7 +8,7 @@
     "url": "https://github.com/trending?since=daily",
     "order": "Daily Trending"
   },
-  "generated_at": "2026-12-30T16:14:50.679499+00:00",
+  "generated_at": "2026-12-30T22:14:27.910576+00:00",
   "items": [
     {
       "title": "cursor/plugins",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "gh:cursor/plugins",
       "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-      "last_observed_at": "2026-12-30T16:14:50.679499+00:00",
+      "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -36,7 +36,7 @@
       "github_url": "",
       "id": "gh:mattpocock/skills",
       "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-      "last_observed_at": "2026-12-30T16:14:50.679499+00:00",
+      "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -51,7 +51,7 @@
       "github_url": "",
       "id": "gh:openbmb/voxcpm",
       "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-      "last_observed_at": "2026-12-30T16:14:50.679499+00:00",
+      "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -66,7 +66,7 @@
       "github_url": "",
       "id": "gh:pbakaus/impeccable",
       "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-      "last_observed_at": "2026-12-30T16:14:50.679499+00:00",
+      "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -171,7 +171,7 @@
       "github_url": "",
       "id": "gh:0x0funky/agent-sprite-forge",
       "first_collected_at": "2026-12-26T14:56:10.765133+00:00",
-      "last_observed_at": "2026-12-30T16:14:50.679499+00:00",
+      "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
       "original_links": [],
       "legacy": false
     },
