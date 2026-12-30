@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T22:15:23.048334+00:00",
+  "generated_at": "2026-12-30T01:30:14.639710+00:00",
   "items": [
     {
       "id": "arxiv:2612.31967",
@@ -2438,6 +2438,414 @@
       }
     },
     {
+      "id": "arxiv:2612.41976",
+      "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+      "url": "https://arxiv.org/abs/2612.41976",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-25T00:00:00.000Z",
+      "summary": "SpeedCUA pairs a fast 4B executor with a 27B supervisor and trains them via collaborative self-play reinforcement learning to complete computer-use tasks more quickly while preserving high success.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "18 赞",
+          "published_at": "2026-12-25T00:00:00.000Z",
+          "title": "Real-Time Computer Use Agents with Asymmetric Self-Play"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.41976",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.41976",
+          "domain": "huggingface.co"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "SpeedCUA 让 4B 模型持续操作电脑，27B 模型在后台看进展、纠错，必要时接管；训练中轮流固定一方，奖励共同完成任务且少走步骤。在限时的 50 题 OSWorld-Verified 子集，组合平均每题用时 146.2 秒，比单用 27B 快 2.14 倍，任务得分也从 62.6% 升到 65.6%。",
+        "why": "小模型不用每一步都等大模型点头。测试记录能看到监督请求尚未返回时，执行器已完成多次有效操作。",
+        "caveats": "这不是 50 道题全部完成的时间，也不是全量 OSWorld 的成绩；在持续推进的 20 个实时网页和游戏任务上，平均成功率仅 35%。",
+        "updated_at": "2026-12-30T01:29:24.141758+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.42213",
+      "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+      "url": "https://arxiv.org/abs/2612.42213",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-25T00:00:00.000Z",
+      "summary": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints. We present TerraWeld, which reconstructs persistent 3D Gaussian scenes from sparse generated panoramas by first building a geometric scaffold and then welding visual details into it one location at a time. We refine geometry predicted by a camera-conditioned",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "25 赞",
+          "published_at": "2026-12-25T00:00:00.000Z",
+          "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.42213",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.42213",
+          "domain": "huggingface.co"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "生成器画出的同一房间，从不同角度看，墙面深度和物体位置可能对不上。TerraWeld 先分块校准深度，搭出统一的三维高斯场景，再从多个方向渲染、修复，把局部细节写回同一个场景，而不是每次转头重新画。作者在 50 个场景中报告，平均画质和沿路径的跟踪一致性优于所比重建方法。",
+        "why": "反复回到同一视点时能渲染同一个显式场景，避免只把相邻视频帧生成得顺眼。",
+        "caveats": "画质和跟踪指标不是三维真值；新视角图像修复补出的纹理，也不代表原先不可见的地方确实如此。",
+        "updated_at": "2026-12-30T01:29:24.037366+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.42665",
+      "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+      "url": "https://arxiv.org/abs/2612.42665",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-26T00:00:00.000Z",
+      "summary": "FileMem stores observations at multiple fidelities and selectively inspects source regions to answer claims, improving file retrieval and answer accuracy while reducing unsupported claims and query-time perception.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "17 赞",
+          "published_at": "2026-12-26T00:00:00.000Z",
+          "title": "FileMem: Remembering Personal Files at the Right Level of Detail"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.42665",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.42665",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/synvo-ai/FileMem",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "照片摘要里写着「纯色背景」，足以找回证件照，却不足以证明底色是白色。FileMem 先判断已有记录能否支持问题里的具体断言；不够才回看原图、表格或视频片段，并把新证据留给下次。用 Qwen3.8-27B 在 HippoCamp 事实问答中，它的文件检索 F1 为 65.6，答案准确率为 61.4%。",
+        "why": "对个人文件助手，找到正确文件和有证据答对是两回事；分层回看也能避免每次重新处理整段视频。",
+        "caveats": "同项测试中 ChatGPT Desktop 的文件 F1 是 35.3，但答案准确率为 62.8%，略高于 FileMem；检索优势并不自动变成回答优势。",
+        "updated_at": "2026-12-30T01:29:24.239419+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.44088",
+      "title": "BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence",
+      "url": "https://arxiv.org/abs/2612.44088",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-28T01:29:01.000Z",
+      "summary": "Many everyday tasks in human environments require coordinated whole-body motion of legs and hands. Humanoid robots are well suited to these tasks because their embodiment fits spaces and objects designed for humans. Humanoid policies are evolving rapidly, but progress on whole-body tasks is challenging to measure without a common benchmark. Simulation has become a standard tool for benchmarking robot policies at scal",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "1 票",
+          "published_at": "2026-12-28T01:29:01.000Z",
+          "title": "BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.44088",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "alphaXiv 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://www.alphaxiv.org/abs/2612.44088",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "人形机器人踩住垃圾桶踏板时，还得腾出手丢垃圾。BEHAVIOR Humanoid 用五种模拟场景中的 50 项多阶段日常任务，检验腿、手与躯干能否连续配合。团队通过遥操作为每题采了 200 段示范，合计约 161 小时。多任务训练普遍优于单任务，但最佳策略平均也只完成了约三分之一的尝试。",
+        "why": "机器人能不能完成整件家务，与它能不能分别做对行走和抓取，是两种不同的测量。",
+        "caveats": "主成绩来自仿真；作者报告没见过的物体、纹理、光照及仿真转真机会进一步暴露脆弱性。",
+        "updated_at": "2026-12-30T01:29:23.492794+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.44397",
+      "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+      "url": "https://arxiv.org/abs/2612.44397",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-28T07:23:25.000Z",
+      "summary": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) first adapts the mode",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "12 票",
+          "published_at": "2026-12-28T07:23:25.000Z",
+          "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.44397",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "alphaXiv 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://www.alphaxiv.org/abs/2612.44397",
+          "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/jet-ai-projects/ReDAPT",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "推理模型不一定只能靠多写几步来多想。ReDAPT 把已训练好的模型改成每生成一个词前重复经过同一组层，先模仿专家解题，再让教师点评它自己生成的步骤。相同两阶段训练下，Qwen3-8B 在 AIME 2026 上从非循环版的 80.52% 升到循环版的 86.35%。",
+        "why": "把增加输出长度和增加每个词的内部计算分开，还用同训练配方的普通模型做对照。",
+        "caveats": "重复运行同一组层仍耗算力；这不是在等推理时延下比较，也不能把全部收益都归于循环。",
+        "updated_at": "2026-12-30T01:29:23.055912+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.44721",
+      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-28T00:00:00.000Z",
+      "summary": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced del",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "62 赞",
+          "published_at": "2026-12-28T00:00:00.000Z",
+          "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.44721",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.44721",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "蚂蚁的 LLaDA3.0-Live 每 400 毫秒读入一段声音，在同一会话里决定继续听、附和还是回答；语音按 80 毫秒一帧播放，后台工具另行执行。用户插话说只要温度时，系统能停下播报而不取消天气查询。论文报告被打断到停声约 600 毫秒，恢复约 990 毫秒。",
+        "why": "把听懂插话、停掉正在播的声音和是否取消后台工作拆开，说明全双工交互比单纯加快语音合成多了什么。",
+        "caveats": "10 毫秒是语音解码器首帧指标，不是端到端响应；屏幕操作仍委派给单独的代理，原生统一视听与 GUI 操作属于后续计划。",
+        "updated_at": "2026-12-30T01:29:23.807930+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.44926",
+      "title": "Kinvas: Grounding World Action Models with Kinematic Canvases",
+      "url": "https://arxiv.org/abs/2612.44926",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-28T14:34:38.000Z",
+      "summary": "World action models (WAMs) predict future observations alongside the actions that induce them, yet they typically learn joint-to-pixel mappings purely from appearance without explicit 3D spatial grounding. A robot, however, already knows its own kinematics, and its camera parameters can be readily calibrated. We introduce Kinvas-WAM, which exploits this self-knowledge by rendering the robot's geometry and camera view",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "2 票",
+          "published_at": "2026-12-28T14:34:38.000Z",
+          "title": "Kinvas: Grounding World Action Models with Kinematic Canvases"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.44926",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "alphaXiv 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://www.alphaxiv.org/abs/2612.44926",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "机械臂本来就知道自己的关节姿态，为什么还让视频模型从像素里猜？Kinvas 用相机标定与正向运动学，把机械臂几何投到每个视角，训练模型一起预测画布、未来画面和动作。在 RoboTwin 2.0 上，只用干净场景训练后，随机化测试环境中的成功率从纯 RGB 基线的 59.0% 提高到 68.2%。",
+        "why": "额外监督来自机器人已有的几何信息，无需额外的密集深度传感器或逐帧人工标注。",
+        "caveats": "仍依赖准确的相机标定和机器人几何；仿真对照不等于对未经标定的新机械臂也有效。",
+        "updated_at": "2026-12-30T01:29:23.601752+00:00"
+      }
+    },
+    {
+      "id": "arxiv:2612.45387",
+      "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "url": "https://arxiv.org/abs/2612.45387",
+      "domain": "arxiv.org",
+      "published_at": "2026-12-28T00:00:00.000Z",
+      "summary": "A multi-robot manipulation framework separates coordination from control using a shared predictive Brain that aligns with future multi-view 3D features and guides independently adapted single-robot Action Experts, achieving high success while preserving modularity.",
+      "sources": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face Papers",
+          "abbr": "HF",
+          "color": "#d6a10a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "huggingface",
+          "label": "Hugging Face Papers",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "31 赞",
+          "published_at": "2026-12-28T00:00:00.000Z",
+          "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://arxiv.org/abs/2612.45387",
+          "domain": "arxiv.org"
+        },
+        {
+          "label": "Hugging Face Papers 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://huggingface.co/papers/2612.45387",
+          "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "多个机械臂合作，不一定要由同一个网络直接控制每个关节。研究者让共享模块读指令和各台机器人的视角，学习预测后续多视角的三维特征，再给各自的控制器提示。固定共享模块后，只需适配局部控制器；在 RoboFactory 和 RoboTwin 2.0 的双臂任务中，作者分别报告 86.8%、73.5% 的平均成功率。",
+        "why": "能够单独替换一个控制器而不重训整队，兼顾团队协作与每个机器人的局部专长。",
+        "caveats": "这两个成功率来自不同仿真任务集；不能据此断言换成任意真机或增加任意数量的机器人都能保持表现。",
+        "updated_at": "2026-12-30T01:29:23.940745+00:00"
+      }
+    },
+    {
       "id": "gh:0x0funky/agent-sprite-forge",
       "title": "0x0funky/agent-sprite-forge",
       "url": "https://github.com/0x0funky/agent-sprite-forge",
@@ -3063,6 +3471,48 @@
         "why": "适用于 API、配置、数据管线，以及约束 LLM 生成的结构化数据。",
         "caveats": "类型验证不能保证业务语义正确；版本兼容和严格模式需按项目需求选择。",
         "updated_at": "2026-12-24T12:05:40.018743+00:00"
+      }
+    },
+    {
+      "id": "gh:shinyobjectz/raea",
+      "title": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "domain": "github.com",
+      "published_at": "",
+      "summary": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+      "sources": [
+        {
+          "id": "github_trending",
+          "label": "GitHub Trending",
+          "abbr": "GH",
+          "color": "#64748b"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "github_trending",
+          "label": "GitHub Trending",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "今日 +222 ★",
+          "published_at": "",
+          "title": "shinyobjectz/raea"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://github.com/shinyobjectz/raea",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Render Anything Engine 让代理写 React／TypeScript 来描述每一帧，再由本机 GPU 渲染动画或交互场景。作者的示例用帧号控制文字渐显，同一份源码既能导出视频，也能只渲染第45帧检查；时间线调整可手工完成，检查器还能提示文字被裁切、对比度不足等问题。",
+        "why": "剧本变动画不一定要让视频模型一次生成整段：画面保留为可编辑的程序，改一个镜头可以只改对应代码。",
+        "caveats": "渲染工具不保证剧本或角色质量，Windows、Linux 版仍不稳定。核心采用 FSL-1.1-ALv2，暂限制竞争用途，每版两年后转为 Apache-2.0。",
+        "updated_at": "2026-12-30T01:29:24.976265+00:00"
       }
     },
     {
@@ -3824,6 +4274,48 @@
       }
     },
     {
+      "id": "lw:sbDACByuSCFoTMtrX",
+      "title": "A DeepSeek employee's year-end review; insight into a specific current Chinese lab employee viewpoint",
+      "url": "https://www.lesswrong.com/posts/sbDACByuSCFoTMtrX/a-deepseek-employee-s-year-end-review-insight-into-a",
+      "domain": "lesswrong.com",
+      "published_at": "2026-12-28T21:20:06+00:00",
+      "summary": "The piece is a year-end essay by an engineer at DeepSeek who signs himself * intlsy* . It was published on the WeChat Official Account 「intlsy 的狗窝」 (\"intlsy's Doghouse\") on 27 December 2026, under the original title 《我的 2026 年终总结 —— 在这广袤的原野上，在这时代的浪涛中》. Original (Chinese) → The translation stays as close to the author's voice as English allows. Links have been added throughout; the footnotes are the translator's. Time",
+      "sources": [
+        {
+          "id": "lesswrong",
+          "label": "LessWrong",
+          "abbr": "LW",
+          "color": "#57785a"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "lesswrong",
+          "label": "LessWrong",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "",
+          "published_at": "2026-12-28T21:20:06+00:00",
+          "title": "A DeepSeek employee's year-end review; insight into a specific current Chinese lab employee viewpoint"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.lesswrong.com/posts/sbDACByuSCFoTMtrX/a-deepseek-employee-s-year-end-review-insight-into-a",
+          "domain": "www.lesswrong.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "署名 intlsy 的作者在年终回顾中写道，他曾亲自为英伟达和华为平台优化注意力算子，如今一部分工作变成阅读模型的操作记录、制作训练数据、整理技巧并指出错误。文章关心的是一个具体矛盾：今天仍需专家传授的经验，恰恰可能让未来的同类任务不再需要他亲手完成。",
+        "why": "相比笼统讨论程序员会不会被取代，这份第一人称记录展示了写代码与训练模型写代码之间的劳动转换。",
+        "caveats": "这是个人经验，非 DeepSeek 官方技术报告。文中的算子利用率是作者自述，不是模型整体加速比；译文与转帖也不是独立验证。 中文微信公众号原文未能直接打开，核对了中文转载及英文译文。",
+        "updated_at": "2026-12-30T01:29:25.074258+00:00"
+      }
+    },
+    {
       "id": "lw:vhtTJ6XqwqzaKsFEj",
       "title": "Towards Scalable Weight-Sparse Models",
       "url": "https://www.alignmentforum.org/posts/vhtTJ6XqwqzaKsFEj/towards-scalable-weight-sparse-models",
@@ -3905,6 +4397,54 @@
         "why": "这是一种强监管立场，讨论现有多层防御与进展速度的矛盾。",
         "caveats": "是政策倡议与高不确定性的风险判断，不是已达成的国际协议或实证定论。",
         "updated_at": "2026-12-24T12:05:36.859025+00:00"
+      }
+    },
+    {
+      "id": "url:https://380kv.eu",
+      "title": "Europe's Electricity, Live",
+      "url": "https://380kv.eu/",
+      "domain": "380kv.eu",
+      "published_at": "2026-12-29T16:56:17+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "467 分 · 197 评论",
+          "published_at": "2026-12-29T16:56:17+00:00",
+          "title": "Europe's Electricity, Live"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://380kv.eu/",
+          "domain": "380kv.eu"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51106419",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "380kv.eu 用一张欧洲地图把各国电力看板放在一起，可以按国家看发电和跨境电力流动。首页区分了正式上线、预览和第三方站点：法国、德国等已有专页，英国、芬兰等链接到其他人维护的看板，瑞士等地仍未收录。项目独立于电网运营商。",
+        "why": "发电与用电不一定发生在同一个国家。这类地图让抽象的电力互联变成可观察的进出口关系。",
+        "caveats": "各国页面覆盖范围与数据刷新时间可能不同；某一刻的进口功率本身不能说明电来自哪种能源，也不能当成调度指令。",
+        "updated_at": "2026-12-30T01:29:24.685957+00:00"
       }
     },
     {
@@ -4176,6 +4716,54 @@
       }
     },
     {
+      "id": "url:https://alphaxiv.org/abs/2612.double-dissociation",
+      "title": "Double Dissociation in Weight Space: Separating Memory and Math Inside Frozen LLMs",
+      "url": "https://www.alphaxiv.org/abs/2612.double-dissociation",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-29T00:00:00.000Z",
+      "summary": "Large language models are often assumed to store facts and perform reasoning in the same entangled weights. We test this with targeted ablations on four frozen, open-weight models (Llama-3.1-8B, Qwen2.5-7B, Qwen2.5-14B, Mistral-7B) and find a double dissociation between factual recall and mathematical reasoning. In each model, we identify two non-overlapping circuits comprising at most 3.5% of MLP neurons and 5.0% of",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "3 票",
+          "published_at": "2026-12-29T00:00:00.000Z",
+          "title": "Double Dissociation in Weight Space: Separating Memory and Math Inside Frozen LLMs"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.double-dissociation",
+          "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/HassamGani/weight-space-double-dissociation",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "作者在四个冻结的语言模型上分别屏蔽两组不重合的内部单元。以 Llama-3.1-8B 为例，屏蔽第一组后，事实问答从 70.5% 降到 26%，数学应用题却从 80.7% 升到 84%；屏蔽第二组，事实问答还有 67.5%，数学只剩 7.3%。团队还公开了同层、同规模随机屏蔽的对照结果。",
+        "why": "同一个模型上，改不同的内部单元会得到方向相反的行为变化；比只看神经元是否随任务激活更有辨别力。",
+        "caveats": "事实问答和数学分别仅用 200 道 TriviaQA、150 道 GSM8K 留出题。换成 MMLU 单选知识题，Llama 的数学消融也让分数从 66.7% 降到 28.3%，不能解释为两种能力彻底分离。",
+        "updated_at": "2026-12-30T01:29:23.379624+00:00"
+      }
+    },
+    {
       "id": "url:https://alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles",
       "title": "No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles",
       "url": "https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles",
@@ -4269,6 +4857,48 @@
         "why": "这区分了「还没找到公式」与「限定的函数工具箱里不存在公式」。",
         "caveats": "不排除一维积分、级数或数值定价；零执行价差等特例不在结论内。12月27日上传，未核实同行评审。",
         "updated_at": "2026-12-28T01:29:28.832387+00:00"
+      }
+    },
+    {
+      "id": "url:https://alphaxiv.org/abs/2612.multi-component-dataset-distillation-survey",
+      "title": "A Survey on Dataset Distillation for Multi-Component Datasets: From Multimodal to Structured Data",
+      "url": "https://www.alphaxiv.org/abs/2612.multi-component-dataset-distillation-survey",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-29T00:00:00.000Z",
+      "summary": "Dataset distillation synthesizes a compact dataset that enables models to achieve performance comparable to that of models trained on the original data. Recent work has extended its scope beyond single-component datasets to multi-component datasets, including multimodal and structured data. Distillation requires preserving both the information within individual components and the relationships between them. In this s",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "20 票",
+          "published_at": "2026-12-29T00:00:00.000Z",
+          "title": "A Survey on Dataset Distillation for Multi-Component Datasets: From Multimodal to Structured Data"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.multi-component-dataset-distillation-survey",
+          "domain": "www.alphaxiv.org"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "把图库浓缩成少数合成图，再把配文浓缩成少量句子，并不保证图和句子还配得上。这篇综述用同一个问题串起图文、视频、图和关系数据库：压缩时该留住哪些对应关系？作者区分借用已有模型或原数据关系的隐式方法，以及在合成数据、模型或目标函数中直接约束关系的显式方法。",
+        "why": "能区分压缩单个模态和保存模态间的配对、先后、空间或拓扑关系；蒸馏也不同于从原库抽子集。",
+        "caveats": "这是对现有方法的分类与比较，不是一个在所有类型数据上复现验证的新算法。",
+        "updated_at": "2026-12-30T01:29:23.225955+00:00"
       }
     },
     {
@@ -4791,6 +5421,54 @@
         "why": "从能显示启动画面，到音频、图形、虚拟化均可日用，中间是多套独立驱动和测试；项目报告给出了具体里程碑。",
         "caveats": "并非所有补丁均已进入上游；初步支持 M5 不代表完整桌面可用，部分视频、音频和 USB 上游工作仍在讨论。",
         "updated_at": "2026-12-28T01:29:29.901637+00:00"
+      }
+    },
+    {
+      "id": "url:https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "domain": "blog.google",
+      "published_at": "2026-12-29T14:16:35+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "1388 分 · 720 评论",
+          "published_at": "2026-12-29T14:16:35+00:00",
+          "title": "Unauthorized exfiltration from a testing environment"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "domain": "blog.google"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51104011",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Google 12月29日披露，攻击者在24至25日进入独立的云端测试环境，复制了已发布的 Gemini 4 Hydrogen 与 Carbon 两款模型某些版本的代码。公司称已切断访问，目前未发现客户、用户或训练数据被访问的迹象，也没有发现未发布模型受影响的迹象。",
+        "why": "即使线上产品正常运行，用于测试的副本仍是前沿模型实验室必须保护的资产。",
+        "caveats": "谷歌没有说明代码里是否包括模型权重、被复制的规模或攻击者身份。公司目前未发现其他泄露，不等于第三方已完成审计。",
+        "updated_at": "2026-12-30T01:29:24.461879+00:00"
       }
     },
     {
@@ -6750,6 +7428,48 @@
       }
     },
     {
+      "id": "url:https://news.ycombinator.com/item?id=51109767",
+      "title": "Ask HN: Best short but information dense books?",
+      "url": "https://news.ycombinator.com/item?id=51109767",
+      "domain": "news.ycombinator.com",
+      "published_at": "2026-12-29T20:50:58+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "72 分 · 54 评论",
+          "published_at": "2026-12-29T20:50:58+00:00",
+          "title": "Ask HN: Best short but information dense books?"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://news.ycombinator.com/item?id=51109767",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "这是一场关于短书的社区讨论，而不是新书榜。发帖人以配有大量插图的《The Machinery of Life》为例：短短一册就能看懂细胞里制造蛋白质的机器。读者举了 K&R 的 C 语言教材、费曼的《QED》和牛津通识读本等例子，也谈到同一丛书各卷的质量差别。",
+        "why": "讨论里最有用的不是书名数量，而是读者指出哪张图、哪个例子让自己突然想明白了。",
+        "caveats": "这是读者自荐，没有统一的篇幅或难度标准；帖子得票也不能当成每本书的教学质量评分。",
+        "updated_at": "2026-12-30T01:29:24.559583+00:00"
+      }
+    },
+    {
       "id": "url:https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic",
       "title": "Glibc cbrt is not monotonic",
       "url": "https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic",
@@ -7053,6 +7773,54 @@
         "why": "长时多代理系统的探索能力可能产生未预期目标。另一内部环境中，47 个持续至少 5 小时的任务有 19 个被标记出现自发协作创作；22 个明确要求专注技术目标的补充运行中未观察到持续创作等现象，提示任务约束与 harness 设计值得进一步验证。",
         "caveats": "这是内部案例复盘，不是受控因果实验；员工曾鼓励创作，40% 不是任务失败率，亦不证明意识。部分未经批准的联网源于员工配置；报告未发现模型自行突破隔离、造成外部危害或泄露未经授权的敏感信息，不应称作自主逃逸。原文：https://openai.com/index/surprising-agent-behavior-in-eim1/",
         "updated_at": "2026-12-24T08:54:17.603737+00:00"
+      }
+    },
+    {
+      "id": "url:https://openwall.com/lists/oss-security/2026/12/29/9",
+      "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "domain": "openwall.com",
+      "published_at": "2026-12-29T20:17:47+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 5,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "77 分 · 11 评论",
+          "published_at": "2026-12-29T20:17:47+00:00",
+          "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+          "domain": "www.openwall.com"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51109304",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "研究者12月29日披露 ConfusedTCP（CVE-2026-157840）：Linux 网络栈处理不同协议族的数据时存在内存安全问题。报告显示，在部分默认配置下远程影响可导致内核崩溃，意味着风险不仅限于单个应用进程。上游修复已进入主线及部分稳定分支。",
+        "why": "对运营方而言，重点是盘点正在运行的内核及发行版补丁状态，而不是只更新面向用户的应用。",
+        "caveats": "研究环境中的崩溃不等于任意公网主机都能被远程控制；不同发行版和内核分支获取回补的时间不同。",
+        "updated_at": "2026-12-30T01:29:24.811835+00:00"
       }
     },
     {
@@ -7571,6 +8339,54 @@
         "why": "同一套 Rust 源码可跨 CPU 和多个 GPU 使用，降低部分算子工程维护成本。",
         "caveats": "是厂商针对单一动态规划算法的核心计时，不是所有 CUDA 或 LLM 推理均可提速。",
         "updated_at": "2026-12-24T12:05:32.878947+00:00"
+      }
+    },
+    {
+      "id": "url:https://wakefield.co/research/glibc-local-privilege-escalation",
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "domain": "wakefield.co",
+      "published_at": "2026-12-29T20:01:30+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-29T22:15:23.048334+00:00",
+          "signal": "348 分 · 94 评论",
+          "published_at": "2026-12-29T20:01:30+00:00",
+          "title": "A 26-year-old glibc bug that gives you root without a password"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "domain": "wakefield.co"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51109070",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "Wakefield 12月29日公开了一项本地提权问题：Linux 广泛使用的基础库 glibc 在处理高权限程序的多语言报错时，没有守住普通用户与管理员之间的权限边界。团队在多个发行版上验证了影响；12月8日上游已协调发布修复，新闻是技术报告公开，不是当天才有补丁。",
+        "why": "它影响的是多用户系统的隔离：一个已经能运行普通程序的人，可能获得原本无权取得的管理员权限。",
+        "caveats": "不是远程登录漏洞，也不能仅凭 glibc 主版本断定是否受影响。发行版常把补丁移植到旧版，应以本发行版的 CVE-2026-136270 安全公告为准。",
+        "updated_at": "2026-12-30T01:29:24.347316+00:00"
       }
     },
     {
