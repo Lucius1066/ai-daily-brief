@@ -1,38 +1,38 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30T22:14:27.910576+00:00",
+  "generated_at": "2026-12-31T06:38:05.039863+00:00",
   "cadence_hours": 4,
-  "run_number": 24,
+  "run_number": 25,
   "source_status": {
     "hackernews": {
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "alphaxiv": {
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "huggingface": {
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "lesswrong": {
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "alignmentforum": {
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "localllama": {
       "ok": false,
@@ -52,43 +52,43 @@
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "github_trending": {
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "openai_blog": {
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "anthropic_blog": {
       "ok": true,
       "state": "fresh",
-      "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "count": 4,
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "deepmind_blog": {
       "ok": true,
       "state": "fresh",
       "count": 2,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "transluce": {
       "ok": true,
       "state": "fresh",
       "count": 1,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     },
     "metr": {
       "ok": true,
       "state": "fresh",
       "count": 5,
-      "observed_at": "2026-12-30T22:14:27.910576+00:00"
+      "observed_at": "2026-12-31T06:38:05.039863+00:00"
     }
   },
   "boards": [
@@ -101,70 +101,70 @@
       "url": "https://news.ycombinator.com/",
       "order": "官方 Top Stories",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
+        {
+          "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+          "url": "https://www.hallattorneys.com/dockets/anthropic",
+          "rank": 1,
+          "published_at": "2026-12-31T05:56:02+00:00",
+          "summary": "",
+          "discussion_url": "https://news.ycombinator.com/item?id=51129158",
+          "signal": "115 分 · 21 评论",
+          "github_url": "",
+          "id": "url:https://hallattorneys.com/dockets/anthropic",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
+        {
+          "title": "Request Your Claude Data",
+          "url": "https://declauding.org/",
+          "rank": 2,
+          "published_at": "2026-12-31T04:22:03+00:00",
+          "summary": "",
+          "discussion_url": "https://news.ycombinator.com/item?id=51128612",
+          "signal": "202 分 · 22 评论",
+          "github_url": "",
+          "id": "url:https://declauding.org",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
+        {
+          "title": "NIST – Cryptographic Algorithm Transitions",
+          "url": "https://csrc.nist.gov/projects/crypto-transitions",
+          "rank": 3,
+          "published_at": "2026-12-30T22:47:32+00:00",
+          "summary": "",
+          "discussion_url": "https://news.ycombinator.com/item?id=51125724",
+          "signal": "482 分 · 316 评论",
+          "github_url": "",
+          "id": "url:https://csrc.nist.gov/projects/crypto-transitions",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
+        {
+          "title": "We live in a poorly written sci-fi movie",
+          "url": "https://galshaya.com/sci-fi",
+          "rank": 4,
+          "published_at": "2026-12-31T04:10:11+00:00",
+          "summary": "",
+          "discussion_url": "https://news.ycombinator.com/item?id=51128534",
+          "signal": "90 分 · 34 评论",
+          "github_url": "",
+          "id": "url:https://galshaya.com/sci-fi",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
         {
           "title": "Ladybird is now available for Windows",
           "url": "https://ladybird.org/posts/windows-alpha/",
-          "rank": 1,
+          "rank": 5,
           "published_at": "2026-12-30T16:50:14+00:00",
           "summary": "",
           "discussion_url": "https://news.ycombinator.com/item?id=51120999",
-          "signal": "747 分 · 362 评论",
+          "signal": "1060 分 · 490 评论",
           "github_url": "",
           "id": "url:https://ladybird.org/posts/windows-alpha",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "How LLMs work, an intuitive and visual guide",
-          "url": "https://www.jonathanlhuang.com/llms/",
-          "rank": 2,
-          "published_at": "2026-12-30T16:38:29+00:00",
-          "summary": "",
-          "discussion_url": "https://news.ycombinator.com/item?id=51120884",
-          "signal": "543 分 · 108 评论",
-          "github_url": "",
-          "id": "url:https://jonathanlhuang.com/llms",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "RSS is the best social media network/platform/protocol, here's why",
-          "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
-          "rank": 3,
-          "published_at": "2026-12-30T20:12:23+00:00",
-          "summary": "",
-          "discussion_url": "https://news.ycombinator.com/item?id=51123718",
-          "signal": "190 分 · 63 评论",
-          "github_url": "",
-          "id": "url:https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "Down the USB-C rabbit hole",
-          "url": "https://chuck.is/usb-c/",
-          "rank": 4,
-          "published_at": "2026-12-30T17:21:28+00:00",
-          "summary": "",
-          "discussion_url": "https://news.ycombinator.com/item?id=51121362",
-          "signal": "246 分 · 145 评论",
-          "github_url": "",
-          "id": "url:https://chuck.is/usb-c",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
-          "url": "https://news.ycombinator.com/item?id=51090202",
-          "rank": 5,
-          "published_at": "2026-12-28T16:44:20+00:00",
-          "summary": "",
-          "discussion_url": "https://news.ycombinator.com/item?id=51090202",
-          "signal": "1055 分 · 705 评论",
-          "github_url": "",
-          "id": "url:https://news.ycombinator.com/item?id=51090202",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
-      "history_count": 84
+      "history_count": 88
     },
     {
       "id": "alphaxiv",
@@ -175,31 +175,31 @@
       "url": "https://www.alphaxiv.org/",
       "order": "Hot · 近 3 天",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
-        {
-          "title": "Anonymous Solutions to Langlands Reciprocity for GL(n) and Related Conjectures",
-          "url": "https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
-          "rank": 1,
-          "published_at": "2026-12-29T00:00:00.000Z",
-          "summary": "This editorial index summarizes 29 named Lean declarations in the anonymous constantterm/gln repository. They concern Langlands reciprocity for general linear groups over number fields, the Ramanujan and Selberg conjectures, the grand Riemann hypothesis, and related questions in arithmetic geometry. Five declarations restate or combine earlier entries. Each links to the original Lean source. The summaries describe th",
-          "discussion_url": "https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
-          "signal": "69 票",
-          "github_url": "https://github.com/constantterm/gln",
-          "id": "url:https://alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
         {
           "title": "Double Dissociation in Weight Space: Separating Memory and Math Inside Frozen LLMs",
           "url": "https://www.alphaxiv.org/abs/2612.double-dissociation",
-          "rank": 2,
+          "rank": 1,
           "published_at": "2026-12-29T00:00:00.000Z",
           "summary": "Large language models are often assumed to store facts and perform reasoning in the same entangled weights. We test this with targeted ablations on four frozen, open-weight models (Llama-3.1-8B, Qwen2.5-7B, Qwen2.5-14B, Mistral-7B) and find a double dissociation between factual recall and mathematical reasoning. In each model, we identify two non-overlapping circuits comprising at most 3.5% of MLP neurons and 5.0% of",
           "discussion_url": "https://www.alphaxiv.org/abs/2612.double-dissociation",
-          "signal": "23 票",
+          "signal": "25 票",
           "github_url": "https://github.com/HassamGani/weight-space-double-dissociation",
           "id": "url:https://alphaxiv.org/abs/2612.double-dissociation",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
+        {
+          "title": "Anonymous Solutions to Langlands Reciprocity for GL(n) and Related Conjectures",
+          "url": "https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
+          "rank": 2,
+          "published_at": "2026-12-29T00:00:00.000Z",
+          "summary": "This editorial index summarizes 29 named Lean declarations in the anonymous constantterm/gln repository. They concern Langlands reciprocity for general linear groups over number fields, the Ramanujan and Selberg conjectures, the grand Riemann hypothesis, and related questions in arithmetic geometry. Five declarations restate or combine earlier entries. Each links to the original Lean source. The summaries describe th",
+          "discussion_url": "https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
+          "signal": "71 票",
+          "github_url": "https://github.com/constantterm/gln",
+          "id": "url:https://alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
@@ -208,10 +208,10 @@
           "published_at": "2026-12-28T07:23:25.000Z",
           "summary": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) first adapts the mode",
           "discussion_url": "https://www.alphaxiv.org/abs/2612.44397",
-          "signal": "63 票",
+          "signal": "67 票",
           "github_url": "https://github.com/jet-ai-projects/ReDAPT",
           "id": "arxiv:2612.44397",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
@@ -220,10 +220,10 @@
           "published_at": "2026-12-29T09:52:21.000Z",
           "summary": "Robot-use agents place a vision-language model (VLM) inside the control loop, where long chains of thought slow each step and reinforcement learning (RL) is expensive. We introduce Robota-PD, a privileged distillation method that reduces both costs within pure RL. A student and a frozen teacher from the same VLM family start from the same state. The teacher holds a privilege, either higher reasoning effort or simulat",
           "discussion_url": "https://www.alphaxiv.org/abs/2612.46308",
-          "signal": "10 票",
+          "signal": "11 票",
           "github_url": "",
           "id": "arxiv:2612.46308",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Separation-Dependent Minimax Rates for Finite Location-Scale Gaussian Mixtures",
@@ -232,10 +232,10 @@
           "published_at": "2026-12-29T06:06:16.000Z",
           "summary": "We study how component separation affects parameter estimation in finite multivariate Gaussian mixtures with unknown means and covariances. We measure separation by the Euclidean distance between means plus the square root of the Frobenius distance between covariances. Using the Gaussian heat equation, we derive inverse inequalities that bound the $1$-Wasserstein errors of the joint mixing measure and its marginals i",
           "discussion_url": "https://www.alphaxiv.org/abs/2612.46005",
-          "signal": "2 票",
+          "signal": "3 票",
           "github_url": "",
           "id": "arxiv:2612.46005",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
       "history_count": 39
@@ -249,75 +249,75 @@
       "url": "https://huggingface.co/papers",
       "order": "Daily Papers 当日原生热榜",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
-          "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
-          "url": "https://arxiv.org/abs/2612.45409",
+          "title": "Learning the dynamics of clinical trajectories during hospitalization",
+          "url": "https://arxiv.org/abs/2612.47620",
           "rank": 1,
-          "published_at": "2026-12-28T00:00:00.000Z",
-          "summary": "A family of interactive video generation models, starting with YiMu v1, enables real-time audiovisual avatar generation with synchronized speech and video controlled by text instructions.",
-          "discussion_url": "https://huggingface.co/papers/2612.45409",
-          "signal": "87 赞",
-          "github_url": "https://github.com/YiMu-VidGen/YiMu",
-          "source_date": "2026-12-30",
-          "id": "arxiv:2612.45409",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "published_at": "2026-12-30T00:00:00.000Z",
+          "summary": "LYNIC is a medical world model pretrained on large-scale inpatient clinical event data that learns unified patient representations via self-supervised prediction of next-event timing and embeddings, enabling generalizable clinical prediction, retrieval, and search across tasks.",
+          "discussion_url": "https://huggingface.co/papers/2612.47620",
+          "signal": "25 赞",
+          "github_url": "",
+          "source_date": "2026-12-31",
+          "id": "arxiv:2612.47620",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
-          "title": "When Agents Can Rewrite Model Weights",
-          "url": "https://arxiv.org/abs/2612.44245",
+          "title": "Omni Agents' Last Exam",
+          "url": "https://arxiv.org/abs/2612.48994",
           "rank": 2,
-          "published_at": "2026-12-28T00:00:00.000Z",
-          "summary": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures. GPT-6.3 achieved 95.6% mean compliance across five output rules,",
-          "discussion_url": "https://huggingface.co/papers/2612.44245",
-          "signal": "84 赞",
-          "github_url": "https://github.com/Xxxxxsun/weight-space-programming",
-          "source_date": "2026-12-30",
-          "id": "arxiv:2612.44245",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "published_at": "2026-12-30T00:00:00.000Z",
+          "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdepe",
+          "discussion_url": "https://huggingface.co/papers/2612.48994",
+          "signal": "20 赞",
+          "github_url": "https://github.com/NJU-LINK/OmniALE",
+          "source_date": "2026-12-31",
+          "id": "arxiv:2612.48994",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
-          "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
-          "url": "https://arxiv.org/abs/2612.43788",
+          "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
+          "url": "https://arxiv.org/abs/2612.46430",
           "rank": 3,
-          "published_at": "2026-12-27T00:00:00.000Z",
-          "summary": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than o",
-          "discussion_url": "https://huggingface.co/papers/2612.43788",
-          "signal": "45 赞",
-          "github_url": "https://github.com/zmli6/ruler-si",
-          "source_date": "2026-12-30",
-          "id": "arxiv:2612.43788",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
-          "url": "https://arxiv.org/abs/2612.45443",
-          "rank": 4,
-          "published_at": "2026-12-28T00:00:00.000Z",
-          "summary": "HandCrafter reconstructs 3D hand motion from monocular hand-object interaction videos by generating complementary viewpoints with a geometry foundation model and video diffusion, then decoding MANO parameters from multi-view diffusion representations under mixed multi-view and monocular supervision.",
-          "discussion_url": "https://huggingface.co/papers/2612.45443",
-          "signal": "34 赞",
-          "github_url": "",
-          "source_date": "2026-12-30",
-          "id": "arxiv:2612.45443",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
-          "url": "https://arxiv.org/abs/2612.43893",
-          "rank": 5,
           "published_at": "2026-12-29T00:00:00.000Z",
-          "summary": "HyperCLOVA X OMNI is a cost-efficient multimodal agent that processes text, images, video, and audio, returns text and tool calls, and performs strongly on Korean web-agent and tool-use benchmarks while improving policy adherence through system-level control.",
-          "discussion_url": "https://huggingface.co/papers/2612.43893",
-          "signal": "32 赞",
-          "github_url": "",
-          "source_date": "2026-12-30",
-          "id": "arxiv:2612.43893",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "summary": "A scalable framework synthesizes audio-visual full-duplex dialogue from real-world videos, and a benchmark with fine-tuned MiniCPM-o 4.5 shows improved visually grounded intent tracking and self-revision.",
+          "discussion_url": "https://huggingface.co/papers/2612.46430",
+          "signal": "20 赞",
+          "github_url": "https://github.com/SLAI-AITP-Team/VisualFD-27K",
+          "source_date": "2026-12-31",
+          "id": "arxiv:2612.46430",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
+        {
+          "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+          "url": "https://arxiv.org/abs/2612.47191",
+          "rank": 4,
+          "published_at": "2026-12-29T00:00:00.000Z",
+          "summary": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. ",
+          "discussion_url": "https://huggingface.co/papers/2612.47191",
+          "signal": "20 赞",
+          "github_url": "https://github.com/luo0207/PreciseGen",
+          "source_date": "2026-12-31",
+          "id": "arxiv:2612.47191",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
+        {
+          "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+          "url": "https://arxiv.org/abs/2612.45391",
+          "rank": 5,
+          "published_at": "2026-12-28T00:00:00.000Z",
+          "summary": "Reelvolve is a recursively self-evolving code-video agent framework that uses controlled experiments and hierarchical program evolution to improve spatiotemporal control and video quality, with a new benchmark CVRSI-Bench.",
+          "discussion_url": "https://huggingface.co/papers/2612.45391",
+          "signal": "14 赞",
+          "github_url": "https://github.com/merrick-lei/reelvolve",
+          "source_date": "2026-12-31",
+          "id": "arxiv:2612.45391",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
-      "history_count": 46
+      "history_count": 51
     },
     {
       "id": "lesswrong",
@@ -328,19 +328,19 @@
       "url": "https://www.lesswrong.com/",
       "order": "Frontpage RSS · 近 14 天",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
-          "title": "Community Norms, Police, Leadership and Abuse Reporting",
-          "url": "https://www.lesswrong.com/posts/3LqwiXHuZohBQXicN/community-norms-police-leadership-and-abuse-reporting",
+          "title": "Not all detox is bullshit",
+          "url": "https://www.lesswrong.com/posts/xGmrCfmEDAkgzKyWh/not-all-detox-is-bullshit",
           "rank": 1,
-          "published_at": "2026-12-30T20:29:08+00:00",
-          "summary": "Preamble: Not 100% certain if this is the right place and I am writing this quickly since I think it is important to prioritize discussion. As a disclaimer, discussing some attitudes and behaviors around sex I find extremely concerning. Also, it may be worth noting I personally have very limited exposure to 'kink' communities which are prevalent in these discussions. I am going to try to keep this concise to encourag",
+          "published_at": "2026-12-31T00:38:19+00:00",
+          "summary": "Detox, as a stepchild of the medical field (broadly defined), has a bad reputation for a good reason. The vast majority of detox is bunk. The people selling their detox cure or protocol usually have no basis as to why their detox is needed or how it’s supposed to work. However, I’d like to argue that not all detox is bunk. I think there is an interesting and potentially impactful area of medicine hiding under all tha",
           "discussion_url": "",
           "signal": "",
           "github_url": "",
-          "id": "lw:3LqwiXHuZohBQXicN",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "id": "lw:xGmrCfmEDAkgzKyWh",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Be Prepared for Warning Shots",
@@ -352,7 +352,7 @@
           "signal": "",
           "github_url": "",
           "id": "lw:zN7mkdFg8uTGa8dqv",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "LoRA Cramming: You can hide 100 behaviours in one LoRA at different strengths",
@@ -364,7 +364,7 @@
           "signal": "",
           "github_url": "",
           "id": "lw:Hx83RWiEdsBwRjpDG",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Free Speech, Dead Dogma",
@@ -376,7 +376,7 @@
           "signal": "",
           "github_url": "",
           "id": "lw:ojpD9Fu2cGvkywqdG",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Shorter timelines don’t justify myopic planning",
@@ -388,11 +388,26 @@
           "signal": "",
           "github_url": "",
           "id": "lw:eEdjNDqbtFcGWSvvD",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
-      "history_count": 56,
+      "history_count": 57,
       "preview_items": [
+        {
+          "title": "Not all detox is bullshit",
+          "url": "https://www.lesswrong.com/posts/xGmrCfmEDAkgzKyWh/not-all-detox-is-bullshit",
+          "rank": 1,
+          "published_at": "2026-12-31T00:38:19+00:00",
+          "summary": "Detox, as a stepchild of the medical field (broadly defined), has a bad reputation for a good reason. The vast majority of detox is bunk. The people selling their detox cure or protocol usually have no basis as to why their detox is needed or how it’s supposed to work. However, I’d like to argue that not all detox is bunk. I think there is an interesting and potentially impactful area of medicine hiding under all tha",
+          "discussion_url": "",
+          "signal": "",
+          "github_url": "",
+          "id": "lw:xGmrCfmEDAkgzKyWh",
+          "first_collected_at": "2026-12-31T06:38:05.039863+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "original_links": [],
+          "legacy": false
+        },
         {
           "title": "Community Norms, Police, Leadership and Abuse Reporting",
           "url": "https://www.lesswrong.com/posts/3LqwiXHuZohBQXicN/community-norms-police-leadership-and-abuse-reporting",
@@ -419,7 +434,7 @@
           "github_url": "",
           "id": "lw:zN7mkdFg8uTGa8dqv",
           "first_collected_at": "2026-12-30T22:14:27.910576+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -434,7 +449,7 @@
           "github_url": "",
           "id": "lw:Hx83RWiEdsBwRjpDG",
           "first_collected_at": "2026-12-30T22:14:27.910576+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -449,22 +464,7 @@
           "github_url": "",
           "id": "lw:ojpD9Fu2cGvkywqdG",
           "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "original_links": [],
-          "legacy": false
-        },
-        {
-          "title": "Shorter timelines don’t justify myopic planning",
-          "url": "https://www.lesswrong.com/posts/eEdjNDqbtFcGWSvvD/shorter-timelines-don-t-justify-myopic-planning-1",
-          "rank": 5,
-          "published_at": "2026-12-30T09:23:18+00:00",
-          "summary": "I’ll start with a brief story about a conversation I had with a grantmaker about funding work on AI alignment. They said that the project sounded interesting, but it was likely to take a year or more to bear fruit, and timelines are short so they want to focus on things that can help deal with that. I’ve been thinking about that a lot, because I think it’s not necessarily wrong, but it is emblematic of types of mista",
-          "discussion_url": "",
-          "signal": "",
-          "github_url": "",
-          "id": "lw:eEdjNDqbtFcGWSvvD",
-          "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         }
@@ -479,7 +479,7 @@
       "url": "https://www.alignmentforum.org/",
       "order": "RSS · 近 14 天",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
           "title": "My personal takes on METR’s alignment assessment of Anthropic models",
@@ -491,7 +491,7 @@
           "signal": "",
           "github_url": "",
           "id": "lw:bn2tAgg5SH6ghbygM",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]",
@@ -503,7 +503,7 @@
           "signal": "",
           "github_url": "",
           "id": "lw:N3LHaPaHHyny4oGNd",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]",
@@ -515,7 +515,7 @@
           "signal": "",
           "github_url": "",
           "id": "lw:FGdMJgonhrwewLJne",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Five Basic Questions About Reward Hacking on METR Tasks",
@@ -527,7 +527,7 @@
           "signal": "",
           "github_url": "",
           "id": "lw:k3eaTE2HJ3akkEq6w",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Towards Scalable Weight-Sparse Models",
@@ -539,7 +539,7 @@
           "signal": "",
           "github_url": "",
           "id": "lw:vhtTJ6XqwqzaKsFEj",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
       "history_count": 10,
@@ -555,7 +555,7 @@
           "github_url": "",
           "id": "lw:bn2tAgg5SH6ghbygM",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -570,7 +570,7 @@
           "github_url": "",
           "id": "lw:N3LHaPaHHyny4oGNd",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -585,7 +585,7 @@
           "github_url": "",
           "id": "lw:FGdMJgonhrwewLJne",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -600,7 +600,7 @@
           "github_url": "",
           "id": "lw:k3eaTE2HJ3akkEq6w",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -615,7 +615,7 @@
           "github_url": "",
           "id": "lw:vhtTJ6XqwqzaKsFEj",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         }
@@ -662,7 +662,7 @@
       "url": "https://lobste.rs/",
       "order": "Hottest",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
           "title": "Banning ZeroVer and verifying SemVer | Gleam v1.20.0",
@@ -671,62 +671,107 @@
           "published_at": "2026-12-30T07:00:26.295-06:00",
           "summary": "",
           "discussion_url": "https://lobste.rs/s/iylyjo/banning_zerover_verifying_semver_gleam",
-          "signal": "74 分 · 11 评论",
+          "signal": "91 分 · 15 评论",
           "github_url": "",
           "id": "url:https://gleam.run/news/banning-zerover-and-verifying-semver",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
+        {
+          "title": "I just stole $960 from the lemmy.1095.me spambots",
+          "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+          "rank": 2,
+          "published_at": "2026-12-30T18:07:36.455-06:00",
+          "summary": "",
+          "discussion_url": "https://lobste.rs/s/qx84tq/i_just_stole_960_from_lemmy_1095_me",
+          "signal": "33 分 · 2 评论",
+          "github_url": "",
+          "id": "url:https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
+        },
+        {
+          "title": "How to install Anubis on SteamOS",
+          "url": "https://xeiaso.net/blog/2026/anubis-steam-deck/",
+          "rank": 3,
+          "published_at": "2026-12-30T17:09:34.485-06:00",
+          "summary": "",
+          "discussion_url": "https://lobste.rs/s/oycu6b/how_install_anubis_on_steamos",
+          "signal": "16 分 · 2 评论",
+          "github_url": "",
+          "id": "url:https://xeiaso.net/blog/2026/anubis-steam-deck",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Upgrading SSH keys",
           "url": "https://hugovk.dev/blog/2026/upgrading-ssh-keys/",
-          "rank": 2,
+          "rank": 4,
           "published_at": "2026-12-30T06:03:40.875-06:00",
           "summary": "",
           "discussion_url": "https://lobste.rs/s/cyikc0/upgrading_ssh_keys",
-          "signal": "23 分 · 21 评论",
+          "signal": "36 分 · 22 评论",
           "github_url": "",
           "id": "url:https://hugovk.dev/blog/2026/upgrading-ssh-keys",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
-          "title": "The story of my reward check from Don Knuth",
-          "url": "https://mathstodon.xyz/@byorgey/117673139818437657",
-          "rank": 3,
-          "published_at": "2026-12-30T04:58:40.048-06:00",
-          "summary": "",
-          "discussion_url": "https://lobste.rs/s/t48tin/story_my_reward_check_from_don_knuth",
-          "signal": "35 分 · 0 评论",
-          "github_url": "",
-          "id": "url:https://mathstodon.xyz/@byorgey/117673139818437657",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "Why I love Julia",
-          "url": "https://blog.ofdisorder.de/blogs/006.html",
-          "rank": 4,
-          "published_at": "2026-12-30T02:26:57.129-06:00",
-          "summary": "",
-          "discussion_url": "https://lobste.rs/s/hmqabp/why_i_love_julia",
-          "signal": "22 分 · 17 评论",
-          "github_url": "",
-          "id": "url:https://blog.ofdisorder.de/blogs/006.html",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "String operations are evil (2025)",
-          "url": "https://boppreh.com/strings",
+          "title": "Drawing 2D SDFs as if they were vector shapes",
+          "url": "https://hugodaniel.com/posts/drawing-2d-sdfs-as-if-they-were-vector-shapes/",
           "rank": 5,
-          "published_at": "2026-12-29T21:20:37.234-06:00",
+          "published_at": "2026-12-30T16:52:05.418-06:00",
           "summary": "",
-          "discussion_url": "https://lobste.rs/s/jyoe2x/string_operations_are_evil_2025",
-          "signal": "34 分 · 19 评论",
+          "discussion_url": "https://lobste.rs/s/erkoqx/drawing_2d_sdfs_as_if_they_were_vector",
+          "signal": "7 分 · 2 评论",
           "github_url": "",
-          "id": "url:https://boppreh.com/strings",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "id": "url:https://hugodaniel.com/posts/drawing-2d-sdfs-as-if-they-were-vector-shapes",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
-      "history_count": 47,
+      "history_count": 50,
       "preview_items": [
+        {
+          "title": "I just stole $960 from the lemmy.1095.me spambots",
+          "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+          "rank": 2,
+          "published_at": "2026-12-30T18:07:36.455-06:00",
+          "summary": "",
+          "discussion_url": "https://lobste.rs/s/qx84tq/i_just_stole_960_from_lemmy_1095_me",
+          "signal": "33 分 · 2 评论",
+          "github_url": "",
+          "id": "url:https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+          "first_collected_at": "2026-12-31T06:38:05.039863+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "original_links": [],
+          "legacy": false
+        },
+        {
+          "title": "How to install Anubis on SteamOS",
+          "url": "https://xeiaso.net/blog/2026/anubis-steam-deck/",
+          "rank": 3,
+          "published_at": "2026-12-30T17:09:34.485-06:00",
+          "summary": "",
+          "discussion_url": "https://lobste.rs/s/oycu6b/how_install_anubis_on_steamos",
+          "signal": "16 分 · 2 评论",
+          "github_url": "",
+          "id": "url:https://xeiaso.net/blog/2026/anubis-steam-deck",
+          "first_collected_at": "2026-12-31T06:38:05.039863+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "original_links": [],
+          "legacy": false
+        },
+        {
+          "title": "Drawing 2D SDFs as if they were vector shapes",
+          "url": "https://hugodaniel.com/posts/drawing-2d-sdfs-as-if-they-were-vector-shapes/",
+          "rank": 5,
+          "published_at": "2026-12-30T16:52:05.418-06:00",
+          "summary": "",
+          "discussion_url": "https://lobste.rs/s/erkoqx/drawing_2d_sdfs_as_if_they_were_vector",
+          "signal": "7 分 · 2 评论",
+          "github_url": "",
+          "id": "url:https://hugodaniel.com/posts/drawing-2d-sdfs-as-if-they-were-vector-shapes",
+          "first_collected_at": "2026-12-31T06:38:05.039863+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "original_links": [],
+          "legacy": false
+        },
         {
           "title": "Banning ZeroVer and verifying SemVer | Gleam v1.20.0",
           "url": "https://gleam.run/news/banning-zerover-and-verifying-semver/",
@@ -734,71 +779,26 @@
           "published_at": "2026-12-30T07:00:26.295-06:00",
           "summary": "",
           "discussion_url": "https://lobste.rs/s/iylyjo/banning_zerover_verifying_semver_gleam",
-          "signal": "74 分 · 11 评论",
+          "signal": "91 分 · 15 评论",
           "github_url": "",
           "id": "url:https://gleam.run/news/banning-zerover-and-verifying-semver",
           "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
         {
           "title": "Upgrading SSH keys",
           "url": "https://hugovk.dev/blog/2026/upgrading-ssh-keys/",
-          "rank": 2,
+          "rank": 4,
           "published_at": "2026-12-30T06:03:40.875-06:00",
           "summary": "",
           "discussion_url": "https://lobste.rs/s/cyikc0/upgrading_ssh_keys",
-          "signal": "23 分 · 21 评论",
+          "signal": "36 分 · 22 评论",
           "github_url": "",
           "id": "url:https://hugovk.dev/blog/2026/upgrading-ssh-keys",
           "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "original_links": [],
-          "legacy": false
-        },
-        {
-          "title": "The story of my reward check from Don Knuth",
-          "url": "https://mathstodon.xyz/@byorgey/117673139818437657",
-          "rank": 3,
-          "published_at": "2026-12-30T04:58:40.048-06:00",
-          "summary": "",
-          "discussion_url": "https://lobste.rs/s/t48tin/story_my_reward_check_from_don_knuth",
-          "signal": "35 分 · 0 评论",
-          "github_url": "",
-          "id": "url:https://mathstodon.xyz/@byorgey/117673139818437657",
-          "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "original_links": [],
-          "legacy": false
-        },
-        {
-          "title": "Why I love Julia",
-          "url": "https://blog.ofdisorder.de/blogs/006.html",
-          "rank": 4,
-          "published_at": "2026-12-30T02:26:57.129-06:00",
-          "summary": "",
-          "discussion_url": "https://lobste.rs/s/hmqabp/why_i_love_julia",
-          "signal": "22 分 · 17 评论",
-          "github_url": "",
-          "id": "url:https://blog.ofdisorder.de/blogs/006.html",
-          "first_collected_at": "2026-12-30T22:14:27.910576+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "original_links": [],
-          "legacy": false
-        },
-        {
-          "title": "String operations are evil (2025)",
-          "url": "https://boppreh.com/strings",
-          "rank": 5,
-          "published_at": "2026-12-29T21:20:37.234-06:00",
-          "summary": "",
-          "discussion_url": "https://lobste.rs/s/jyoe2x/string_operations_are_evil_2025",
-          "signal": "34 分 · 19 评论",
-          "github_url": "",
-          "id": "url:https://boppreh.com/strings",
-          "first_collected_at": "2026-12-30T22:14:27.910576+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         }
@@ -813,7 +813,7 @@
       "url": "https://github.com/trending?since=daily",
       "order": "Daily Trending",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
           "title": "cursor/plugins",
@@ -822,10 +822,10 @@
           "published_at": "",
           "summary": "Cursor plugin specification and official plugins",
           "discussion_url": "",
-          "signal": "今日 +2,631 ★",
+          "signal": "今日 +2,574 ★",
           "github_url": "",
           "id": "gh:cursor/plugins",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "0x0funky/agent-sprite-forge",
@@ -834,10 +834,10 @@
           "published_at": "",
           "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
           "discussion_url": "",
-          "signal": "今日 +2,252 ★",
+          "signal": "今日 +2,326 ★",
           "github_url": "",
           "id": "gh:0x0funky/agent-sprite-forge",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "mattpocock/skills",
@@ -846,10 +846,10 @@
           "published_at": "",
           "summary": "Skills for Real Engineers. Straight from my .agents directory.",
           "discussion_url": "",
-          "signal": "今日 +1,703 ★",
+          "signal": "今日 +1,689 ★",
           "github_url": "",
           "id": "gh:mattpocock/skills",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "OpenBMB/VoxCPM",
@@ -858,10 +858,10 @@
           "published_at": "",
           "summary": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
           "discussion_url": "",
-          "signal": "今日 +487 ★",
+          "signal": "今日 +495 ★",
           "github_url": "",
           "id": "gh:openbmb/voxcpm",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "pbakaus/impeccable",
@@ -870,10 +870,10 @@
           "published_at": "",
           "summary": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
           "discussion_url": "",
-          "signal": "今日 +1,077 ★",
+          "signal": "今日 +1,065 ★",
           "github_url": "",
           "id": "gh:pbakaus/impeccable",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
       "history_count": 28,
@@ -885,11 +885,11 @@
           "published_at": "",
           "summary": "Cursor plugin specification and official plugins",
           "discussion_url": "",
-          "signal": "今日 +2,631 ★",
+          "signal": "今日 +2,574 ★",
           "github_url": "",
           "id": "gh:cursor/plugins",
           "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -900,11 +900,11 @@
           "published_at": "",
           "summary": "Skills for Real Engineers. Straight from my .agents directory.",
           "discussion_url": "",
-          "signal": "今日 +1,703 ★",
+          "signal": "今日 +1,689 ★",
           "github_url": "",
           "id": "gh:mattpocock/skills",
           "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -915,11 +915,11 @@
           "published_at": "",
           "summary": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
           "discussion_url": "",
-          "signal": "今日 +487 ★",
+          "signal": "今日 +495 ★",
           "github_url": "",
           "id": "gh:openbmb/voxcpm",
           "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -930,11 +930,11 @@
           "published_at": "",
           "summary": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
           "discussion_url": "",
-          "signal": "今日 +1,077 ★",
+          "signal": "今日 +1,065 ★",
           "github_url": "",
           "id": "gh:pbakaus/impeccable",
           "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -964,7 +964,7 @@
       "url": "https://openai.com/news/",
       "order": "RSS · 近 14 天",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
           "title": "Animating worlds",
@@ -976,7 +976,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://openai.com/index/animating-worlds",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "A Sonnet for Another Machine",
@@ -988,7 +988,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
@@ -1000,7 +1000,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://openai.com/index/chatgpt-financial-services-updates",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "An update on OpenAI’s approach to safety cases",
@@ -1012,7 +1012,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://openai.com/index/openai-safety-cases-update",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Opening an OpenAI Office in Canada",
@@ -1024,7 +1024,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://openai.com/index/opening-an-openai-office-in-canada",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
       "history_count": 34,
@@ -1040,7 +1040,7 @@
           "github_url": "",
           "id": "url:https://openai.com/index/animating-worlds",
           "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [
             {
               "label": "原文链接",
@@ -1062,7 +1062,7 @@
           "github_url": "",
           "id": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
           "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [
             {
               "label": "原文链接",
@@ -1090,7 +1090,7 @@
           "github_url": "",
           "id": "url:https://openai.com/index/chatgpt-financial-services-updates",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1105,7 +1105,7 @@
           "github_url": "",
           "id": "url:https://openai.com/index/openai-safety-cases-update",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1120,7 +1120,7 @@
           "github_url": "",
           "id": "url:https://openai.com/index/opening-an-openai-office-in-canada",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         }
@@ -1135,7 +1135,7 @@
       "url": "https://www.anthropic.com/news",
       "order": "第三方 RSS 镜像 · 近 14 天",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
           "title": "Updating Claude’s constitution",
@@ -1147,7 +1147,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://anthropic.com/news/updating-claudes-constitution",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Piloting a speed limit on AI self-improvement",
@@ -1159,7 +1159,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://anthropic.com/news/piloting-a-speed-limit",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
@@ -1171,7 +1171,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Expanding our safeguards on AI research",
@@ -1183,19 +1183,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://anthropic.com/news/expanding-safeguards-ai-research",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
-        },
-        {
-          "title": "Introducing Claude Conjectures",
-          "url": "https://www.anthropic.com/conjectures",
-          "rank": 5,
-          "published_at": "2026-12-17T00:00:00+00:00",
-          "summary": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.",
-          "discussion_url": "",
-          "signal": "",
-          "github_url": "",
-          "id": "url:https://anthropic.com/conjectures",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
       "history_count": 8,
@@ -1211,7 +1199,7 @@
           "github_url": "",
           "id": "url:https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1226,7 +1214,7 @@
           "github_url": "",
           "id": "url:https://anthropic.com/news/piloting-a-speed-limit",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1241,7 +1229,7 @@
           "github_url": "",
           "id": "url:https://anthropic.com/news/updating-claudes-constitution",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1256,22 +1244,7 @@
           "github_url": "",
           "id": "url:https://anthropic.com/news/expanding-safeguards-ai-research",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "original_links": [],
-          "legacy": false
-        },
-        {
-          "title": "Introducing Claude Conjectures",
-          "url": "https://www.anthropic.com/conjectures",
-          "rank": 5,
-          "published_at": "2026-12-17T00:00:00+00:00",
-          "summary": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.",
-          "discussion_url": "",
-          "signal": "",
-          "github_url": "",
-          "id": "url:https://anthropic.com/conjectures",
-          "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         }
@@ -1286,7 +1259,7 @@
       "url": "https://deepmind.google/blog/",
       "order": "RSS · 近 14 天",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
           "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -1298,7 +1271,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Bringing real-time security oversight to AI agents",
@@ -1310,7 +1283,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
       "history_count": 8,
@@ -1326,7 +1299,7 @@
           "github_url": "",
           "id": "url:https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
           "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1341,7 +1314,7 @@
           "github_url": "",
           "id": "url:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
           "first_collected_at": "2026-12-24T08:06:42.527497+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [
             {
               "label": "原文链接",
@@ -1363,7 +1336,7 @@
       "url": "https://transluce.org/research",
       "order": "研究页 · 近 14 天",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
           "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents",
@@ -1375,7 +1348,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://transluce.org/investigations/department-of-labor-compromise",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
       "history_count": 1,
@@ -1391,7 +1364,7 @@
           "github_url": "",
           "id": "url:https://transluce.org/investigations/department-of-labor-compromise",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         }
@@ -1406,7 +1379,7 @@
       "url": "https://metr.org/blog/",
       "order": "官方 RSS · 近 14 天",
       "state": "fresh",
-      "observed_at": "2026-12-30T22:14:27.910576+00:00",
+      "observed_at": "2026-12-31T06:38:05.039863+00:00",
       "items": [
         {
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
@@ -1418,7 +1391,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://metr.org/blog/2026-12-22-anthropic-control-assessment",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
@@ -1430,7 +1403,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://metr.org/blog/2026-12-22-anthropic-alignment-assessment",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Summary of METR's review of evidence regarding Amazon Ergo",
@@ -1442,7 +1415,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://metr.org/blog/2026-12-22-amazon-ergo",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Five Basic Questions About Reward Hacking on METR Tasks",
@@ -1454,7 +1427,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         },
         {
           "title": "Open-Source Agent Evaluation Platform",
@@ -1466,7 +1439,7 @@
           "signal": "",
           "github_url": "",
           "id": "url:https://metr.org/blog/2026-12-17-hawk",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00"
         }
       ],
       "history_count": 7,
@@ -1482,7 +1455,7 @@
           "github_url": "",
           "id": "url:https://metr.org/blog/2026-12-22-amazon-ergo",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1497,7 +1470,7 @@
           "github_url": "",
           "id": "url:https://metr.org/blog/2026-12-22-anthropic-alignment-assessment",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1512,7 +1485,7 @@
           "github_url": "",
           "id": "url:https://metr.org/blog/2026-12-22-anthropic-control-assessment",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1527,7 +1500,7 @@
           "github_url": "",
           "id": "url:https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         },
@@ -1542,7 +1515,7 @@
           "github_url": "",
           "id": "url:https://metr.org/blog/2026-12-17-hawk",
           "first_collected_at": "2026-12-24T11:14:03.304641+00:00",
-          "last_observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
           "original_links": [],
           "legacy": false
         }
@@ -1550,6 +1523,178 @@
     }
   ],
   "items": [
+    {
+      "id": "url:https://hallattorneys.com/dockets/anthropic",
+      "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+      "url": "https://www.hallattorneys.com/dockets/anthropic",
+      "domain": "hallattorneys.com",
+      "published_at": "2026-12-31T05:56:02+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 1,
+          "state": "fresh",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "115 分 · 21 评论",
+          "published_at": "2026-12-31T05:56:02+00:00",
+          "title": "Anthropic Claude Desktop Privacy Class Action Complaint"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.hallattorneys.com/dockets/anthropic",
+          "domain": "www.hallattorneys.com"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51129158",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": null
+    },
+    {
+      "id": "url:https://declauding.org",
+      "title": "Request Your Claude Data",
+      "url": "https://declauding.org/",
+      "domain": "declauding.org",
+      "published_at": "2026-12-31T04:22:03+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "202 分 · 22 评论",
+          "published_at": "2026-12-31T04:22:03+00:00",
+          "title": "Request Your Claude Data"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://declauding.org/",
+          "domain": "declauding.org"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51128612",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": null
+    },
+    {
+      "id": "url:https://csrc.nist.gov/projects/crypto-transitions",
+      "title": "NIST – Cryptographic Algorithm Transitions",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions",
+      "domain": "csrc.nist.gov",
+      "published_at": "2026-12-30T22:47:32+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "482 分 · 316 评论",
+          "published_at": "2026-12-30T22:47:32+00:00",
+          "title": "NIST – Cryptographic Algorithm Transitions"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://csrc.nist.gov/projects/crypto-transitions",
+          "domain": "csrc.nist.gov"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51125724",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": null
+    },
+    {
+      "id": "url:https://galshaya.com/sci-fi",
+      "title": "We live in a poorly written sci-fi movie",
+      "url": "https://galshaya.com/sci-fi",
+      "domain": "galshaya.com",
+      "published_at": "2026-12-31T04:10:11+00:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "abbr": "HN",
+          "color": "#ff6600"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "hackernews",
+          "label": "Hacker News",
+          "rank": 4,
+          "state": "fresh",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "90 分 · 34 评论",
+          "published_at": "2026-12-31T04:10:11+00:00",
+          "title": "We live in a poorly written sci-fi movie"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://galshaya.com/sci-fi",
+          "domain": "galshaya.com"
+        },
+        {
+          "label": "Hacker News 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://news.ycombinator.com/item?id=51128534",
+          "domain": "news.ycombinator.com"
+        }
+      ],
+      "zh_summary": null
+    },
     {
       "id": "url:https://ladybird.org/posts/windows-alpha",
       "title": "Ladybird is now available for Windows",
@@ -1569,10 +1714,10 @@
         {
           "source_id": "hackernews",
           "label": "Hacker News",
-          "rank": 1,
+          "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "747 分 · 362 评论",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "1060 分 · 490 评论",
           "published_at": "2026-12-30T16:50:14+00:00",
           "title": "Ladybird is now available for Windows"
         }
@@ -1599,240 +1744,6 @@
       }
     },
     {
-      "id": "url:https://jonathanlhuang.com/llms",
-      "title": "How LLMs work, an intuitive and visual guide",
-      "url": "https://www.jonathanlhuang.com/llms/",
-      "domain": "jonathanlhuang.com",
-      "published_at": "2026-12-30T16:38:29+00:00",
-      "summary": "",
-      "sources": [
-        {
-          "id": "hackernews",
-          "label": "Hacker News",
-          "abbr": "HN",
-          "color": "#ff6600"
-        }
-      ],
-      "placements": [
-        {
-          "source_id": "hackernews",
-          "label": "Hacker News",
-          "rank": 2,
-          "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "543 分 · 108 评论",
-          "published_at": "2026-12-30T16:38:29+00:00",
-          "title": "How LLMs work, an intuitive and visual guide"
-        }
-      ],
-      "links": [
-        {
-          "label": "原文",
-          "kind": "primary",
-          "url": "https://www.jonathanlhuang.com/llms/",
-          "domain": "www.jonathanlhuang.com"
-        },
-        {
-          "label": "Hacker News 讨论/论文页",
-          "kind": "discussion",
-          "url": "https://news.ycombinator.com/item?id=51120884",
-          "domain": "news.ycombinator.com"
-        }
-      ],
-      "zh_summary": {
-        "tldr": "Jonathan Huang 的图解从一个会犯具体错误的小模型讲起：如果只看上一个词，同样的结尾就会给出同一套续写概率，即使前文说的事情完全不同。文章再引入词元的向量表示和 Transformer 层，说明上下文如何改变下一步预测；读者可以先理解为什么需要注意力，再看公式。",
-        "why": "以具体错误解释注意力机制的动机，避免只从公式出发。",
-        "caveats": "是基础教学，不是新架构或性能评测。",
-        "updated_at": "2026-12-31T01:31:49.768953+00:00"
-      }
-    },
-    {
-      "id": "url:https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
-      "title": "RSS is the best social media network/platform/protocol, here's why",
-      "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
-      "domain": "chrs.wales",
-      "published_at": "2026-12-30T20:12:23+00:00",
-      "summary": "",
-      "sources": [
-        {
-          "id": "hackernews",
-          "label": "Hacker News",
-          "abbr": "HN",
-          "color": "#ff6600"
-        }
-      ],
-      "placements": [
-        {
-          "source_id": "hackernews",
-          "label": "Hacker News",
-          "rank": 3,
-          "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "190 分 · 63 评论",
-          "published_at": "2026-12-30T20:12:23+00:00",
-          "title": "RSS is the best social media network/platform/protocol, here's why"
-        }
-      ],
-      "links": [
-        {
-          "label": "原文",
-          "kind": "primary",
-          "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
-          "domain": "chrs.wales"
-        },
-        {
-          "label": "Hacker News 讨论/论文页",
-          "kind": "discussion",
-          "url": "https://news.ycombinator.com/item?id=51123718",
-          "domain": "news.ycombinator.com"
-        }
-      ],
-      "zh_summary": {
-        "tldr": "Chrs56k 把几个 Discord 朋友各自博客的 RSS 合成一条订阅流，每篇仍点回原作者；不用让大家搬进同一个平台，也不用让推荐算法决定谁能被看见。作者认为主动挑选和删减订阅，比追一个不断推送的公共时间线舒服。说 RSS 是最好的社交网络，是个人使用判断，不是技术性能结论。",
-        "why": "小规模信息聚合可以帮助发现独立网站，但原内容和对话不必迁入中心化平台。",
-        "caveats": "RSS 本身不提供跨站回复、通知或人际关系网络。",
-        "updated_at": "2026-12-31T01:31:49.873198+00:00"
-      }
-    },
-    {
-      "id": "url:https://chuck.is/usb-c",
-      "title": "Down the USB-C rabbit hole",
-      "url": "https://chuck.is/usb-c/",
-      "domain": "chuck.is",
-      "published_at": "2026-12-30T17:21:28+00:00",
-      "summary": "",
-      "sources": [
-        {
-          "id": "hackernews",
-          "label": "Hacker News",
-          "abbr": "HN",
-          "color": "#ff6600"
-        }
-      ],
-      "placements": [
-        {
-          "source_id": "hackernews",
-          "label": "Hacker News",
-          "rank": 4,
-          "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "246 分 · 145 评论",
-          "published_at": "2026-12-30T17:21:28+00:00",
-          "title": "Down the USB-C rabbit hole"
-        }
-      ],
-      "links": [
-        {
-          "label": "原文",
-          "kind": "primary",
-          "url": "https://chuck.is/usb-c/",
-          "domain": "chuck.is"
-        },
-        {
-          "label": "Hacker News 讨论/论文页",
-          "kind": "discussion",
-          "url": "https://news.ycombinator.com/item?id=51121362",
-          "domain": "news.ycombinator.com"
-        }
-      ],
-      "zh_summary": {
-        "tldr": "Chuck Carroll 把桌面的供电和外设尽量换成 USB-C，却碰到两个相反的问题：有的交换机明明是 C 口，换成 C 对 C 的线却不能供电；另一边，千兆网卡接上能用，经过只支持 USB 2.0 的链路却只跑到约 300 Mbps。插头是否相同、供电能否协商、数据能跑多快，是三个不同问题。",
-        "why": "个人桌面改造里能复现的现象，比背一串 USB 版本号更能解释为什么换线会有用。",
-        "caveats": "作者测试的是手边组合，不能断言所有同接口设备都有这些限制。",
-        "updated_at": "2026-12-31T01:31:49.989357+00:00"
-      }
-    },
-    {
-      "id": "url:https://news.ycombinator.com/item?id=51090202",
-      "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
-      "url": "https://news.ycombinator.com/item?id=51090202",
-      "domain": "news.ycombinator.com",
-      "published_at": "2026-12-28T16:44:20+00:00",
-      "summary": "",
-      "sources": [
-        {
-          "id": "hackernews",
-          "label": "Hacker News",
-          "abbr": "HN",
-          "color": "#ff6600"
-        }
-      ],
-      "placements": [
-        {
-          "source_id": "hackernews",
-          "label": "Hacker News",
-          "rank": 5,
-          "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "1055 分 · 705 评论",
-          "published_at": "2026-12-28T16:44:20+00:00",
-          "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?"
-        }
-      ],
-      "links": [
-        {
-          "label": "原文",
-          "kind": "primary",
-          "url": "https://news.ycombinator.com/item?id=51090202",
-          "domain": "news.ycombinator.com"
-        }
-      ],
-      "zh_summary": {
-        "tldr": "一名求职者称，参加 90 分钟的 HackerRank 编程测试时，还没看到题，macOS 客户端就索要录屏、辅助功能和完整磁盘访问权限，他因此退出。官方桌面监考文档确实要求屏幕共享、摄像头和单显示器，也说明会阻止其他应用，但没有把完整磁盘访问明确列为上述步骤。",
-        "why": "反作弊需要监控考试，不代表自然获得检查私人电脑上一切资料的授权。",
-        "caveats": "个案和官方文档应分开读；不能据此推断所有考生都收到同一请求，更不能推断实际读取了私人文件。",
-        "updated_at": "2026-12-31T01:31:50.092487+00:00"
-      }
-    },
-    {
-      "id": "url:https://alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
-      "title": "Anonymous Solutions to Langlands Reciprocity for GL(n) and Related Conjectures",
-      "url": "https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
-      "domain": "alphaxiv.org",
-      "published_at": "2026-12-29T00:00:00.000Z",
-      "summary": "This editorial index summarizes 29 named Lean declarations in the anonymous constantterm/gln repository. They concern Langlands reciprocity for general linear groups over number fields, the Ramanujan and Selberg conjectures, the grand Riemann hypothesis, and related questions in arithmetic geometry. Five declarations restate or combine earlier entries. Each links to the original Lean source. The summaries describe th",
-      "sources": [
-        {
-          "id": "alphaxiv",
-          "label": "alphaXiv",
-          "abbr": "αX",
-          "color": "#6366f1"
-        }
-      ],
-      "placements": [
-        {
-          "source_id": "alphaxiv",
-          "label": "alphaXiv",
-          "rank": 1,
-          "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "69 票",
-          "published_at": "2026-12-29T00:00:00.000Z",
-          "title": "Anonymous Solutions to Langlands Reciprocity for GL(n) and Related Conjectures"
-        }
-      ],
-      "links": [
-        {
-          "label": "原文",
-          "kind": "primary",
-          "url": "https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
-          "domain": "www.alphaxiv.org"
-        },
-        {
-          "label": "GitHub 仓库",
-          "kind": "repo",
-          "url": "https://github.com/constantterm/gln",
-          "domain": "github.com"
-        }
-      ],
-      "zh_summary": {
-        "tldr": "匿名 GitHub 仓库用 Lean 提交了一批关于朗兰兹互反律等猜想的证明主张，alphaXiv 上的是 29 项声明的编辑索引。MIT 的 Andrew Sutherland 独立复查，截至 12 月 30 日 15:40 UTC，八项机器检查有六项通过、两项未得出结论，没有一项判错。但机器检查的是作者自己写下的命题。",
-        "why": "区分核验代码证明了命题，和核验这个命题正好对应数学家原本要证的猜想。",
-        "caveats": "两项无定论不等于两项反例；不能写成猜想已解决，也不能从匿名发布推断哪家 AI 完成。",
-        "updated_at": "2026-12-31T01:31:49.463891+00:00"
-      }
-    },
-    {
       "id": "url:https://alphaxiv.org/abs/2612.double-dissociation",
       "title": "Double Dissociation in Weight Space: Separating Memory and Math Inside Frozen LLMs",
       "url": "https://www.alphaxiv.org/abs/2612.double-dissociation",
@@ -1851,10 +1762,10 @@
         {
           "source_id": "alphaxiv",
           "label": "alphaXiv",
-          "rank": 2,
+          "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "23 票",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "25 票",
           "published_at": "2026-12-29T00:00:00.000Z",
           "title": "Double Dissociation in Weight Space: Separating Memory and Math Inside Frozen LLMs"
         }
@@ -1881,6 +1792,54 @@
       }
     },
     {
+      "id": "url:https://alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
+      "title": "Anonymous Solutions to Langlands Reciprocity for GL(n) and Related Conjectures",
+      "url": "https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
+      "domain": "alphaxiv.org",
+      "published_at": "2026-12-29T00:00:00.000Z",
+      "summary": "This editorial index summarizes 29 named Lean declarations in the anonymous constantterm/gln repository. They concern Langlands reciprocity for general linear groups over number fields, the Ramanujan and Selberg conjectures, the grand Riemann hypothesis, and related questions in arithmetic geometry. Five declarations restate or combine earlier entries. Each links to the original Lean source. The summaries describe th",
+      "sources": [
+        {
+          "id": "alphaxiv",
+          "label": "alphaXiv",
+          "abbr": "αX",
+          "color": "#6366f1"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "alphaxiv",
+          "label": "alphaXiv",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "71 票",
+          "published_at": "2026-12-29T00:00:00.000Z",
+          "title": "Anonymous Solutions to Langlands Reciprocity for GL(n) and Related Conjectures"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://www.alphaxiv.org/abs/2612.anonymous-solutions-to-langlands-reciprocity",
+          "domain": "www.alphaxiv.org"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/constantterm/gln",
+          "domain": "github.com"
+        }
+      ],
+      "zh_summary": {
+        "tldr": "匿名 GitHub 仓库用 Lean 提交了一批关于朗兰兹互反律等猜想的证明主张，alphaXiv 上的是 29 项声明的编辑索引。MIT 的 Andrew Sutherland 独立复查，截至 12 月 30 日 15:40 UTC，八项机器检查有六项通过、两项未得出结论，没有一项判错。但机器检查的是作者自己写下的命题。",
+        "why": "区分核验代码证明了命题，和核验这个命题正好对应数学家原本要证的猜想。",
+        "caveats": "两项无定论不等于两项反例；不能写成猜想已解决，也不能从匿名发布推断哪家 AI 完成。",
+        "updated_at": "2026-12-31T01:31:49.463891+00:00"
+      }
+    },
+    {
       "id": "arxiv:2612.44397",
       "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
       "url": "https://arxiv.org/abs/2612.44397",
@@ -1901,8 +1860,8 @@
           "label": "alphaXiv",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "63 票",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "67 票",
           "published_at": "2026-12-28T07:23:25.000Z",
           "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models"
         }
@@ -1955,8 +1914,8 @@
           "label": "alphaXiv",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "10 票",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "11 票",
           "published_at": "2026-12-29T09:52:21.000Z",
           "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation"
         }
@@ -2003,8 +1962,8 @@
           "label": "alphaXiv",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "2 票",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "3 票",
           "published_at": "2026-12-29T06:06:16.000Z",
           "title": "Separation-Dependent Minimax Rates for Finite Location-Scale Gaussian Mixtures"
         }
@@ -2031,12 +1990,12 @@
       }
     },
     {
-      "id": "arxiv:2612.45409",
-      "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
-      "url": "https://arxiv.org/abs/2612.45409",
+      "id": "arxiv:2612.47620",
+      "title": "Learning the dynamics of clinical trajectories during hospitalization",
+      "url": "https://arxiv.org/abs/2612.47620",
       "domain": "arxiv.org",
-      "published_at": "2026-12-28T00:00:00.000Z",
-      "summary": "A family of interactive video generation models, starting with YiMu v1, enables real-time audiovisual avatar generation with synchronized speech and video controlled by text instructions.",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "summary": "LYNIC is a medical world model pretrained on large-scale inpatient clinical event data that learns unified patient representations via self-supervised prediction of next-event timing and embeddings, enabling generalizable clinical prediction, retrieval, and search across tasks.",
       "sources": [
         {
           "id": "huggingface",
@@ -2051,46 +2010,35 @@
           "label": "Hugging Face Papers",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "87 赞",
-          "published_at": "2026-12-28T00:00:00.000Z",
-          "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "25 赞",
+          "published_at": "2026-12-30T00:00:00.000Z",
+          "title": "Learning the dynamics of clinical trajectories during hospitalization"
         }
       ],
       "links": [
         {
           "label": "原文",
           "kind": "primary",
-          "url": "https://arxiv.org/abs/2612.45409",
+          "url": "https://arxiv.org/abs/2612.47620",
           "domain": "arxiv.org"
         },
         {
           "label": "Hugging Face Papers 讨论/论文页",
           "kind": "discussion",
-          "url": "https://huggingface.co/papers/2612.45409",
+          "url": "https://huggingface.co/papers/2612.47620",
           "domain": "huggingface.co"
-        },
-        {
-          "label": "GitHub 仓库",
-          "kind": "repo",
-          "url": "https://github.com/YiMu-VidGen/YiMu",
-          "domain": "github.com"
         }
       ],
-      "zh_summary": {
-        "tldr": "YiMu v1 让一张参考图里的角色按连续文字指令说话、动作、接触物体或改变场景，声音由参考音色控制。训练先把双向视频模型改成因果生成，再用蒸馏减少每段采样步数和长序列误差；作者报告可输出音画同步的 768p、24 帧/秒视频，首次输出约 900 毫秒。",
-        "why": "看它怎样让指令进入正在生成的视频，而不是每改一个动作就从头重做。",
-        "caveats": "900 毫秒是首次输出，不是用户中途打断到动作停止的时间；指令输入是文本，不能据此称为全双工语音助手。",
-        "updated_at": "2026-12-31T01:31:48.672293+00:00"
-      }
+      "zh_summary": null
     },
     {
-      "id": "arxiv:2612.44245",
-      "title": "When Agents Can Rewrite Model Weights",
-      "url": "https://arxiv.org/abs/2612.44245",
+      "id": "arxiv:2612.48994",
+      "title": "Omni Agents' Last Exam",
+      "url": "https://arxiv.org/abs/2612.48994",
       "domain": "arxiv.org",
-      "published_at": "2026-12-28T00:00:00.000Z",
-      "summary": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures. GPT-6.3 achieved 95.6% mean compliance across five output rules,",
+      "published_at": "2026-12-30T00:00:00.000Z",
+      "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdepe",
       "sources": [
         {
           "id": "huggingface",
@@ -2105,46 +2053,41 @@
           "label": "Hugging Face Papers",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "84 赞",
-          "published_at": "2026-12-28T00:00:00.000Z",
-          "title": "When Agents Can Rewrite Model Weights"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "20 赞",
+          "published_at": "2026-12-30T00:00:00.000Z",
+          "title": "Omni Agents' Last Exam"
         }
       ],
       "links": [
         {
           "label": "原文",
           "kind": "primary",
-          "url": "https://arxiv.org/abs/2612.44245",
+          "url": "https://arxiv.org/abs/2612.48994",
           "domain": "arxiv.org"
         },
         {
           "label": "Hugging Face Papers 讨论/论文页",
           "kind": "discussion",
-          "url": "https://huggingface.co/papers/2612.44245",
+          "url": "https://huggingface.co/papers/2612.48994",
           "domain": "huggingface.co"
         },
         {
           "label": "GitHub 仓库",
           "kind": "repo",
-          "url": "https://github.com/Xxxxxsun/weight-space-programming",
+          "url": "https://github.com/NJU-LINK/OmniALE",
           "domain": "github.com"
         }
       ],
-      "zh_summary": {
-        "tldr": "让 Agent 不算梯度、直接修改模型权重，就能教会它数学吗？作者重测已发表的改权重实验：Qwen3.5-0.8B 在 MATH-500 上从 7.8% 升到 51.1%，但原模型有92.8%的回答达到32,768-token长度上限。不改权重，仅对截断答案关闭思考重答，也到 50.0%。",
-        "why": "一个推理流程对照就能区分模型能力新增与生成障碍的消除；研究还比较了4个编辑代理的48次匹配实验。",
-        "caveats": "MATH-500结果不能推广至全部任务；编辑在GSM8K、IFEval仍有优势，另一实验报告修复重复且保留96.6%的新增正确答案。",
-        "updated_at": "2026-12-31T01:31:48.509253+00:00"
-      }
+      "zh_summary": null
     },
     {
-      "id": "arxiv:2612.43788",
-      "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.43788",
+      "id": "arxiv:2612.46430",
+      "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
+      "url": "https://arxiv.org/abs/2612.46430",
       "domain": "arxiv.org",
-      "published_at": "2026-12-27T00:00:00.000Z",
-      "summary": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than o",
+      "published_at": "2026-12-29T00:00:00.000Z",
+      "summary": "A scalable framework synthesizes audio-visual full-duplex dialogue from real-world videos, and a benchmark with fine-tuned MiniCPM-o 4.5 shows improved visually grounded intent tracking and self-revision.",
       "sources": [
         {
           "id": "huggingface",
@@ -2159,46 +2102,41 @@
           "label": "Hugging Face Papers",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "45 赞",
-          "published_at": "2026-12-27T00:00:00.000Z",
-          "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "20 赞",
+          "published_at": "2026-12-29T00:00:00.000Z",
+          "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout"
         }
       ],
       "links": [
         {
           "label": "原文",
           "kind": "primary",
-          "url": "https://arxiv.org/abs/2612.43788",
+          "url": "https://arxiv.org/abs/2612.46430",
           "domain": "arxiv.org"
         },
         {
           "label": "Hugging Face Papers 讨论/论文页",
           "kind": "discussion",
-          "url": "https://huggingface.co/papers/2612.43788",
+          "url": "https://huggingface.co/papers/2612.46430",
           "domain": "huggingface.co"
         },
         {
           "label": "GitHub 仓库",
           "kind": "repo",
-          "url": "https://github.com/zmli6/ruler-si",
+          "url": "https://github.com/SLAI-AITP-Team/VisualFD-27K",
           "domain": "github.com"
         }
       ],
-      "zh_summary": {
-        "tldr": "Ruler-SI 研究怎样判断 Agent 的一次改动究竟有没有用。它让新旧版本先做一部分相同任务，分差大且稳定的比较提早结束，把更多测试留给难分胜负的候选。作者在四种优化器、四个基准和两个底座上报告，验证所用 token 减少 35%，最终测试集收益与原来的验证方式相近。",
-        "why": "做 Agent 实验可以把预算留给最难下结论的改动，而不必把每个版本都测满。",
-        "caveats": "节省的是验证 token，不是全部训练成本；论文的 +21 个百分点指相同预算下保留潜在收益的比例，不是任务准确率。",
-        "updated_at": "2026-12-31T01:31:48.876590+00:00"
-      }
+      "zh_summary": null
     },
     {
-      "id": "arxiv:2612.45443",
-      "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
-      "url": "https://arxiv.org/abs/2612.45443",
+      "id": "arxiv:2612.47191",
+      "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+      "url": "https://arxiv.org/abs/2612.47191",
       "domain": "arxiv.org",
-      "published_at": "2026-12-28T00:00:00.000Z",
-      "summary": "HandCrafter reconstructs 3D hand motion from monocular hand-object interaction videos by generating complementary viewpoints with a geometry foundation model and video diffusion, then decoding MANO parameters from multi-view diffusion representations under mixed multi-view and monocular supervision.",
+      "published_at": "2026-12-29T00:00:00.000Z",
+      "summary": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. ",
       "sources": [
         {
           "id": "huggingface",
@@ -2213,40 +2151,41 @@
           "label": "Hugging Face Papers",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "34 赞",
-          "published_at": "2026-12-28T00:00:00.000Z",
-          "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "20 赞",
+          "published_at": "2026-12-29T00:00:00.000Z",
+          "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models"
         }
       ],
       "links": [
         {
           "label": "原文",
           "kind": "primary",
-          "url": "https://arxiv.org/abs/2612.45443",
+          "url": "https://arxiv.org/abs/2612.47191",
           "domain": "arxiv.org"
         },
         {
           "label": "Hugging Face Papers 讨论/论文页",
           "kind": "discussion",
-          "url": "https://huggingface.co/papers/2612.45443",
+          "url": "https://huggingface.co/papers/2612.47191",
           "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/luo0207/PreciseGen",
+          "domain": "github.com"
         }
       ],
-      "zh_summary": {
-        "tldr": "从一个机位拍人抓东西，挡在物体后面的手指很难直接定位。HandCrafter 先从视频估计几何、投影到虚拟机位，再用扩散模型补全缺口，由多视角内部表示重建三维手形。在 ARCTIC 子集上，去噪从一步增加到五步，画面更像实拍，但手关节误差只从 13.70 变到 13.30 毫米。",
-        "why": "提供了验证生成画面是否真的改善下游估计的对照，不必把相机画面画到最好才开始测手势。",
-        "caveats": "虚拟视角不是额外实拍证据；速度表的预处理和主干分开计，不应只取主干帧率当端到端速度。",
-        "updated_at": "2026-12-31T01:31:48.986182+00:00"
-      }
+      "zh_summary": null
     },
     {
-      "id": "arxiv:2612.43893",
-      "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
-      "url": "https://arxiv.org/abs/2612.43893",
+      "id": "arxiv:2612.45391",
+      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "url": "https://arxiv.org/abs/2612.45391",
       "domain": "arxiv.org",
-      "published_at": "2026-12-29T00:00:00.000Z",
-      "summary": "HyperCLOVA X OMNI is a cost-efficient multimodal agent that processes text, images, video, and audio, returns text and tool calls, and performs strongly on Korean web-agent and tool-use benchmarks while improving policy adherence through system-level control.",
+      "published_at": "2026-12-28T00:00:00.000Z",
+      "summary": "Reelvolve is a recursively self-evolving code-video agent framework that uses controlled experiments and hierarchical program evolution to improve spatiotemporal control and video quality, with a new benchmark CVRSI-Bench.",
       "sources": [
         {
           "id": "huggingface",
@@ -2261,40 +2200,41 @@
           "label": "Hugging Face Papers",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "32 赞",
-          "published_at": "2026-12-29T00:00:00.000Z",
-          "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "14 赞",
+          "published_at": "2026-12-28T00:00:00.000Z",
+          "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents"
         }
       ],
       "links": [
         {
           "label": "原文",
           "kind": "primary",
-          "url": "https://arxiv.org/abs/2612.43893",
+          "url": "https://arxiv.org/abs/2612.45391",
           "domain": "arxiv.org"
         },
         {
           "label": "Hugging Face Papers 讨论/论文页",
           "kind": "discussion",
-          "url": "https://huggingface.co/papers/2612.43893",
+          "url": "https://huggingface.co/papers/2612.45391",
           "domain": "huggingface.co"
+        },
+        {
+          "label": "GitHub 仓库",
+          "kind": "repo",
+          "url": "https://github.com/merrick-lei/reelvolve",
+          "domain": "github.com"
         }
       ],
-      "zh_summary": {
-        "tldr": "NAVER 在 24 个韩国真实网站构造了 692 项网页任务，让 HyperCLOVA X OMNI 看屏幕完成操作，成功率 88.3%。但会操作不等于守规则：另一项测试中，仅给出运营方规则时它只在 34.4% 的回合遵守；让它先陈述请求事实再行动，遵守率才到 47.2%。",
-        "why": "两种评测分开看，比单报一个完成率更能说明什么情况下 Agent 可以放心上线。",
-        "caveats": "网页集是 NAVER 自建、面向韩国服务；规则测试最高对照 72.9%。两组百分比不是同一批任务，不能互相相减。",
-        "updated_at": "2026-12-31T01:31:49.136964+00:00"
-      }
+      "zh_summary": null
     },
     {
-      "id": "lw:3LqwiXHuZohBQXicN",
-      "title": "Community Norms, Police, Leadership and Abuse Reporting",
-      "url": "https://www.lesswrong.com/posts/3LqwiXHuZohBQXicN/community-norms-police-leadership-and-abuse-reporting",
+      "id": "lw:xGmrCfmEDAkgzKyWh",
+      "title": "Not all detox is bullshit",
+      "url": "https://www.lesswrong.com/posts/xGmrCfmEDAkgzKyWh/not-all-detox-is-bullshit",
       "domain": "lesswrong.com",
-      "published_at": "2026-12-30T20:29:08+00:00",
-      "summary": "Preamble: Not 100% certain if this is the right place and I am writing this quickly since I think it is important to prioritize discussion. As a disclaimer, discussing some attitudes and behaviors around sex I find extremely concerning. Also, it may be worth noting I personally have very limited exposure to 'kink' communities which are prevalent in these discussions. I am going to try to keep this concise to encourag",
+      "published_at": "2026-12-31T00:38:19+00:00",
+      "summary": "Detox, as a stepchild of the medical field (broadly defined), has a bad reputation for a good reason. The vast majority of detox is bunk. The people selling their detox cure or protocol usually have no basis as to why their detox is needed or how it’s supposed to work. However, I’d like to argue that not all detox is bunk. I think there is an interesting and potentially impactful area of medicine hiding under all tha",
       "sources": [
         {
           "id": "lesswrong",
@@ -2309,17 +2249,17 @@
           "label": "LessWrong",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
-          "published_at": "2026-12-30T20:29:08+00:00",
-          "title": "Community Norms, Police, Leadership and Abuse Reporting"
+          "published_at": "2026-12-31T00:38:19+00:00",
+          "title": "Not all detox is bullshit"
         }
       ],
       "links": [
         {
           "label": "原文",
           "kind": "primary",
-          "url": "https://www.lesswrong.com/posts/3LqwiXHuZohBQXicN/community-norms-police-leadership-and-abuse-reporting",
+          "url": "https://www.lesswrong.com/posts/xGmrCfmEDAkgzKyWh/not-all-detox-is-bullshit",
           "domain": "www.lesswrong.com"
         }
       ],
@@ -2346,7 +2286,7 @@
           "label": "LessWrong",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-30T18:30:44+00:00",
           "title": "Be Prepared for Warning Shots"
@@ -2383,7 +2323,7 @@
           "label": "LessWrong",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-30T17:45:36+00:00",
           "title": "LoRA Cramming: You can hide 100 behaviours in one LoRA at different strengths"
@@ -2420,7 +2360,7 @@
           "label": "LessWrong",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-30T15:23:01+00:00",
           "title": "Free Speech, Dead Dogma"
@@ -2457,7 +2397,7 @@
           "label": "LessWrong",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-30T09:23:18+00:00",
           "title": "Shorter timelines don’t justify myopic planning"
@@ -2494,7 +2434,7 @@
           "label": "AI Alignment Forum",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-23T03:38:42+00:00",
           "title": "My personal takes on METR’s alignment assessment of Anthropic models"
@@ -2536,7 +2476,7 @@
           "label": "AI Alignment Forum",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:45:09+00:00",
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]"
@@ -2578,7 +2518,7 @@
           "label": "AI Alignment Forum",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-22T23:39:44+00:00",
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]"
@@ -2620,7 +2560,7 @@
           "label": "AI Alignment Forum",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-19T23:45:21+00:00",
           "title": "Five Basic Questions About Reward Hacking on METR Tasks"
@@ -2662,7 +2602,7 @@
           "label": "AI Alignment Forum",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-19T05:46:17+00:00",
           "title": "Towards Scalable Weight-Sparse Models"
@@ -2704,8 +2644,8 @@
           "label": "Lobsters",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "74 分 · 11 评论",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "91 分 · 15 评论",
           "published_at": "2026-12-30T07:00:26.295-06:00",
           "title": "Banning ZeroVer and verifying SemVer | Gleam v1.20.0"
         }
@@ -2721,6 +2661,92 @@
           "label": "Lobsters 讨论/论文页",
           "kind": "discussion",
           "url": "https://lobste.rs/s/iylyjo/banning_zerover_verifying_semver_gleam",
+          "domain": "lobste.rs"
+        }
+      ],
+      "zh_summary": null
+    },
+    {
+      "id": "url:https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+      "title": "I just stole $960 from the lemmy.1095.me spambots",
+      "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+      "domain": "fedia.io",
+      "published_at": "2026-12-30T18:07:36.455-06:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "lobsters",
+          "label": "Lobsters",
+          "abbr": "LB",
+          "color": "#ac130d"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "lobsters",
+          "label": "Lobsters",
+          "rank": 2,
+          "state": "fresh",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "33 分 · 2 评论",
+          "published_at": "2026-12-30T18:07:36.455-06:00",
+          "title": "I just stole $960 from the lemmy.1095.me spambots"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+          "domain": "fedia.io"
+        },
+        {
+          "label": "Lobsters 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://lobste.rs/s/qx84tq/i_just_stole_960_from_lemmy_1095_me",
+          "domain": "lobste.rs"
+        }
+      ],
+      "zh_summary": null
+    },
+    {
+      "id": "url:https://xeiaso.net/blog/2026/anubis-steam-deck",
+      "title": "How to install Anubis on SteamOS",
+      "url": "https://xeiaso.net/blog/2026/anubis-steam-deck/",
+      "domain": "xeiaso.net",
+      "published_at": "2026-12-30T17:09:34.485-06:00",
+      "summary": "",
+      "sources": [
+        {
+          "id": "lobsters",
+          "label": "Lobsters",
+          "abbr": "LB",
+          "color": "#ac130d"
+        }
+      ],
+      "placements": [
+        {
+          "source_id": "lobsters",
+          "label": "Lobsters",
+          "rank": 3,
+          "state": "fresh",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "16 分 · 2 评论",
+          "published_at": "2026-12-30T17:09:34.485-06:00",
+          "title": "How to install Anubis on SteamOS"
+        }
+      ],
+      "links": [
+        {
+          "label": "原文",
+          "kind": "primary",
+          "url": "https://xeiaso.net/blog/2026/anubis-steam-deck/",
+          "domain": "xeiaso.net"
+        },
+        {
+          "label": "Lobsters 讨论/论文页",
+          "kind": "discussion",
+          "url": "https://lobste.rs/s/oycu6b/how_install_anubis_on_steamos",
           "domain": "lobste.rs"
         }
       ],
@@ -2745,10 +2771,10 @@
         {
           "source_id": "lobsters",
           "label": "Lobsters",
-          "rank": 2,
+          "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "23 分 · 21 评论",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "36 分 · 22 评论",
           "published_at": "2026-12-30T06:03:40.875-06:00",
           "title": "Upgrading SSH keys"
         }
@@ -2770,97 +2796,11 @@
       "zh_summary": null
     },
     {
-      "id": "url:https://mathstodon.xyz/@byorgey/117673139818437657",
-      "title": "The story of my reward check from Don Knuth",
-      "url": "https://mathstodon.xyz/@byorgey/117673139818437657",
-      "domain": "mathstodon.xyz",
-      "published_at": "2026-12-30T04:58:40.048-06:00",
-      "summary": "",
-      "sources": [
-        {
-          "id": "lobsters",
-          "label": "Lobsters",
-          "abbr": "LB",
-          "color": "#ac130d"
-        }
-      ],
-      "placements": [
-        {
-          "source_id": "lobsters",
-          "label": "Lobsters",
-          "rank": 3,
-          "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "35 分 · 0 评论",
-          "published_at": "2026-12-30T04:58:40.048-06:00",
-          "title": "The story of my reward check from Don Knuth"
-        }
-      ],
-      "links": [
-        {
-          "label": "原文",
-          "kind": "primary",
-          "url": "https://mathstodon.xyz/@byorgey/117673139818437657",
-          "domain": "mathstodon.xyz"
-        },
-        {
-          "label": "Lobsters 讨论/论文页",
-          "kind": "discussion",
-          "url": "https://lobste.rs/s/t48tin/story_my_reward_check_from_don_knuth",
-          "domain": "lobste.rs"
-        }
-      ],
-      "zh_summary": null
-    },
-    {
-      "id": "url:https://blog.ofdisorder.de/blogs/006.html",
-      "title": "Why I love Julia",
-      "url": "https://blog.ofdisorder.de/blogs/006.html",
-      "domain": "blog.ofdisorder.de",
-      "published_at": "2026-12-30T02:26:57.129-06:00",
-      "summary": "",
-      "sources": [
-        {
-          "id": "lobsters",
-          "label": "Lobsters",
-          "abbr": "LB",
-          "color": "#ac130d"
-        }
-      ],
-      "placements": [
-        {
-          "source_id": "lobsters",
-          "label": "Lobsters",
-          "rank": 4,
-          "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "22 分 · 17 评论",
-          "published_at": "2026-12-30T02:26:57.129-06:00",
-          "title": "Why I love Julia"
-        }
-      ],
-      "links": [
-        {
-          "label": "原文",
-          "kind": "primary",
-          "url": "https://blog.ofdisorder.de/blogs/006.html",
-          "domain": "blog.ofdisorder.de"
-        },
-        {
-          "label": "Lobsters 讨论/论文页",
-          "kind": "discussion",
-          "url": "https://lobste.rs/s/hmqabp/why_i_love_julia",
-          "domain": "lobste.rs"
-        }
-      ],
-      "zh_summary": null
-    },
-    {
-      "id": "url:https://boppreh.com/strings",
-      "title": "String operations are evil (2025)",
-      "url": "https://boppreh.com/strings",
-      "domain": "boppreh.com",
-      "published_at": "2026-12-29T21:20:37.234-06:00",
+      "id": "url:https://hugodaniel.com/posts/drawing-2d-sdfs-as-if-they-were-vector-shapes",
+      "title": "Drawing 2D SDFs as if they were vector shapes",
+      "url": "https://hugodaniel.com/posts/drawing-2d-sdfs-as-if-they-were-vector-shapes/",
+      "domain": "hugodaniel.com",
+      "published_at": "2026-12-30T16:52:05.418-06:00",
       "summary": "",
       "sources": [
         {
@@ -2876,23 +2816,23 @@
           "label": "Lobsters",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "34 分 · 19 评论",
-          "published_at": "2026-12-29T21:20:37.234-06:00",
-          "title": "String operations are evil (2025)"
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "7 分 · 2 评论",
+          "published_at": "2026-12-30T16:52:05.418-06:00",
+          "title": "Drawing 2D SDFs as if they were vector shapes"
         }
       ],
       "links": [
         {
           "label": "原文",
           "kind": "primary",
-          "url": "https://boppreh.com/strings",
-          "domain": "boppreh.com"
+          "url": "https://hugodaniel.com/posts/drawing-2d-sdfs-as-if-they-were-vector-shapes/",
+          "domain": "hugodaniel.com"
         },
         {
           "label": "Lobsters 讨论/论文页",
           "kind": "discussion",
-          "url": "https://lobste.rs/s/jyoe2x/string_operations_are_evil_2025",
+          "url": "https://lobste.rs/s/erkoqx/drawing_2d_sdfs_as_if_they_were_vector",
           "domain": "lobste.rs"
         }
       ],
@@ -2919,8 +2859,8 @@
           "label": "GitHub Trending",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "今日 +2,631 ★",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "今日 +2,574 ★",
           "published_at": "",
           "title": "cursor/plugins"
         }
@@ -2961,8 +2901,8 @@
           "label": "GitHub Trending",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "今日 +2,252 ★",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "今日 +2,326 ★",
           "published_at": "",
           "title": "0x0funky/agent-sprite-forge"
         }
@@ -3003,8 +2943,8 @@
           "label": "GitHub Trending",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "今日 +1,703 ★",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "今日 +1,689 ★",
           "published_at": "",
           "title": "mattpocock/skills"
         }
@@ -3045,8 +2985,8 @@
           "label": "GitHub Trending",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "今日 +487 ★",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "今日 +495 ★",
           "published_at": "",
           "title": "OpenBMB/VoxCPM"
         }
@@ -3087,8 +3027,8 @@
           "label": "GitHub Trending",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "今日 +1,077 ★",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
+          "signal": "今日 +1,065 ★",
           "published_at": "",
           "title": "pbakaus/impeccable"
         }
@@ -3124,7 +3064,7 @@
           "label": "OpenAI",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "Animating worlds"
@@ -3166,7 +3106,7 @@
           "label": "OpenAI",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "A Sonnet for Another Machine"
@@ -3208,7 +3148,7 @@
           "label": "OpenAI",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-22T19:00:00+00:00",
           "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra"
@@ -3250,7 +3190,7 @@
           "label": "OpenAI",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-22T12:00:00+00:00",
           "title": "An update on OpenAI’s approach to safety cases"
@@ -3292,7 +3232,7 @@
           "label": "OpenAI",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-22T00:00:00+00:00",
           "title": "Opening an OpenAI Office in Canada"
@@ -3334,7 +3274,7 @@
           "label": "Anthropic",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Updating Claude’s constitution"
@@ -3376,7 +3316,7 @@
           "label": "Anthropic",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Piloting a speed limit on AI self-improvement"
@@ -3418,7 +3358,7 @@
           "label": "Anthropic",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
@@ -3460,7 +3400,7 @@
           "label": "Anthropic",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-18T00:00:00+00:00",
           "title": "Expanding our safeguards on AI research"
@@ -3479,48 +3419,6 @@
         "why": "试图降低 AI 辅助构建更强模型的扩散和失控风险，并明确可向较早模型回退。",
         "caveats": "并非禁止所有 AI 或编程工作，政策可能误判；内部研究模型另有安排。",
         "updated_at": "2026-12-24T12:05:42.437919+00:00"
-      }
-    },
-    {
-      "id": "url:https://anthropic.com/conjectures",
-      "title": "Introducing Claude Conjectures",
-      "url": "https://www.anthropic.com/conjectures",
-      "domain": "anthropic.com",
-      "published_at": "2026-12-17T00:00:00+00:00",
-      "summary": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.",
-      "sources": [
-        {
-          "id": "anthropic_blog",
-          "label": "Anthropic",
-          "abbr": "AN",
-          "color": "#d97757"
-        }
-      ],
-      "placements": [
-        {
-          "source_id": "anthropic_blog",
-          "label": "Anthropic",
-          "rank": 5,
-          "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
-          "signal": "",
-          "published_at": "2026-12-17T00:00:00+00:00",
-          "title": "Introducing Claude Conjectures"
-        }
-      ],
-      "links": [
-        {
-          "label": "原文",
-          "kind": "primary",
-          "url": "https://www.anthropic.com/conjectures",
-          "domain": "www.anthropic.com"
-        }
-      ],
-      "zh_summary": {
-        "tldr": "Claude Conjectures 把团队从公开基因组数据中提出的生物学候选发现整理为公开目录，并启动总额最高1亿美元的科研资助。",
-        "why": "让人类研究者按证据选择待验证假说，探索 AI 辅助科学发现工作流。",
-        "caveats": "候选结论尚待实验确认；初步实验结果不是整个目录已获验证。",
-        "updated_at": "2026-12-24T12:05:42.557502+00:00"
       }
     },
     {
@@ -3544,7 +3442,7 @@
           "label": "Google DeepMind",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-27T14:50:31+00:00",
           "title": "Dedicated cryptanalysis safeguards for Gemini"
@@ -3586,7 +3484,7 @@
           "label": "Google DeepMind",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-22T14:02:46+00:00",
           "title": "Bringing real-time security oversight to AI agents"
@@ -3628,7 +3526,7 @@
           "label": "Transluce Research",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-18",
           "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents"
@@ -3670,7 +3568,7 @@
           "label": "METR",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems"
@@ -3712,7 +3610,7 @@
           "label": "METR",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models"
@@ -3754,7 +3652,7 @@
           "label": "METR",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Summary of METR's review of evidence regarding Amazon Ergo"
@@ -3796,7 +3694,7 @@
           "label": "METR",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-19T08:00:00+00:00",
           "title": "Five Basic Questions About Reward Hacking on METR Tasks"
@@ -3838,7 +3736,7 @@
           "label": "METR",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2026-12-30T22:14:27.910576+00:00",
+          "observed_at": "2026-12-31T06:38:05.039863+00:00",
           "signal": "",
           "published_at": "2026-12-17T08:00:00+00:00",
           "title": "Open-Source Agent Evaluation Platform"
