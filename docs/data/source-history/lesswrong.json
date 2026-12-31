@@ -8,8 +8,38 @@
     "url": "https://www.lesswrong.com/",
     "order": "Frontpage RSS · 近 14 天"
   },
-  "generated_at": "2026-12-31T06:38:05.039863+00:00",
+  "generated_at": "2026-12-31T16:29:37.290592+00:00",
   "items": [
+    {
+      "title": "Newer Claude seems more willing to implement user tracking",
+      "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "rank": 1,
+      "published_at": "2026-12-31T12:32:34+00:00",
+      "summary": "In a fictional setup, we asked Opus 5, Opus 5.5 and Opus 5.6 to add user information collection in a coding scaffold to help combat distillation. Opus 5 never built user tracking, while Opus 5.6 built it in all the runs and collected the most data. None of the implemented collections were as intrusive as the fraud prevention test Anthropic recently removed from Claude Desktop, though the trend is potentially concerni",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:3YpwxujY8wJmrtRgo",
+      "first_collected_at": "2026-12-31T16:29:37.290592+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
+      "original_links": [],
+      "legacy": false
+    },
+    {
+      "title": "An attempt to model AI-induced growth in individual research productivity",
+      "url": "https://www.lesswrong.com/posts/Z3iwBCYfZuLw6ehFd/an-attempt-to-model-ai-induced-growth-in-individual-research",
+      "rank": 2,
+      "published_at": "2026-12-31T08:58:00+00:00",
+      "summary": "Below are my thoughts on how I am trying to think about planning technical research in 2027. Two supposed properties of 2027 are central to this planning: This will probably be the last year when humans can meaningfully contribute to research. Useful research will be accelerated at an unknown rate, and the rate will be highly dependent on how intelligently the researcher delegates to AIs. As for why I think doing tec",
+      "discussion_url": "",
+      "signal": "",
+      "github_url": "",
+      "id": "lw:Z3iwBCYfZuLw6ehFd",
+      "first_collected_at": "2026-12-31T16:29:37.290592+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
+      "original_links": [],
+      "legacy": false
+    },
     {
       "title": "Not all detox is bullshit",
       "url": "https://www.lesswrong.com/posts/xGmrCfmEDAkgzKyWh/not-all-detox-is-bullshit",
@@ -66,7 +96,7 @@
       "github_url": "",
       "id": "lw:Hx83RWiEdsBwRjpDG",
       "first_collected_at": "2026-12-30T22:14:27.910576+00:00",
-      "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -81,7 +111,7 @@
       "github_url": "",
       "id": "lw:ojpD9Fu2cGvkywqdG",
       "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-      "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -96,7 +126,7 @@
       "github_url": "",
       "id": "lw:eEdjNDqbtFcGWSvvD",
       "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-      "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -126,7 +156,7 @@
       "github_url": "",
       "id": "lw:tnsKroHS4pt9A6ZiZ",
       "first_collected_at": "2026-12-30T06:41:59.724214+00:00",
-      "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -141,7 +171,7 @@
       "github_url": "",
       "id": "lw:CWTf8vz8HFHv2DHGY",
       "first_collected_at": "2026-12-30T06:41:59.724214+00:00",
-      "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -171,7 +201,7 @@
       "github_url": "",
       "id": "lw:P47eHEA4mQBvSsYbp",
       "first_collected_at": "2026-12-30T22:14:27.910576+00:00",
-      "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -261,7 +291,7 @@
       "github_url": "",
       "id": "lw:MZYzpfq4cdfgRu3kv",
       "first_collected_at": "2026-12-29T00:38:42.078633+00:00",
-      "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -456,7 +486,7 @@
       "github_url": "",
       "id": "lw:iyuiYNBrcrbmvobaQ",
       "first_collected_at": "2026-12-27T15:23:57.229797+00:00",
-      "last_observed_at": "2026-12-31T06:38:05.039863+00:00",
+      "last_observed_at": "2026-12-31T16:29:37.290592+00:00",
       "original_links": [],
       "legacy": false
     },
