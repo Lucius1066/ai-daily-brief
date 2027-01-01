@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:29:14.453916+00:00",
+  "generated_at": "2027-01-01T12:54:07.392105+00:00",
   "items": [
     {
       "id": "arxiv:2612.31967",
@@ -3434,10 +3434,10 @@
         {
           "source_id": "alphaxiv",
           "label": "alphaXiv",
-          "rank": 2,
+          "rank": 4,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
-          "signal": "13 票",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
+          "signal": "19 票",
           "published_at": "2026-12-29T19:47:01.000Z",
           "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information"
         }
@@ -3532,8 +3532,8 @@
           "label": "alphaXiv",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
-          "signal": "5 票",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
+          "signal": "6 票",
           "published_at": "2026-12-30T15:09:38.000Z",
           "title": "MEMI: Reverse-Engineering What Robots Should Remember"
         }
@@ -3688,8 +3688,8 @@
           "label": "alphaXiv",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
-          "signal": "14 票",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
+          "signal": "21 票",
           "published_at": "2026-12-30T18:41:28.000Z",
           "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation"
         }
@@ -4212,8 +4212,8 @@
           "label": "GitHub Trending",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
-          "signal": "今日 +1,489 ★",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
+          "signal": "今日 +1,052 ★",
           "published_at": "",
           "title": "mattpocock/skills"
         }
@@ -4792,7 +4792,7 @@
           "label": "AI Alignment Forum",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-22T23:39:44+00:00",
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]"
@@ -4876,7 +4876,7 @@
           "label": "AI Alignment Forum",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:45:09+00:00",
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]"
@@ -5086,7 +5086,7 @@
           "label": "AI Alignment Forum",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-23T03:38:42+00:00",
           "title": "My personal takes on METR’s alignment assessment of Anthropic models"
@@ -5260,7 +5260,7 @@
           "label": "AI Alignment Forum",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-19T23:45:21+00:00",
           "title": "Five Basic Questions About Reward Hacking on METR Tasks"
@@ -5470,7 +5470,7 @@
           "label": "AI Alignment Forum",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-19T05:46:17+00:00",
           "title": "Towards Scalable Weight-Sparse Models"
@@ -6320,7 +6320,7 @@
           "label": "Anthropic",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
@@ -6446,7 +6446,7 @@
           "label": "Anthropic",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Piloting a speed limit on AI self-improvement"
@@ -6488,7 +6488,7 @@
           "label": "Anthropic",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-21T00:00:00+00:00",
           "title": "Updating Claude’s constitution"
@@ -7244,7 +7244,7 @@
           "label": "Google DeepMind",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-22T14:02:46+00:00",
           "title": "Bringing real-time security oversight to AI agents"
@@ -7286,7 +7286,7 @@
           "label": "Google DeepMind",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-27T14:50:31+00:00",
           "title": "Dedicated cryptanalysis safeguards for Gemini"
@@ -8564,7 +8564,7 @@
           "label": "METR",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Summary of METR's review of evidence regarding Amazon Ergo"
@@ -8606,7 +8606,7 @@
           "label": "METR",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models"
@@ -8648,7 +8648,7 @@
           "label": "METR",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-22T08:00:00+00:00",
           "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems"
@@ -8690,7 +8690,7 @@
           "label": "METR",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-19T08:00:00+00:00",
           "title": "Five Basic Questions About Reward Hacking on METR Tasks"
@@ -9284,7 +9284,7 @@
           "label": "OpenAI",
           "rank": 1,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "Animating worlds"
@@ -9326,7 +9326,7 @@
           "label": "OpenAI",
           "rank": 3,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-22T19:00:00+00:00",
           "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra"
@@ -9368,7 +9368,7 @@
           "label": "OpenAI",
           "rank": 4,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-22T12:00:00+00:00",
           "title": "An update on OpenAI’s approach to safety cases"
@@ -9410,7 +9410,7 @@
           "label": "OpenAI",
           "rank": 5,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-22T00:00:00+00:00",
           "title": "Opening an OpenAI Office in Canada"
@@ -9452,7 +9452,7 @@
           "label": "OpenAI",
           "rank": 2,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
           "signal": "",
           "published_at": "2026-12-23T00:00:00+00:00",
           "title": "A Sonnet for Another Machine"
@@ -9730,10 +9730,10 @@
         {
           "source_id": "hackernews",
           "label": "Hacker News",
-          "rank": 2,
+          "rank": 5,
           "state": "fresh",
-          "observed_at": "2027-01-01T01:26:18.840005+00:00",
-          "signal": "558 分 · 132 评论",
+          "observed_at": "2027-01-01T12:54:07.392105+00:00",
+          "signal": "912 分 · 228 评论",
           "published_at": "2026-12-31T18:35:42+00:00",
           "title": "River-1-Base: 2.66T-parameter open-weight model"
         }
