@@ -8,7 +8,7 @@
     "url": "https://github.com/trending?since=daily",
     "order": "Daily Trending"
   },
-  "generated_at": "2027-01-01T12:54:07.392105+00:00",
+  "generated_at": "2027-01-01T22:18:46.103408+00:00",
   "items": [
     {
       "title": "AlexsJones/llmfit",
@@ -21,7 +21,7 @@
       "github_url": "",
       "id": "gh:alexsjones/llmfit",
       "first_collected_at": "2027-01-01T12:54:07.392105+00:00",
-      "last_observed_at": "2027-01-01T12:54:07.392105+00:00",
+      "last_observed_at": "2027-01-01T22:18:46.103408+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -36,7 +36,7 @@
       "github_url": "",
       "id": "gh:firecrawl/firecrawl",
       "first_collected_at": "2027-01-01T12:54:07.392105+00:00",
-      "last_observed_at": "2027-01-01T12:54:07.392105+00:00",
+      "last_observed_at": "2027-01-01T22:18:46.103408+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -51,7 +51,7 @@
       "github_url": "",
       "id": "gh:physicsdolphin/nv-uefi-unlocker",
       "first_collected_at": "2027-01-01T12:54:07.392105+00:00",
-      "last_observed_at": "2027-01-01T12:54:07.392105+00:00",
+      "last_observed_at": "2027-01-01T22:18:46.103408+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -62,11 +62,11 @@
       "published_at": "",
       "summary": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
       "discussion_url": "",
-      "signal": "今日 +271 ★",
+      "signal": "今日 +160 ★",
       "github_url": "",
       "id": "gh:t8y2/motty",
       "first_collected_at": "2027-01-01T12:54:07.392105+00:00",
-      "last_observed_at": "2027-01-01T12:54:07.392105+00:00",
+      "last_observed_at": "2027-01-01T22:18:46.103408+00:00",
       "original_links": [],
       "legacy": false
     },
@@ -141,7 +141,7 @@
       "github_url": "",
       "id": "gh:mattpocock/skills",
       "first_collected_at": "2026-12-30T16:14:50.679499+00:00",
-      "last_observed_at": "2027-01-01T12:54:07.392105+00:00",
+      "last_observed_at": "2027-01-01T22:18:46.103408+00:00",
       "original_links": [],
       "legacy": false
     },
