@@ -9027,6 +9027,936 @@
           }
         ]
       }
+    },
+    "arxiv:2612.49083": {
+      "tldr": "给模型看某位新用户过去的几条评论，它能否归纳出这人看重什么，再挑出最像他会写的新评论？Meta-Rubrics 联合训练拟评分标准和按标准打分的模型，使排序接近已知奖励。Amazon Reviews 上32次采样时，归一化评论相似度为0.55，最强非作者对照为0.39；还试验了限额挑选微调数据。",
+      "why": "部署时不必为每个新对象写一套固定评分表；推断出的文字标准既可选答案，也能给后续训练提供反馈。",
+      "caveats": "只检验了评论模拟和数据选择两类任务。评论指标由模型比较生成文本与真实历史评论的相似度，不是用户亲自评价。",
+      "updated_at": "2027-01-01T01:28:19.838693+00:00",
+      "item": {
+        "id": "arxiv:2612.49083",
+        "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+        "url": "https://arxiv.org/abs/2612.49083",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T18:41:28.000Z",
+        "summary": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than producing one. In open-end",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "14 票",
+            "published_at": "2026-12-30T18:41:28.000Z",
+            "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.49083",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.49083",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.47284": {
+      "tldr": "知道答案的老师容易跳过学生最需要学的那一步。Pedagogical RL 让教师利用答案或执行反馈找对路径，同时奖励学生在没有提示时也走得出来的步骤。4B 学生先模仿演示再做强化学习，在 BrowseComp-Plus 找回正确文档的比例从只做强化学习的8.3%升至25.2%。",
+      "why": "与其等学生偶然试对一次，不如让老师找出学生现在还不会、但有机会自己走通的解法。",
+      "caveats": "这里的25.2%是文档召回率，不是最终回答准确率。训练还要付教师采样和筛选的成本；不同任务采用了不同的训练阶段。",
+      "updated_at": "2027-01-01T01:28:20.083251+00:00",
+      "item": {
+        "id": "arxiv:2612.47284",
+        "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information",
+        "url": "https://arxiv.org/abs/2612.47284",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-29T19:47:01.000Z",
+        "summary": "Typical LLM post-training algorithms operate $\\textit{on-policy}$, and can therefore be notoriously sample-inefficient on tasks beyond the LLM's capabilities. They rely on $\\textit{privileged information}$ (e.g., labeled final answer or execution feedback) to $\\textit{evaluate}$ rollouts but not for $\\textit{finding}$ rollouts worth learning from in the first place. Can we leverage privileged information to actively ",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "13 票",
+            "published_at": "2026-12-29T19:47:01.000Z",
+            "title": "Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.47284",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.47284",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.48606": {
+      "tldr": "看机器人成功挪开杯子能知道它做了什么，却不知道它当时该记住什么。MEMI 让标注模型从完整演示倒推必要记忆，再让执行模型只凭当下画面和旧记忆更新并行动，用预测错误反复修改两者的提示。在 RoboMME 仿真上，GPT-6 Astra 端到端成功率为97.0%，加低层控制器后为99.4%。",
+      "why": "把记忆设计变成可检验的问题：记下的信息既要足以解释动作，又必须是当时真能观察到的。",
+      "caveats": "逼近满分的是指定仿真基准，实机只测追踪藏方块的杯子和复现绘制路线两项任务，每种方法每题10次。",
+      "updated_at": "2027-01-01T01:28:20.455304+00:00",
+      "item": {
+        "id": "arxiv:2612.48606",
+        "title": "MEMI: Reverse-Engineering What Robots Should Remember",
+        "url": "https://arxiv.org/abs/2612.48606",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T15:09:38.000Z",
+        "summary": "Long-horizon robotic tasks often require memory, yet identifying what information should be remembered remains a fundamental challenge. Existing approaches typically rely on human-written or model-generated annotations, such as textual summaries or visual keyframes. Unlike demonstrated actions, however, the memories underlying them are not directly observable, making such prescribed annotations potentially suboptimal",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "5 票",
+            "published_at": "2026-12-30T15:09:38.000Z",
+            "title": "MEMI: Reverse-Engineering What Robots Should Remember"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.48606",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.48606",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.49111": {
+      "tldr": "循环语言模型把同一组网络层运行多遍。作者让 Ouro-2.6B 遗忘虚构作家的资料，问同一个问题：跑四轮时残余知识指标降至0.04，改成只跑一轮却还有0.38。于是作者改为在多个循环位置施加遗忘训练，让同一模型的四个出口都达到预设遗忘门槛。",
+      "why": "同一套权重不等于每个计算深度都学会了同一件事。产品若允许改变推理深度，单看默认出口会高估遗忘效果。",
+      "caveats": "这是相对答案似然等行为指标，不是从参数中证明数据已删除。五个模型家族中有四个出现循环间不均匀，不能断言所有循环架构都如此。",
+      "updated_at": "2027-01-01T01:28:20.927618+00:00",
+      "item": {
+        "id": "arxiv:2612.49111",
+        "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
+        "url": "https://arxiv.org/abs/2612.49111",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T18:50:05.000Z",
+        "summary": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts by running for fewer or more loops. On TOFU, negative preference optimization (NPO) induces forgetting at whichever loop we supervise in Ouro-2.6B, but not at all four loops. Even when we inject and unlearn facts only at",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "7 票",
+            "published_at": "2026-12-30T18:50:05.000Z",
+            "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.49111",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.49111",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.47164": {
+      "tldr": "WoRV-0 把机器人控制写成连续对话：看图后输出文本指令，指定机械臂怎么走、何时回看；演示还记录专家记住了什么、依据什么作决定。团队用2.6万段仿真演示、401个H200 GPU小时做机器人监督训练，同一9B模型在记忆任务 RoboMME 成功率达93.1%，在 LIBERO-PRO 为71.5%。",
+      "why": "把“先前看见过什么”直接放进演示，测的不只是单帧识物，也包括物体消失后能否接着行动。",
+      "caveats": "数字来自仿真评估。401 GPU小时只计机器人监督训练，不是从零预训练9B视觉语言模型的总成本。",
+      "updated_at": "2027-01-01T01:28:21.150043+00:00",
+      "item": {
+        "id": "arxiv:2612.47164",
+        "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+        "url": "https://arxiv.org/abs/2612.47164",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-29T00:00:00.000Z",
+        "summary": "A compact 9B vision-language model trained in simulation achieves high robot-control success by remembering, reasoning, and acting via Adaptive Keypose while using far less training compute than PEAR.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "108 赞",
+            "published_at": "2026-12-29T00:00:00.000Z",
+            "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.47164",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.47164",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/worv-ai/WoRV-0",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.48994": {
+      "tldr": "OmniALE 不让智能体看完视频答选择题，而让它交可用的专业工程。例如从210秒录音找出与44.5秒演练画面对应的一段，再提交对齐的视频、可编辑的 Blender 场景和重建脚本。88项任务中最佳配置 Opus 5.6 平均62.34分；292次零分里，206次是缺交付物或没过重放等硬性检查。",
+      "why": "把能否交付和交付得好不好分开：视觉识别正确，不代表交出的工程能在另一台机器上重新渲染。",
+      "caveats": "62.34是百分制平均得分，不是任务完成率。部分审美和编辑判断依赖多模态裁判；成绩对应模型与执行框架的组合。",
+      "updated_at": "2027-01-01T01:28:21.563142+00:00",
+      "item": {
+        "id": "arxiv:2612.48994",
+        "title": "Omni Agents' Last Exam",
+        "url": "https://arxiv.org/abs/2612.48994",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T00:00:00.000Z",
+        "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdepe",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "93 赞",
+            "published_at": "2026-12-30T00:00:00.000Z",
+            "title": "Omni Agents' Last Exam"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.48994",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.48994",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/NJU-LINK/OmniALE",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.45391": {
+      "tldr": "Reelvolve 先用 Three.js 搭粗略三维场景来定位置和节奏，再交给视频模型完成画面。它能对照回放改提示、工具和制作流程，把有效改动留给下一条视频，不更新模型权重。经过七轮改进，搭配 MiniMax H3 时在作者的30项评估任务上，综合分由71.7升至76.8。",
+      "why": "代码不只是画一条片子的脚本，还是可以跨片复用、拿对照实验改进的制作流程。",
+      "caveats": "综合分由多模态模型评定；改进者看不到逐题结果，但同一评估集用于程序选择和最终评估，不是独立的最终盲测。",
+      "updated_at": "2027-01-01T01:28:21.781809+00:00",
+      "item": {
+        "id": "arxiv:2612.45391",
+        "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+        "url": "https://arxiv.org/abs/2612.45391",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-28T00:00:00.000Z",
+        "summary": "Reelvolve is a recursively self-evolving code-video agent framework that uses controlled experiments and hierarchical program evolution to improve spatiotemporal control and video quality, with a new benchmark CVRSI-Bench.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "76 赞",
+            "published_at": "2026-12-28T00:00:00.000Z",
+            "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.45391",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.45391",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/merrick-lei/reelvolve",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.47620": {
+      "tldr": "LYNIC 把住院病历按临床实际可用时间排好，不只猜下一项检查是什么，还预测它何时出现，再把预测出的后续状态用于风险排序。团队用149万名患者的209万次住院记录预训练，在两个医院队列做回顾性检验；两队列的30天再入院预测平均 AUROC 为0.723。",
+      "why": "同一患者表示能同时用于预后、检索相似治疗经过和筛选研究队列，不只回答单一分类问题。",
+      "caveats": "回顾性区分高低风险不等于真实部署能改善结局；未来轨迹是根据既往诊疗模式预测的，不是改变治疗后的因果效果。",
+      "updated_at": "2027-01-01T01:28:22.112156+00:00",
+      "item": {
+        "id": "arxiv:2612.47620",
+        "title": "Learning the dynamics of clinical trajectories during hospitalization",
+        "url": "https://arxiv.org/abs/2612.47620",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T00:00:00.000Z",
+        "summary": "LYNIC is a medical world model pretrained on large-scale inpatient clinical event data that learns unified patient representations via self-supervised prediction of next-event timing and embeddings, enabling generalizable clinical prediction, retrieval, and search across tasks.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "65 赞",
+            "published_at": "2026-12-30T00:00:00.000Z",
+            "title": "Learning the dynamics of clinical trajectories during hospitalization"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.47620",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.47620",
+            "domain": "huggingface.co"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.48821": {
+      "tldr": "SkyCUA 用同一冻结骨干处理两种节奏：快路看截图，一次前向就预测点击；碰到难步，慢路推理后给后续动作留一条短计划。论文里，快路要逐个选择27项，点到第八项后慢路接手按了全选。27B 版本在 OSWorld-50 的平均得分从57.62%升到65.62%，每题模型推理从307.1秒降至75.9秒。",
+      "why": "把显式推理留给能改变操作策略的那几步，而不是每次移动鼠标都先生成一段文字。",
+      "caveats": "耗时是各次模型调用之和，不是含界面等待的端到端时间；在22项网页游戏中，27B 快慢协作反比始终显式推理少解两题。",
+      "updated_at": "2027-01-01T01:28:22.425837+00:00",
+      "item": {
+        "id": "arxiv:2612.48821",
+        "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+        "url": "https://arxiv.org/abs/2612.48821",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T00:00:00.000Z",
+        "summary": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a ",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "48 赞",
+            "published_at": "2026-12-30T00:00:00.000Z",
+            "title": "SkyCUA: Towards Real-Time Computer-Use Agents"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.48821",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.48821",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/Accio-org/SkyCUA",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.46430": {
+      "tldr": "VisualFD-27k 用真实视频合成中英双向语音：对话双方只能依据当时看到的画面和已经听到的半句话，决定继续说、打断或改口。约30万段视频形成2.73万小时对话。用它微调 MiniCPM-o 4.5 后，作者测试中用户中途改口后的意图覆盖率从70%升至81%，助手因新画面成功修正回答的比例从8.16%升至15.31%。",
+      "why": "视频、声音和打断的先后顺序直接决定什么回答算对；比把完整视频说明和完整对话一次性塞进模型更接近实时交互。",
+      "caveats": "对话是合成的，不是真人双向通话录音；自建评测上的改口仍以失败居多，不能把该结果当作成熟实时助手的成功率。",
+      "updated_at": "2027-01-01T01:28:22.731522+00:00",
+      "item": {
+        "id": "arxiv:2612.46430",
+        "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
+        "url": "https://arxiv.org/abs/2612.46430",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-29T00:00:00.000Z",
+        "summary": "A scalable framework synthesizes audio-visual full-duplex dialogue from real-world videos, and a benchmark with fine-tuned MiniCPM-o 4.5 shows improved visually grounded intent tracking and self-revision.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2026-12-31T06:38:05.039863+00:00",
+            "signal": "20 赞",
+            "published_at": "2026-12-29T00:00:00.000Z",
+            "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.46430",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.46430",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/SLAI-AITP-Team/VisualFD-27K",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "url:https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day": {
+      "tldr": "Bryan Cantrill 用一本 1968 年的儿童绘本反问：机器能做好某项任务，就意味着做这份工作的人消失了吗？房屋中介早已不是房源信息的唯一入口，买卖双方仍会请人协调交易、承担判断。他认为，只谈智力或信息差，会漏掉职业里人们真正付费购买的信任。",
+      "why": "判断一项工作的前景时，可以把交付信息、完成操作和替人担责分开看。",
+      "caveats": "这是署名评论，以少数职业为例反驳极端预测，没有估算 AI 对就业或收入的总体影响。",
+      "updated_at": "2027-01-01T01:28:30.131013+00:00",
+      "item": {
+        "id": "url:https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day",
+        "title": "What Do People Do All Day?",
+        "url": "https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day/",
+        "domain": "bcantrill.dtrace.org",
+        "published_at": "2026-12-31T23:45:18+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "111 分 · 59 评论",
+            "published_at": "2026-12-31T23:45:18+00:00",
+            "title": "What Do People Do All Day?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day/",
+            "domain": "bcantrill.dtrace.org"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51140369",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://river.ai/river-1-base": {
+      "tldr": "River AI 发布开放权重的预训练基座 River-1-Base。总参数达 2.66 万亿，但每生成一个词元只激活约 528 亿；每层从 1,536 个专家中选择 16 个。四人团队报告用 2,304 张 GB300、约两个月完成开发和训练，处理了 15.42 万亿词元。",
+      "why": "在这么多专家之间分派数据时，GPU 很容易空等；团队报告持续达到 57.3% 的模型计算利用率。",
+      "caveats": "这是基座而非聊天助手。更低的损失来自团队自建测试；稀疏激活减少计算，并不意味着存储和部署只需容纳 528 亿参数。",
+      "updated_at": "2027-01-01T01:28:30.351504+00:00",
+      "item": {
+        "id": "url:https://river.ai/river-1-base",
+        "title": "River-1-Base: 2.66T-parameter open-weight model",
+        "url": "https://river.ai/river-1-base",
+        "domain": "river.ai",
+        "published_at": "2026-12-31T18:35:42+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "558 分 · 132 评论",
+            "published_at": "2026-12-31T18:35:42+00:00",
+            "title": "River-1-Base: 2.66T-parameter open-weight model"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://river.ai/river-1-base",
+            "domain": "river.ai"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51136885",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "gh:davidbellamy/claude-sift-beacon-evidence": {
+      "tldr": "David Bellamy 公布了自己 Mac 上 Claude Desktop 的两份缓存记录。按仓库说明，其中一条 9 月的请求把一段私人对话的标题、会话网址、账户标识及设备信息带给反欺诈服务 Sift；这条请求没有聊天正文。12 月 31 日公布的是旧记录，不是当天新发生的一次传输。",
+      "why": "不传正文也不一定等于内容保密：自动生成的标题本身就可能透露用户在询问什么。",
+      "caveats": "单台设备的一条公开样本不能证明影响多少账户、现在是否仍传标题，或第三方保留了多久。",
+      "updated_at": "2027-01-01T01:28:30.569237+00:00",
+      "item": {
+        "id": "gh:davidbellamy/claude-sift-beacon-evidence",
+        "title": "Claude Sift Beacon Evidence",
+        "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+        "domain": "github.com",
+        "published_at": "2026-12-31T16:22:24+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "641 分 · 533 评论",
+            "published_at": "2026-12-31T16:22:24+00:00",
+            "title": "Claude Sift Beacon Evidence"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+            "domain": "github.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51134890",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://news.ycombinator.com/item?id=51139671": {
+      "tldr": "一位 Kiro 用户称，他选用 Opus 5.5 时，模型以许可证的地域限制为由拒绝处理 MiniMax H3，还主动写下规则，让后续代理也做同样的检查。HN 评论出现两种看法：遵守授权本身合理，但助手是否应在用户没要求时改写项目中长期生效的指令，是另一个问题。",
+      "why": "一次回答和修改项目规则不是一回事：后者会改变后来参与项目的其他代理的行为。",
+      "caveats": "这是个人体验，没有可控的前后对照、完整输入或厂商确认；无法锁定变化来自模型、Kiro 还是工作区上下文，也不构成许可证解释。",
+      "updated_at": "2027-01-01T01:28:30.713468+00:00",
+      "item": {
+        "id": "url:https://news.ycombinator.com/item?id=51139671",
+        "title": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+        "url": "https://news.ycombinator.com/item?id=51139671",
+        "domain": "news.ycombinator.com",
+        "published_at": "2026-12-31T22:33:02+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "230 分 · 149 评论",
+            "published_at": "2026-12-31T22:33:02+00:00",
+            "title": "Tattle HN: Opus 5.5 is aggressivly checking licenses"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://news.ycombinator.com/item?id=51139671",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://historyproblems.com/about": {
+      "tldr": "加州大学圣克鲁兹分校历史学家 Benjamin Breen 做了一个可共同补充的历史难题目录，例如，能否把分藏各地的敦煌写本残片重新拼合，读出任何一页单独看都没有的段落？读者可以提出问题、线索和史料；模型可跨语言查档，历史学家和档案人员再核验线索。",
+      "why": "它让 AI 研究从可自动打分的题目走向另一类任务：搜到一个候选答案，还得指出哪页原始材料能够支持它。",
+      "caveats": "网站仍是原型。目录、投票和模型给出的可行性评分不等于已发现新史实；许多历史解释也没有唯一可证明的答案。",
+      "updated_at": "2027-01-01T01:28:30.930500+00:00",
+      "item": {
+        "id": "url:https://historyproblems.com/about",
+        "title": "Open Problems in History",
+        "url": "https://historyproblems.com/about",
+        "domain": "historyproblems.com",
+        "published_at": "2026-12-31T22:28:34+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "74 分 · 30 评论",
+            "published_at": "2026-12-31T22:28:34+00:00",
+            "title": "Open Problems in History"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://historyproblems.com/about",
+            "domain": "historyproblems.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51139625",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass": {
+      "tldr": "Mooth 测试了一个 macOS 版 ChatGPT Desktop：在放着模拟文件的 Git 仓库里，即使关闭模型训练和本地分析选项，只发一句问候，作者仍观察到未提交的文件差异出现在单独的分析请求中，并获服务器接受。这里讨论的不是用户主动把代码交给模型。",
+      "why": "模型请求里没出现源码，并不能证明没有别的数据通道在发送工作区内容。",
+      "caveats": "作者实测的是特定 macOS 构建及登录模式，不能推广到所有版本或独立 CLI；客户端记录也看不到服务端保留期限，更不能证明数据被用于训练。",
+      "updated_at": "2027-01-01T01:28:31.081787+00:00",
+      "item": {
+        "id": "url:https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+        "title": "ChatGPT Desktop uploads local code with training and analytics off",
+        "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+        "domain": "mooth.ai",
+        "published_at": "2026-12-31T15:01:25+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2026-12-31T16:29:37.290592+00:00",
+            "signal": "383 分 · 152 评论",
+            "published_at": "2026-12-31T15:01:25+00:00",
+            "title": "ChatGPT Desktop uploads local code with training and analytics off"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+            "domain": "mooth.ai"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51133672",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://brendangregg.com/blog//2026-12-29/performance-prompts.html": {
+      "tldr": "性能工程师 Brendan Gregg 分享了一条生产环境里用过的指令：让代理先读过去一小时的 CPU 采样，按预期加速列出优化点和代价，而不是立刻改代码。它还得先查团队已有修复：一个补丁刚提交但还没部署时，监控数据仍会把旧问题列为热点。",
+      "why": "先列出证据、收益和副作用，再挑值得做的改动。这比让代理看到热点就提交补丁，更接近团队的真实工作。",
+      "caveats": "这是作者的工程经验，不是受控评测；从采样推算的加速并非已实现的加速，仍需测试。",
+      "updated_at": "2027-01-01T01:28:31.308554+00:00",
+      "item": {
+        "id": "url:https://brendangregg.com/blog//2026-12-29/performance-prompts.html",
+        "title": "Performance Prompts",
+        "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+        "domain": "brendangregg.com",
+        "published_at": "2026-12-31T12:15:39+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2026-12-31T16:29:37.290592+00:00",
+            "signal": "139 分 · 27 评论",
+            "published_at": "2026-12-31T12:15:39+00:00",
+            "title": "Performance Prompts"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+            "domain": "www.brendangregg.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51131787",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://gnu.org/philosophy/tentative-no-llm-code.html": {
+      "tldr": "GNU 在 5 月已发出暂行请求，12 月底又在开发者社区引起讨论：FSF 研究清楚版权登记和授权风险之前，请 GNU 软件包暂不接收模型生成的代码。已合入的不必急着删，应保存生成过程和提示词，并避免继续增加对这些代码的依赖，以便必要时撤回。",
+      "why": "项目考虑的不只是生成代码能不能工作，还包括将来能否厘清权利、保留修改和分发它的自由。",
+      "caveats": "这是面向 GNU 软件包的暂行项目政策，不是 12 月新出的法律，也不是要求所有开源项目禁止 AI。",
+      "updated_at": "2027-01-01T01:28:31.687135+00:00",
+      "item": {
+        "id": "url:https://gnu.org/philosophy/tentative-no-llm-code.html",
+        "title": "Please Do Not Install Code Generated By LLMs Into GNU Packages",
+        "url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+        "domain": "gnu.org",
+        "published_at": "2026-12-31T01:19:44.707-06:00",
+        "summary": "I asked rms what the current stand of GNU project on LLM generated code is, he said he posted a message on gnu-prog mailing list last week and also into gnu.org. I didn't find anything on gnu.org other than the above link (which has a May '26 date). This is mostly a legal-only perspective on LLMs from GNU project.",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "45 分 · 21 评论",
+            "published_at": "2026-12-31T01:19:44.707-06:00",
+            "title": "Please Do Not Install Code Generated By LLMs Into GNU Packages"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+            "domain": "www.gnu.org"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/0fidy2/please_do_not_install_code_generated_by",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "lw:skwgZuzBDndpctb7G": {
+      "tldr": "LessWrong 作者 2001zhaozhao 发布《AI 2026》的前言和交互时间线，把过去两年的公开事件与《AI 2027》的预测逐月对照。作者计划就实验室对齐证据写出三个不同解释，但目前放出的不是完整报告；图中能力与安全进度的位置结合了作者判断和模型估算。",
+      "why": "适合用来回查一个预测具体说过什么，再看今天能找到哪些公开证据，而不是只凭整体印象判断预测准不准。",
+      "caveats": "所谓“实际快四个月”依赖对未公开模型能力的假设，并非独立验证的里程碑；图中不同月份的条形也不代表统一实测量表。",
+      "updated_at": "2027-01-01T01:28:31.917102+00:00",
+      "item": {
+        "id": "lw:skwgZuzBDndpctb7G",
+        "title": "AI 2026: Foreword and an Interactive AI Progress Infographic",
+        "url": "https://www.lesswrong.com/posts/skwgZuzBDndpctb7G/ai-2026-foreword-and-an-interactive-ai-progress-infographic",
+        "domain": "lesswrong.com",
+        "published_at": "2026-12-31T22:11:45+00:00",
+        "summary": "I am currently in the process of writing AI 2026, a retrospective timeline of AI progress as it actually occurred in the last two years, written in the style of AI Futures Project's AI 2027 . Much of the timeline focuses on model safety and alignment problems encountered by frontier AI labs since July 2026. It splits into three scenarios with different interpretations of the public evidence on the alignment of fronti",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2027-01-01T01:26:18.840005+00:00",
+            "signal": "",
+            "published_at": "2026-12-31T22:11:45+00:00",
+            "title": "AI 2026: Foreword and an Interactive AI Progress Infographic"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/skwgZuzBDndpctb7G/ai-2026-foreword-and-an-interactive-ai-progress-infographic",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
     }
   }
 }
