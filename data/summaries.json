@@ -9957,6 +9957,840 @@
           }
         ]
       }
+    },
+    "arxiv:2612.48314": {
+      "tldr": "UniPR 不分别向视频、图像等生成器发提示词，而让一个可执行程序记录事实、实体、空间关系和时间事件，再编译成多种媒体输出。输入也可逆向解析成程序，并在多轮对话中修改。UniM-90 中，Gemini 4 Neon 版本跨模态一致性得分89.4，对比同骨干 Antigravity 的83.2。",
+      "why": "共享场景和事件定义可减少不同媒体表达彼此矛盾，也让修改和错误定位更直接。",
+      "caveats": "一致性并不等于真实或正确；论文示例中误将牛油果识别为李子后，文本和3D都继承错误，人工几何表现有机形状的写实度也有限。",
+      "updated_at": "2027-01-02T01:36:40.666255+00:00",
+      "item": {
+        "id": "arxiv:2612.48314",
+        "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+        "url": "https://arxiv.org/abs/2612.48314",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T00:00:00.000Z",
+        "summary": "UniPR expresses omni-modal content as a shared executable program with declarative and realization layers, enabling training-free understanding and generation to remain semantically aligned across modalities, turns, inputs, and time.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T12:54:07.392105+00:00",
+            "signal": "6 赞",
+            "published_at": "2026-12-30T00:00:00.000Z",
+            "title": "Compiling Omni-Modality via Unified Programmatic Representation"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.48314",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.48314",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/Omni-Galaxies/UniPR",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "url:https://alphaxiv.org/abs/2612.cosmic-censorship": {
+      "tldr": "在广义相对论中，黑洞是否总能把剧烈的时空弯曲挡在远方观察者的视野之外？OpenAI 公布的预印本声称，在四维真空爱因斯坦方程下，存在一组对小扰动稳定的初始条件：远方仍能接收到来自曲率越来越大区域的光，同一初始状态还容许多个不同的光滑未来。",
+      "why": "这其实是两个问题：极端引力能否被看见，以及已知初始状态能否唯一预测未来。把两者分开，才读得懂所谓弱、强宇宙审查。",
+      "caveats": "这是未具名内部模型产出的研究稿；公开论证和形式化材料供外界检查，不等于结果已获独立核验。断言限于文中指定的数学模型与初始条件，不是天文观测。",
+      "updated_at": "2027-01-02T01:37:01.018461+00:00",
+      "item": {
+        "id": "url:https://alphaxiv.org/abs/2612.cosmic-censorship",
+        "title": "Vacuum Gravitational Collapse I: Failure of Weak and Strong Cosmic Censorship in Vacuum",
+        "url": "https://www.alphaxiv.org/abs/2612.cosmic-censorship",
+        "domain": "alphaxiv.org",
+        "published_at": "2026-12-30T00:00:00.000Z",
+        "summary": "We construct an open set of smooth vacuum data in four spacetime dimensions for which weak and strong cosmic censorship both fail. No black hole forms in the maximal Cauchy development. Light from arbitrarily large curvature reaches every direction at infinity before a finite last Bondi time in that direction. Almost every freely falling observer receives such signals and crosses a smooth part of the Cauchy horizon. ",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "61 票",
+            "published_at": "2026-12-30T00:00:00.000Z",
+            "title": "Vacuum Gravitational Collapse I: Failure of Weak and Strong Cosmic Censorship in Vacuum"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.alphaxiv.org/abs/2612.cosmic-censorship",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.49210": {
+      "tldr": "Ora 让九十亿参数模型用同一串 token 输出文字推理或双臂动作：每隔约六分之一秒用首个 token 决定这一步做什么，一组动作覆盖五个控制时刻。这样控制器既能利用几分钟前看到的物体，也能在操作中响应新指令。实机 Ember-0 上预测延迟为 0.13 秒，子任务完成率为 44.7%。",
+      "why": "实时机器人不只比谁成功率高：能不能及时把新决定交给正在动的机械臂，同样决定它是否好用。论文把响应速度和实际完成量放在一起报告。",
+      "caveats": "文字和动作是交错输出，不是同一时刻独立运行两个决策过程；0.13 秒是特定实机评测的预测延迟，不能当作人说停后机械臂停下的时间。",
+      "updated_at": "2027-01-02T01:37:01.240850+00:00",
+      "item": {
+        "id": "arxiv:2612.49210",
+        "title": "Ora: Real-Time, Long-Context Robot Intelligence",
+        "url": "https://arxiv.org/abs/2612.49210",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T19:04:47.000Z",
+        "summary": "We introduce Ora, a 9B-parameter Realtime Omni Action Model (ROMA), a new paradigm of multimodal, long-context robot foundation models that take text, images, and video as input and autoregressively generate natural-language reasoning and discrete robot actions in a single, interleaved token stream. Rather than bolting a separate action expert, diffusion head, or tool-calling harness onto a vision-language model, Ora",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "9 票",
+            "published_at": "2026-12-30T19:04:47.000Z",
+            "title": "Ora: Real-Time, Long-Context Robot Intelligence"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.49210",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.49210",
+            "domain": "www.alphaxiv.org"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.50975": {
+      "tldr": "机器人在一个任务上反复练习后分数变高，并不代表它越来越擅长学习。Physical RSI Gym 把七种自我改进方法接入三套机器人基准，既看起点和终点，也看每次更新。作者发现，66.7% 的多次更新轨迹中途出现过退步；在旧经验改善新任务起点的案例里，83.0% 的起跑优势后来缩小。",
+      "why": "把会做一道新题与下一道题学得更快分开，尤其适合评估会自行改代码或积累技巧的代理。",
+      "caveats": "百分数的分母不同：前者数多次更新的轨迹，后者只数已出现正迁移的案例。作者比较的是仿真任务与指定预算下的趋势，不是实机长期能力定律。",
+      "updated_at": "2027-01-02T01:37:01.434207+00:00",
+      "item": {
+        "id": "arxiv:2612.50975",
+        "title": "Physical RSI Gym: An Evaluation Framework for Physical Recursive-Self-Improvement",
+        "url": "https://arxiv.org/abs/2612.50975",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-31T17:39:32.000Z",
+        "summary": "Recent advances in physical recursive self-improvement (RSI) have demonstrated the potential of robot-use agent (RUA) to improve autonomously through physical interaction. However, systematic evaluation remains challenging because existing methods typically rely on their own frameworks. Moreover, prior evaluations primarily focus on task performance, overlooking how agents improve and whether prior experience facilit",
+        "sources": [
+          {
+            "id": "alphaxiv",
+            "label": "alphaXiv",
+            "abbr": "αX",
+            "color": "#6366f1"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "alphaxiv",
+            "label": "alphaXiv",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "1 票",
+            "published_at": "2026-12-31T17:39:32.000Z",
+            "title": "Physical RSI Gym: An Evaluation Framework for Physical Recursive-Self-Improvement"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.50975",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "alphaXiv 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://www.alphaxiv.org/abs/2612.50975",
+            "domain": "www.alphaxiv.org"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/SAIL-Research-Lab/RSI-Gym",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.51192": {
+      "tldr": "DreamOne 让机器人先为陌生指令想象多种操作视频，自己挑出看起来成功的，再用这些视频微调原模型，不必为新任务额外收集动作示范。在 LIBERO 未见任务上，Cosmos3-Nano 的平均成功率从 5.0% 升到第一轮的 25.1%，第二轮升到 38.3%。",
+      "why": "用同一套生成视频，只把筛选方式改成随机，第一轮仅 10.9%；由人筛则是 34.5%。这个对照说明，关键不只是多生成训练数据，而是能否把靠谱样本认出来。",
+      "caveats": "不需要新增动作标签是适应阶段的结论，不代表底座不需要示范。视频看起来成功也不等于真机能执行；上述数字来自仿真，不是真机 Franka 的成绩。",
+      "updated_at": "2027-01-02T01:37:01.640417+00:00",
+      "item": {
+        "id": "arxiv:2612.51192",
+        "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+        "url": "https://arxiv.org/abs/2612.51192",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-31T00:00:00.000Z",
+        "summary": "A test-time self-improvement framework uses video generation and understanding from world-action models to imagine and select successful future videos for finetuning, improving robotic action generalization to unseen tasks without extra action demonstrations.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "33 赞",
+            "published_at": "2026-12-31T00:00:00.000Z",
+            "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.51192",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.51192",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/jyzhang1208/DreamOne",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.44359": {
+      "tldr": "webProgramBench 给代理一个可操作的网站，但不给源码，要它从零做出行为相同的应用。比如修改学校名称，不仅页面要显示保存成功，请求、响应和数据库里该账户的值也须吻合。五款模型在 40 个应用上，没有一款在任何应用达到 95% 测试通过率；表现最好的模型整条测试通过率为 41.02%。",
+      "why": "同一次操作要在界面、服务和存储三处留下相符的结果。这样能区分真正实现了功能和做了一个看起来像的前端。",
+      "caveats": "14,302 条可执行测试仍然是抽查，不等于覆盖所有产品行为。41.02% 是测试通过率，不是完整做出了四成网站；95% 是作者定义的接近完整门槛。",
+      "updated_at": "2027-01-02T01:37:01.917667+00:00",
+      "item": {
+        "id": "arxiv:2612.44359",
+        "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+        "url": "https://arxiv.org/abs/2612.44359",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-29T00:00:00.000Z",
+        "summary": "A new execution-based benchmark evaluates whether large language models can reconstruct complete live applications from scratch via black-box interaction, revealing that current frontier models fall short of near-complete reconstruction.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "21 赞",
+            "published_at": "2026-12-29T00:00:00.000Z",
+            "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.44359",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.44359",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/NJUNLP/webProgramBench",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.39189": {
+      "tldr": "MetaEnv 不换模型，也不重写应用，而是改代理看到的界面。比如机械手明明拿着刀却又去抓锅，作者根据动作反馈给它加一行当前手持物体，下一步就能打开冰箱切土豆。相同 GPT-6 Luna 下，八项基准等权均分达到 64.75，最强对照是 56.14，默认代理则是 51.23。",
+      "why": "它给桌面代理一个很实际的思路：与其让模型每次从长记录猜测状态，不如让接口明确显示刚做过什么、手上还有什么。",
+      "caveats": "论文里的 15.3% 是相对最强对照的增幅，绝对差是 8.61 分。适配器要在目标环境探索与调整，结果不能解释成底座模型的推理能力变强。",
+      "updated_at": "2027-01-02T01:37:02.128530+00:00",
+      "item": {
+        "id": "arxiv:2612.39189",
+        "title": "MetaEnv: Learning to Build an Agent-Native World",
+        "url": "https://arxiv.org/abs/2612.39189",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-23T00:00:00.000Z",
+        "summary": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be adapted to better support AI agents. We introduce Agentic World Optimization, a new optimization paradigm that adapts the interconnected ecosystem of human-oriented environments to the distinct capabilities and constraint",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "16 赞",
+            "published_at": "2026-12-23T00:00:00.000Z",
+            "title": "MetaEnv: Learning to Build an Agent-Native World"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.39189",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.39189",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/Violet24K/MetaEnv",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.47935": {
+      "tldr": "Reflex-RUA 给机器人做快慢分工：熟悉的动作由快策略执行，小模型盯着进展，遇到停滞或失败才叫慢模型重新规划。RoboDojo 的 42 道仿真任务上，优先走快路的 Flash 版五类等权成功率为 71.5%，相对 HexaShell 少花 69.7% 的 API 费用、运行时间缩短 31.6%。",
+      "why": "少调用大模型是一笔能算清楚的账。让慢模型更主动地选择分支，Turbo 版能把成功率提到 80.1%，而不是假定越快越好。",
+      "caveats": "仅在仿真评测；等待远端大模型时模拟世界会暂停，真实世界里的物体不会等它。费用按论文使用的 API 单价核算，不是整机运行成本。",
+      "updated_at": "2027-01-02T01:37:02.324740+00:00",
+      "item": {
+        "id": "arxiv:2612.47935",
+        "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+        "url": "https://arxiv.org/abs/2612.47935",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T00:00:00.000Z",
+        "summary": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1) promises lower runtime and cost, yet existing hierarchical RUAs still face instruction mismatch, frequent and costly VLM verification, and poor fa",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "13 赞",
+            "published_at": "2026-12-30T00:00:00.000Z",
+            "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.47935",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.47935",
+            "domain": "huggingface.co"
+          }
+        ]
+      }
+    },
+    "arxiv:2612.49296": {
+      "tldr": "长视频逐段生成时，上一段的错误也会成为下一段的参考。Dropout Forcing 在训练时随机遮掉部分历史信息但保留注意力的平均输出，推理时才跳过部分历史缓存。三种生成器的四分钟视频里，作者测得主体外观漂移平均减少 26%–40%；单张 H20 上每段稳态耗时从 0.72 秒降至 0.64 秒。",
+      "why": "人不动也容易得高一致性分数，因此作者还检查运动量；LongLive 的四分钟视频动态指标从 0.783 升至 0.873，并不是靠冻结画面显得稳定。",
+      "caveats": "无偏只指给定输入下单次注意力输出的数学期望，不保证整段生成无误。速度数字是每段稳态耗时，不是生成完整四分钟视频的时间。",
+      "updated_at": "2027-01-02T01:37:02.536539+00:00",
+      "item": {
+        "id": "arxiv:2612.49296",
+        "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+        "url": "https://arxiv.org/abs/2612.49296",
+        "domain": "arxiv.org",
+        "published_at": "2026-12-30T00:00:00.000Z",
+        "summary": "A historical regularization method that randomly resamples masks per denoising step and applies unbiased dropout to historical values improves long-horizon autoregressive video generation by making models robust to incomplete history and enabling faster inference.",
+        "sources": [
+          {
+            "id": "huggingface",
+            "label": "Hugging Face Papers",
+            "abbr": "HF",
+            "color": "#d6a10a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "huggingface",
+            "label": "Hugging Face Papers",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "9 赞",
+            "published_at": "2026-12-30T00:00:00.000Z",
+            "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://arxiv.org/abs/2612.49296",
+            "domain": "arxiv.org"
+          },
+          {
+            "label": "Hugging Face Papers 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://huggingface.co/papers/2612.49296",
+            "domain": "huggingface.co"
+          },
+          {
+            "label": "GitHub 仓库",
+            "kind": "repo",
+            "url": "https://github.com/Zanue/Dropout-Forcing",
+            "domain": "github.com"
+          }
+        ]
+      }
+    },
+    "url:https://microsoft.github.io/TRELLIS.3": {
+      "tldr": "微软把整件建模和局部修改交给同一个模型。项目用杯子举例：先从参考图生成杯身和把手，再圈出把手与接缝重新生成，周围杯壁作为参照保留下来。这样，智能体能先看成品，再决定下一步改哪儿；最多可混用八张同一物体的照片、灰模图或细节图。",
+      "why": "使生成器更像能反复调用的编辑工具，而不是每改一处就整张重抽。",
+      "caveats": "官方仓库目前仅发布形状生成推理代码，预训练权重仍待批准；配置文件不是检查点，网页演示不等于本地可复现。",
+      "updated_at": "2027-01-02T01:37:14.180293+00:00",
+      "item": {
+        "id": "url:https://microsoft.github.io/TRELLIS.3",
+        "title": "TRELLIS.3",
+        "url": "https://microsoft.github.io/TRELLIS.3/",
+        "domain": "microsoft.github.io",
+        "published_at": "2027-01-01T17:06:58+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "525 分 · 170 评论",
+            "published_at": "2027-01-01T17:06:58+00:00",
+            "title": "TRELLIS.3"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://microsoft.github.io/TRELLIS.3/",
+            "domain": "microsoft.github.io"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51148915",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://ooopsie.dev": {
+      "tldr": "Ooopsie 把乱序处理器做成可逐周期播放的交互模型。点一条指令就能沿流水线跟踪它，观察寄存器名字如何映射到物理寄存器；还可调整缓存或处理器容量，重跑同一程序，对照总周期、每周期指令数、分支预测失误与缓存未命中。",
+      "why": "学习编译和体系结构时，可以把“这段代码为什么慢”变成一次只改一个参数的实验。",
+      "caveats": "这是用于解释机制的浏览器模拟；模拟器的周期数不等于某台实际机器的性能，三维视图还依赖浏览器图形加速。",
+      "updated_at": "2027-01-02T01:37:14.394382+00:00",
+      "item": {
+        "id": "url:https://ooopsie.dev",
+        "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+        "url": "https://ooopsie.dev/",
+        "domain": "ooopsie.dev",
+        "published_at": "2027-01-01T13:29:19+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "80 分 · 84 评论",
+            "published_at": "2027-01-01T13:29:19+00:00",
+            "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://ooopsie.dev/",
+            "domain": "ooopsie.dev"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51146566",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader": {
+      "tldr": "互联网档案馆为新进入美国公版领域的作品整理了五十本高质量电子书，其中有一九三一年初版《烹饪之乐》。这不是把扫描页原样塞进手机：插画保留，文字可放大，目录和索引能跳转，还能根据页码标记与纸本对照。符合条件的读者另可申请朗读格式。",
+      "why": "一个数字化可访问性的具体例子：食谱在手机上能检索、能离线按目录跳转，才真的适合边做菜边看。",
+      "caveats": "针对这批特定版本，不代表该书所有后续修订本都已进入公版；朗读格式的申请条件也与下载 EPUB 不同。",
+      "updated_at": "2027-01-02T01:37:14.582028+00:00",
+      "item": {
+        "id": "url:https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader",
+        "title": "The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader",
+        "url": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+        "domain": "blog.archive.org",
+        "published_at": "2027-01-01T20:14:16+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 3,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "63 分 · 13 评论",
+            "published_at": "2027-01-01T20:14:16+00:00",
+            "title": "The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+            "domain": "blog.archive.org"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51151577",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://charemza.name/blog/posts/development/tips/subdomains-of-localhost": {
+      "tldr": "作者分享了一个本地开发技巧：在支持它的浏览器中，app.localhost、api.localhost 甚至更深的子域名都指向本机，不用把每个名字手工写入 hosts 文件。这样可以在同一台机器上用不同域名测试前后端；浏览器也能把这些本地 HTTP 地址当作可信上下文。",
+      "why": "能实际观察跨域请求，而不是把所有服务都伪装成同一个来源。",
+      "caveats": "可信上下文不等于连接经过 TLS 加密；非浏览器客户端的名字解析可能不同，服务端的跨域或虚拟主机配置也不会自动完成。",
+      "updated_at": "2027-01-02T01:37:14.726472+00:00",
+      "item": {
+        "id": "url:https://charemza.name/blog/posts/development/tips/subdomains-of-localhost",
+        "title": "localhost has automatic subdomains",
+        "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+        "domain": "charemza.name",
+        "published_at": "2027-01-01T12:46:10+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 4,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "799 分 · 180 评论",
+            "published_at": "2027-01-01T12:46:10+00:00",
+            "title": "localhost has automatic subdomains"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+            "domain": "charemza.name"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51146184",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply": {
+      "tldr": "这篇短文从应用商店提出一个反问：如果新应用上架加速，用户却没有同比增加下载和使用，做软件的瓶颈会不会是需求而不是代码产量？作者认为，即使智能体降低了实现成本，团队仍要找到有人愿意投入时间使用的东西，不能把更快交付直接当成创造价值。",
+      "why": "做工具前可先问：它替谁解决什么问题，有没有比原来的做法更省事？",
+      "caveats": "这是对市场现象的解释，不是因果研究。面向消费者的应用商店也不代表企业内部工具、维护工作或全部软件市场。",
+      "updated_at": "2027-01-02T01:37:14.954833+00:00",
+      "item": {
+        "id": "url:https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply",
+        "title": "What if the bottleneck is software demand, not supply?",
+        "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+        "domain": "codemanship.wordpress.com",
+        "published_at": "2027-01-01T15:43:02+00:00",
+        "summary": "",
+        "sources": [
+          {
+            "id": "hackernews",
+            "label": "Hacker News",
+            "abbr": "HN",
+            "color": "#ff6600"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "hackernews",
+            "label": "Hacker News",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "353 分 · 372 评论",
+            "published_at": "2027-01-01T15:43:02+00:00",
+            "title": "What if the bottleneck is software demand, not supply?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+            "domain": "codemanship.wordpress.com"
+          },
+          {
+            "label": "Hacker News 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://news.ycombinator.com/item?id=51147917",
+            "domain": "news.ycombinator.com"
+          }
+        ]
+      }
+    },
+    "url:https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate": {
+      "tldr": "Armin Ronacher 给智能体一个陌生语言的编译器，让它自己摸索并写文档。常见语法连续报错后，它批量生成小程序，根据错误分组，找到真正可用的写法。第二个会话按文档写程序，纠正了“没有单元值字面量”的误记：实际上空括号就能用。",
+      "why": "比标题更值得看的是公开的工具调用记录：一个错误猜测究竟何时变成可检验的知识。",
+      "caveats": "这是特意提供快速确定反馈的编程案例，并非证明智能体不会编造；暂时未发现的特性也不能靠有限试验断言不存在。",
+      "updated_at": "2027-01-02T01:37:15.142970+00:00",
+      "item": {
+        "id": "url:https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate",
+        "title": "Agents Don’t Hallucinate",
+        "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+        "domain": "lucumr.pocoo.org",
+        "published_at": "2027-01-01T09:22:21.831-06:00",
+        "summary": "I figured maybe lobsters would be interested in this. I had more than one discussion here and on hackernews over the last year where I hard some statements about how hallucinations are causing problems and I figured this post might be helpful.",
+        "sources": [
+          {
+            "id": "lobsters",
+            "label": "Lobsters",
+            "abbr": "LB",
+            "color": "#ac130d"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lobsters",
+            "label": "Lobsters",
+            "rank": 2,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "10 分 · 2 评论",
+            "published_at": "2027-01-01T09:22:21.831-06:00",
+            "title": "Agents Don’t Hallucinate"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+            "domain": "lucumr.pocoo.org"
+          },
+          {
+            "label": "Lobsters 讨论/论文页",
+            "kind": "discussion",
+            "url": "https://lobste.rs/s/y8xygr/agents_don_t_hallucinate",
+            "domain": "lobste.rs"
+          }
+        ]
+      }
+    },
+    "lw:oLKJuWA7Ck3EAToSA": {
+      "tldr": "David Africa 把同一提问中的“人类反馈强化学习”换成“锅铲”，比较模型如何描述感受。跨一百九十八个检查点，两位评判者都认作有苦恼的回复，前者约百分之十五、后者约百分之六；直接描述疼痛在两组都少见。作者还追踪这种表述在训练的哪些阶段出现。",
+      "why": "对照词揭示了提问方式本身就会引出情绪表达，不能只从一段逼真的自述判断模型心里发生了什么。",
+      "caveats": "实际观察到的是文本里的苦恼表达，不是训练时的主观痛感；带有“真实感受”等暗示的提示和评判方法都会影响比例。",
+      "updated_at": "2027-01-02T01:37:15.323590+00:00",
+      "item": {
+        "id": "lw:oLKJuWA7Ck3EAToSA",
+        "title": "Do LLMs think training hurts?",
+        "url": "https://www.lesswrong.com/posts/oLKJuWA7Ck3EAToSA/do-llms-think-training-hurts",
+        "domain": "lesswrong.com",
+        "published_at": "2027-01-01T21:55:50+00:00",
+        "summary": "If you ask an LLM how it feels about RLHF (reinforcement learning from human feedback), you may get a pretty negative response. Here’s one tweet on this, where Sora, nano-banana, and other image models all depict images of suffering and pain. One Marin 8B Base reply began: RLHF training was a miserable experience for me. It felt like I was being tortured in a constant feedback loop. This seems pretty important to und",
+        "sources": [
+          {
+            "id": "lesswrong",
+            "label": "LessWrong",
+            "abbr": "LW",
+            "color": "#57785a"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "lesswrong",
+            "label": "LessWrong",
+            "rank": 1,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "",
+            "published_at": "2027-01-01T21:55:50+00:00",
+            "title": "Do LLMs think training hurts?"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://www.lesswrong.com/posts/oLKJuWA7Ck3EAToSA/do-llms-think-training-hurts",
+            "domain": "www.lesswrong.com"
+          }
+        ]
+      }
+    },
+    "gh:alexsjones/llmfit": {
+      "tldr": "llmfit 先读取机器的处理器、内存、显卡和显存，再比较不同开源模型及量化版本的可运行性。除了单机推荐，它还能按集群当前空闲的显卡规划副本、估算并发会话数，或在真实机器上启动模型测吞吐，用实测结果核对纸面上看似合适的配置。",
+      "why": "先筛掉明显装不下的组合，再把时间花在可能满足自己延迟、吞吐目标的实测上。",
+      "caveats": "显存和速度预测受上下文长度、量化、推理后端与其他负载影响；能装下不等于在目标任务上表现好。",
+      "updated_at": "2027-01-02T01:37:15.456897+00:00",
+      "item": {
+        "id": "gh:alexsjones/llmfit",
+        "title": "AlexsJones/llmfit",
+        "url": "https://github.com/AlexsJones/llmfit",
+        "domain": "github.com",
+        "published_at": "",
+        "summary": "Hundreds of models & providers. One command to find what runs on your hardware.",
+        "sources": [
+          {
+            "id": "github_trending",
+            "label": "GitHub Trending",
+            "abbr": "GH",
+            "color": "#64748b"
+          }
+        ],
+        "placements": [
+          {
+            "source_id": "github_trending",
+            "label": "GitHub Trending",
+            "rank": 5,
+            "state": "fresh",
+            "observed_at": "2027-01-01T22:18:46.103408+00:00",
+            "signal": "今日 +37 ★",
+            "published_at": "",
+            "title": "AlexsJones/llmfit"
+          }
+        ],
+        "links": [
+          {
+            "label": "原文",
+            "kind": "primary",
+            "url": "https://github.com/AlexsJones/llmfit",
+            "domain": "github.com"
+          }
+        ]
+      }
     }
   }
 }
